@@ -1,0 +1,890 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Biscayne Water follow-up sequences · Nov 29, 2026</title><style>@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.45}
+.c{max-width:920px;margin:0 auto;padding:8px 10px 18px}
+h1{font-size:21px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11px}
+h2{font-size:16px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:13px;color:#fff;margin:12px 0 5px;page-break-after:avoid}
+a{color:#78DBFF}p{margin:0 0 6px;color:#cbd5e1}strong{color:#fff}li{color:#cbd5e1;margin:0 0 4px}
+blockquote{background:#121a25;border:1px solid #1f2a3b;border-left:3px solid #78DBFF;border-radius:10px;padding:8px 12px;margin:6px 0;page-break-inside:avoid}
+blockquote p{color:#e6edf3;margin:0 0 5px}
+code{background:#16202d;color:#FBBF24;padding:0 4px;border-radius:4px;font-size:10.5px}
+.mf{color:#FBBF24;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:10.5px}
+th,td{border:1px solid #1f2a3b;padding:5px 6px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}
+.kpi{display:flex;gap:7px;margin:8px 0}.kpi div{flex:1;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:7px;text-align:center}
+.kpi b{display:block;font-size:14px;color:#FBBF24}.kpi span{font-size:10px;color:#9fb0c6}
+em{color:#8ea3bb}</style></head><body><div class="c"><h1>Biscayne Water follow-up sequences: In-home, English new leads, Spanish new leads</h1>
+<p>For Steven, Doug and AG · Sun Nov 29, 2026 · drafts only · nothing loaded into Close or Zapier · no lead names, phones, emails or addresses in this file</p>
+<div class="kpi"><div><b>In-home</b><span>9 pre-visit touches + no-show (5) + reschedule (3) branches · Amanda</span></div><div><b>English new</b><span>12 touches over 14 days · setter + Doug</span></div><div><b>Spanish new</b><span>11 touches over 14 days · Eddie · own angles</span></div></div>
+
+<h2>0. How these were built, and the house rules they follow</h2>
+<ul>
+<li><strong>Ask:</strong> Steven, HSM iMessage #162201: three different SMS + email sequences for in-home, English and Spanish leads, built from the ACQ Vantage knowledge base.</li>
+<li><strong>Spine:</strong> the live English Close sequence (<code>[Blitz 0-7] English new-lead</code>, Nov 22 export), the Spanish draft (<code>[Blitz 0-7] Spanish new-lead</code>, still a draft), the Nov 25 A-to-Z new-lead proposal (Doug VSL lines), the built-but-off booking reminder zap copy, and the Nov 26 to Nov 29 in-home confirmation emails. Lines that are already live or already built are marked <strong>LIVE</strong> or <strong>BUILT</strong> and kept word for word.</li>
+<li><strong>ACQ sources:</strong> Fast ROI <em>Speed to Lead</em> and <em>Show Up Rate</em> lessons, Sales workshop (four-pillar follow-up, BAMFAM, universal objection loops, Ch. 6 email nurture), ACQ AI action plan and in-home setter script, and the 176-call Biscayne Water objection playbook.</li>
+<li><strong>Copy lens:</strong> Halbert (A-pile, word pictures, exact details, hard close) and Ogilvy (flag the prospect, name the city, facts over adjectives, helpful information).</li>
+<li><strong>Offer facts used, and only these:</strong> in-home water test at your sink, 45 to 60 minutes, no cost and no obligation; <span class="mf">{{specialist_name}}</span> builds the recommendation and can put an install date on the calendar at the visit; $0 down, 0% interest, payments as low as $69/mo; extended 15 year warranty; 1000+ customers, 5 stars; local team in Coral Gables; install takes 4 to 6 hours with water off only 30 to 45 minutes; Doug's 5-minute pre-sales VSL; EWG Tap Water Database figures per utility; Miami-Dade WASD 2025 report; FIU PFAS study (Miami Herald, Aug 7, 2026). Miami-Dade and Broward only.</li>
+<li><strong>Not used on purpose:</strong> system prices (ads rule: never name a price), Black Friday terms (they end), the word "free" (Doug, Nov 23; "no cost" is used instead), "lifetime" warranty, any gift or incentive we have not approved.</li>
+<li><strong>SMS rules:</strong> first text in every lane carries the STOP line. Emails use Close's standard unsubscribe footer <code><span class="mf">{{unsubscribe_link}}</span></code> (AG, Nov 25). Send window: new leads 9 AM to 8 PM ET; booking reminders 8 AM to 8 PM ET (both as live today).</li>
+</ul>
+<h3>Merge fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+<th>Fallback if blank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="mf">{{first_name}}</span></code></td>
+<td>contact first name</td>
+<td>"there" / "hola" with no name</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{city}}</span></code></td>
+<td>lead city or ZIP city (English form has ZIP; Spanish form has no ZIP)</td>
+<td>"your area" / "su zona"</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{concern}}</span></code></td>
+<td>Meta form answer: main water problem (EN field cf_3Cxv…, ES field cf_8Y51…)</td>
+<td>drop the sentence</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{rep_name}}</span></code></td>
+<td>setter who owns the new lead</td>
+<td>"the biscayne water team"</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{specialist_name}}</span></code></td>
+<td>name on the Calendly meeting</td>
+<td>"our senior water specialist"</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{appt_when}}</span></code> / <code><span class="mf">{{appt_day}}</span></code> / <code><span class="mf">{{appt_time}}</span></code></td>
+<td>from the meeting: "tomorrow at 2pm", "Sunday", "2:00pm"</td>
+<td>none (in-home lane only)</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{vsl_link}}</span></code></td>
+<td>Doug's unlisted pre-sales video</td>
+<td>hold the VSL lines until the link exists</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{calendly_link}}</span></code></td>
+<td>https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{ewg_lines}}</span></code> / <code><span class="mf">{{ewg_link}}</span></code></td>
+<td>top 2 to 3 EWG findings for that utility, only where EWG has a page</td>
+<td>skip the block, never invent levels</td>
+</tr>
+<tr>
+<td><code><span class="mf">{{unsubscribe_link}}</span></code></td>
+<td>Close unsubscribe footer</td>
+<td>required on every email</td>
+</tr>
+</tbody>
+</table>
+<h3>Stop rules (all three lanes)</h3>
+<p>Any inbound text, a call over 2 minutes, a booked meeting, a Sold / Not Sold / Send Agreement / Water Consult Completed card, status leaving Potential, or a Housecall Pro customer ID pauses the new-lead lanes (these are the live Close filters). A booking moves the lead into the in-home lane. In the in-home lane, a YES reply skips the "please confirm" texts but keeps the logistics texts; any other reply pauses automation and Amanda answers by hand.</p>
+<h2>1. In-home appointment leads (booked on Calendly) · setter: Amanda</h2>
+<p><strong>Goal:</strong> show up, both decision makers home, primed to decide at the visit. <strong>Clock:</strong> booking time and appointment time. ACQ names four reasons people miss appointments: they forget, logistics, they do not see the value, something blocks them. Every touch below is aimed at one of those four.</p>
+<h3>Timing table</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>When</th>
+<th>Channel</th>
+<th>From</th>
+<th>Job</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IH1</td>
+<td>On booking, T+0</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>confirm + reply YES</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IH2</td>
+<td>T+5 min</td>
+<td>Email</td>
+<td>Doug</td>
+<td>VSL, EWG for their city, both DMs, what happens</td>
+<td>Proposed (from Nov 29 emails)</td>
+</tr>
+<tr>
+<td>IH3</td>
+<td>T+1 h, if no YES</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>lock both decision makers</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IH4</td>
+<td>Booking +1 day, only if visit is 3+ days out</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>watch the VSL</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IH5</td>
+<td>Midpoint, only if visit is 4+ days out</td>
+<td>Email</td>
+<td>Doug</td>
+<td>5 questions people ask before the test</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td>IH6</td>
+<td>24 h before</td>
+<td>SMS</td>
+<td>Biscayne Water</td>
+<td>reminder + YES</td>
+<td>BUILT, off</td>
+</tr>
+<tr>
+<td>IH7</td>
+<td>7 PM night before</td>
+<td>Call task, then SMS if no answer</td>
+<td>Amanda</td>
+<td>night-before confirm</td>
+<td>Task LIVE, SMS proposed</td>
+</tr>
+<tr>
+<td>IH8</td>
+<td>3 h before (8 AM clamp)</td>
+<td>SMS</td>
+<td>Biscayne Water</td>
+<td>shutoff + under-sink access</td>
+<td>BUILT, off</td>
+</tr>
+<tr>
+<td>IH9</td>
+<td>~30 min before</td>
+<td>SMS</td>
+<td>Specialist</td>
+<td>on the way + VSL</td>
+<td>Spec (Chad's line)</td>
+</tr>
+</tbody>
+</table>
+<h3>IH1 · On booking, T+0 · SMS · Amanda</h3>
+<blockquote>
+<p>hey <span class="mf">{{first_name}}</span>, its amanda w/ biscayne water. ur in-home water test is set for <span class="mf">{{appt_when}}</span>. <span class="mf">{{specialist_name}}</span> will test ur water right at ur sink so u can see whats in it. reply YES to lock it in (reply STOP to opt out)</p>
+</blockquote>
+<p><strong>ACQ:</strong> speed + reminders (reason 1, they forget); a written YES is a small public commitment. <strong>Why:</strong> some Calendly bookers never got a first text, so STOP stays on.</p>
+<h3>IH2 · T+5 min · Email · Doug (info@)</h3>
+<p><strong>Subject:</strong> <span class="mf">{{first_name}}</span>, here's what happens at your water test <span class="mf">{{appt_day}}</span><br />
+<strong>Preheader:</strong> A specialist will test your water right at your sink. Reply YES to confirm.</p>
+<blockquote>
+<p>Hi <span class="mf">{{first_name}}</span>,</p>
+<p>You booked an in-home water test with Biscayne Water for <span class="mf">{{appt_when}}</span>.</p>
+<p>Picture this. You're standing at your kitchen sink. <span class="mf">{{specialist_name}}</span> tests the water right in front of you, and you see what's actually in it.</p>
+<p>You told us about <span class="mf">{{concern}}</span>. That's where we'll start.</p>
+<p>Here's what EWG found in the utility that serves <span class="mf">{{city}}</span>. This is the utility's report, not a test of your faucet yet. That's what we'll do at your sink.<br />
+<span class="mf">{{ewg_lines}}</span><br />
+See the full EWG report: <span class="mf">{{ewg_link}}</span></p>
+<p>Before we get there, watch the short video I made: <span class="mf">{{vsl_link}}</span>. It walks through what's in South Florida water and exactly what happens during the visit, so nothing is a surprise.</p>
+<p>Please have your spouse, partner, or anyone who helps decide on the home there too. It's easier to answer everyone's questions once than to have someone hear it secondhand.</p>
+<p>What <span class="mf">{{specialist_name}}</span> will do:<br />
+1. Test your tap water at the sink, in front of you<br />
+2. Show you what's in it, and what that means for your home<br />
+3. Go over your options and answer your questions</p>
+<p>The visit takes 45 to 60 minutes. There is no cost and no obligation.</p>
+<p>Reply YES to this email to confirm. If the time no longer works, pick a new one here: <span class="mf">{{calendly_link}}</span>, or just reply and we'll help.</p>
+<p>Doug<br />
+Biscayne Water</p>
+<p>P.S. Reply YES now so we keep your time on the calendar. Then watch the video, and have everyone who decides on the home there with you.</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> VSL before every sales conversation (the "six inch putt"); value (reason 3); logistics (reason 2); both decision makers. <strong>Halbert/Ogilvy:</strong> word picture at the sink, their own words (<span class="mf">{{concern}}</span>), exact EWG numbers for their city. If EWG has no page for the utility (private well), use the Nov 29 well paragraph and skip numbers.</p>
+<h3>IH3 · T+1 h, only if no YES · SMS · Amanda</h3>
+<blockquote>
+<p>quick one <span class="mf">{{first_name}}</span>, who else at the house helps decide on stuff like this? we like having everyone there so nobody hears the results secondhand. can they make <span class="mf">{{appt_when}}</span>?</p>
+</blockquote>
+<p><strong>ACQ:</strong> setter checklist "both decision-makers attending"; spouse came up on 21.6% of our 176 calls. Solving it before the visit beats handling it at the table.</p>
+<h3>IH4 · Booking +1 day, only if the visit is 3+ days away · SMS · Amanda</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span> did u get a chance to watch doug's 5 min video? it shows exactly what <span class="mf">{{specialist_name}}</span> does at the visit so nothing is a surprise: <span class="mf">{{vsl_link}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> value decays while they wait. Show Up Rate: the further out the visit, the more it costs them on the day, so put value in front of them in between.</p>
+<h3>IH5 · Midpoint, only if the visit is 4+ days away · Email · Doug</h3>
+<p><strong>Subject:</strong> 5 things people ask before their water test</p>
+<blockquote>
+<p>Hi <span class="mf">{{first_name}}</span>,</p>
+<p>Before your visit on <span class="mf">{{appt_day}}</span>, here are the five questions homeowners ask us most.</p>
+<p><strong>1. How long does it take?</strong> 45 to 60 minutes at your home.</p>
+<p><strong>2. Do I have to buy something?</strong> No. There's no cost and no obligation. If the recommendation fixes what you told us about, <span class="mf">{{specialist_name}}</span> can put your install date on the calendar right there. If not, you'll still know exactly what's in your water.</p>
+<p><strong>3. What will it cost me each month?</strong> That depends on the system your home needs. If it's a fit, there's a $0 down, 0% interest option with payments as low as $69/mo.</p>
+<p><strong>4. What about the install?</strong> Our local team in Coral Gables does it. It takes 4 to 6 hours, and your water is only off for 30 to 45 minutes.</p>
+<p><strong>5. What if something breaks later?</strong> You get an extended 15 year warranty. We've done this for 1000+ South Florida customers, with 5 stars.</p>
+<p>See you <span class="mf">{{appt_day}}</span>. Reply YES if you're still good, or pick a new time here: <span class="mf">{{calendly_link}}</span>.</p>
+<p>Doug<br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> pre-handle the top objections (price 29.0%, need time 17.0%) in writing so the visit starts closer to yes; Ch. 6 nurture format (hook, value, CTA). <strong>Ogilvy:</strong> helpful information pulls more readers than claims.</p>
+<h3>IH6 · 24 h before · SMS · BUILT, off (exact live zap copy)</h3>
+<blockquote>
+<p>Hi {first name}, it's Biscayne Water. You're booked for your in-home water test {when}. {Who} will test your tap water right in front of you and show you exactly what's in it. Please have everyone who decides on the home there. Reply YES to confirm. Reply STOP to opt out.</p>
+</blockquote>
+<p><strong>ACQ:</strong> 24-hour reminder plus both decision makers. Turn on once the shared text number is set.</p>
+<h3>IH7 · 7 PM night before · Call task (LIVE) then SMS if no answer · Amanda</h3>
+<p>Task copy is live: "Night-before confirm call… Call to confirm time + both decision makers. No reply = cancel and rebook." Text only if the call is not answered:</p>
+<blockquote>
+<p>hey <span class="mf">{{first_name}}</span>, amanda again. just tried u to confirm <span class="mf">{{appt_when}}</span>. still good? reply YES, or reply R and i'll move it to a better time</p>
+</blockquote>
+<p><strong>ACQ:</strong> night-before confirm protects the specialist's calendar. "Reply R" makes rescheduling one letter, so a blocked lead (reason 4) rebooks instead of ghosting.</p>
+<h3>IH8 · 3 h before (8 AM clamp) · SMS · BUILT, off (exact live zap copy)</h3>
+<blockquote>
+<p>{first name}, {who} is set for {when}. We'll need to reach your main water shutoff and the space under your kitchen sink. Reply YES if you're still good, or text us here if anything changed. - Biscayne Water</p>
+</blockquote>
+<p><strong>ACQ:</strong> logistics (reason 2). A practical instruction makes the visit feel real and gets them home.</p>
+<h3>IH9 · ~30 min before · SMS · Specialist (Chad's line, spec)</h3>
+<blockquote>
+<p>Hey {first name}, I'll be there in about 30 minutes. If you haven't checked this out yet, our founder made a video just for you. <span class="mf">{{vsl_link}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> last pre-frame in the driveway; people who skipped the VSL get one more chance.</p>
+<h3>No-show branch (specialist marks no-show, or no answer at the door 10 min after start)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>When</th>
+<th>Channel</th>
+<th>From</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NS1</td>
+<td>Start +10 min</td>
+<td>SMS + call</td>
+<td>Amanda</td>
+<td>are you close / what came up</td>
+</tr>
+<tr>
+<td>NS2</td>
+<td>Same day, +2 h</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>rebook, two options, within 24 to 72 h</td>
+</tr>
+<tr>
+<td>NS3</td>
+<td>Next day</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>one more rebook ask</td>
+</tr>
+<tr>
+<td>NS4</td>
+<td>Day 2</td>
+<td>Email</td>
+<td>Doug</td>
+<td>no guilt, value, rebook link</td>
+</tr>
+<tr>
+<td>NS5</td>
+<td>Day 5</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>takeaway; then English or Spanish new-lead lane from its Day 7 step</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NS1</strong> · SMS + call</p>
+<blockquote>
+<p>hey <span class="mf">{{first_name}}</span>, <span class="mf">{{specialist_name}}</span> is at ur place for the <span class="mf">{{appt_time}}</span> water test. are u close? if something came up just reply and we'll sort out a new time</p>
+</blockquote>
+<p><strong>NS2</strong> · SMS (Nov 25 proposal, "tomorrow" swapped for two windows so a delayed send can't land on the wrong day)</p>
+<blockquote>
+<p>hey <span class="mf">{{first_name}}</span>, we missed u at today's in-home water test. want to pick a new time? is a morning or an evening better for u this week? - amanda</p>
+</blockquote>
+<p><strong>NS3</strong> · SMS (Nov 25 proposal)</p>
+<blockquote>
+<p><span class="mf">{{first_name}}</span> we still want to test ur water at the house. what day works this week? - amanda</p>
+</blockquote>
+<p><strong>NS4</strong> · Email · Doug · <strong>Subject:</strong> We missed you, <span class="mf">{{first_name}}</span></p>
+<blockquote>
+<p>Hi <span class="mf">{{first_name}}</span>,</p>
+<p>We came by for your water test and couldn't catch you. No problem, it happens.</p>
+<p>You still have the same thing waiting for you: a specialist tests your water at your sink, shows you what's in it, and walks you through your options. 45 to 60 minutes, no cost, no obligation.</p>
+<p>If you haven't seen it yet, here's the 5-minute video on what we look for: <span class="mf">{{vsl_link}}</span></p>
+<p>Pick a new time here: <span class="mf">{{calendly_link}}</span>, or reply with a day that works for you and whoever helps decide on the home.</p>
+<p>Doug<br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>NS5</strong> · SMS</p>
+<blockquote>
+<p><span class="mf">{{first_name}}</span> should i take ur in-home test off the books, or do u still want to see whats in ur water? reply 1 to rebook or 2 to close it out - amanda</p>
+</blockquote>
+<p><strong>ACQ:</strong> no-show recovery sits with the setter: rebook with both decision makers in 24 to 72 hours (ACQ AI plan, week 4). Two-option close (BAMFAM). No guilt trip and no invented deadline; the expensive loss already happened.</p>
+<h3>Reschedule / cancel branch (Calendly cancel, or they reply R / "something came up")</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>When</th>
+<th>Channel</th>
+<th>From</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RS1</td>
+<td>Within 5 min</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>make rebooking easy</td>
+</tr>
+<tr>
+<td>RS2</td>
+<td>+1 day if not rebooked</td>
+<td>SMS</td>
+<td>Amanda</td>
+<td>24 to 72 h, both DMs</td>
+</tr>
+<tr>
+<td>RS3</td>
+<td>+3 days</td>
+<td>Email, then SMS</td>
+<td>Doug, Amanda</td>
+<td>run NS4, then NS5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RS1</strong></p>
+<blockquote>
+<p>no problem <span class="mf">{{first_name}}</span>, life happens. want to grab a new time now? is earlier in the week or the weekend better? or pick one here: <span class="mf">{{calendly_link}}</span></p>
+</blockquote>
+<p><strong>RS2</strong></p>
+<blockquote>
+<p><span class="mf">{{first_name}}</span>, ur water test is still no cost and no obligation. what day in the next few days works for u and whoever helps decide on the house?</p>
+</blockquote>
+<p>When they rebook, restart at IH1 without the STOP line. <strong>ACQ:</strong> a blocked lead (reason 4) is a logistics problem, not a lost lead. ACQ also says selling on weekends adds about 40%, so offer the weekend.</p>
+<h3>In-home lane, Spanish bookers (same clock, natural Spanish)</h3>
+<ul>
+<li><strong>IH1-ES:</strong> hola <span class="mf">{{first_name}}</span>, le escribe amanda de biscayne water. su prueba de agua en casa quedó para <span class="mf">{{appt_when}}</span>. <span class="mf">{{specialist_name}}</span> va a probar el agua ahí en su fregadero para que usted vea qué tiene. responda SÍ para confirmar (responda STOP para no recibir mensajes)</li>
+<li><strong>IH3-ES:</strong> una pregunta rápida <span class="mf">{{first_name}}</span>: ¿quién más en la casa decide estas cosas? nos gusta que estén todos, así nadie se entera de segunda mano. ¿pueden estar <span class="mf">{{appt_when}}</span>?</li>
+<li><strong>IH7-ES:</strong> hola <span class="mf">{{first_name}}</span>, soy amanda otra vez. le llamé para confirmar <span class="mf">{{appt_when}}</span>. ¿sigue en pie? responda SÍ, o responda R y se la cambio para otro día</li>
+<li><strong>NS2-ES:</strong> hola <span class="mf">{{first_name}}</span>, no le encontramos hoy para la prueba de agua. ¿buscamos otra hora? ¿le queda mejor por la mañana o por la tarde esta semana? - amanda</li>
+<li><strong>RS1-ES:</strong> no se preocupe <span class="mf">{{first_name}}</span>, a cualquiera le pasa. ¿buscamos otra hora ahora? ¿le queda mejor entre semana o el fin de semana? o escoja aquí: <span class="mf">{{calendly_link}}</span></li>
+</ul>
+<p>Use the Spanish version of the Nov 29 confirmation email as IH2 for Spanish bookers.</p>
+<h2>2. English new leads (Meta lead form, not booked) · setter: <span class="mf">{{rep_name}}</span> · VSL from Doug</h2>
+<p><strong>Goal:</strong> a real conversation in week one, then an in-home test on the calendar. ACQ AI on our data: only 32.8% of new leads get a real conversation in week one, and that's where the sales come from. <strong>Clock:</strong> form submit. The setter call within 60 seconds and the double dial run alongside; these messages are the written half.</p>
+<h3>Timing table</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>When</th>
+<th>Channel</th>
+<th>From</th>
+<th>Job</th>
+<th>ACQ principle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EN1</td>
+<td>T+0 (under 60 s)</td>
+<td>SMS</td>
+<td>rep</td>
+<td>is this the best number</td>
+<td>Speed to lead</td>
+</tr>
+<tr>
+<td>EN2</td>
+<td>T+5 min</td>
+<td>Email</td>
+<td>Doug</td>
+<td>5-min VSL</td>
+<td>VSL pre-frame</td>
+</tr>
+<tr>
+<td>EN3</td>
+<td>T+1 h</td>
+<td>SMS</td>
+<td>rep</td>
+<td>city water or well</td>
+<td>Qualify, question = reply</td>
+</tr>
+<tr>
+<td>EN4</td>
+<td>T+4 h</td>
+<td>SMS</td>
+<td>rep</td>
+<td>morning or evening for the test</td>
+<td>Two-option close</td>
+</tr>
+<tr>
+<td>EN5</td>
+<td>Day 1</td>
+<td>SMS</td>
+<td>rep</td>
+<td>which problem is it</td>
+<td>Personalization</td>
+</tr>
+<tr>
+<td>EN6</td>
+<td>Day 1, +2 h</td>
+<td>Email</td>
+<td>rep</td>
+<td>EWG report for <span class="mf">{{city}}</span></td>
+<td>Helpful info, specifics</td>
+</tr>
+<tr>
+<td>EN7</td>
+<td>Day 2</td>
+<td>SMS</td>
+<td>rep</td>
+<td>proof + booking link</td>
+<td>Proof, risk reversal</td>
+</tr>
+<tr>
+<td>EN8</td>
+<td>Day 3</td>
+<td>Email</td>
+<td>rep</td>
+<td>comparing quotes? 5 things</td>
+<td>Objection: shopping</td>
+</tr>
+<tr>
+<td>EN9</td>
+<td>Day 4</td>
+<td>SMS</td>
+<td>rep</td>
+<td>both of you there</td>
+<td>Objection: spouse</td>
+</tr>
+<tr>
+<td>EN10</td>
+<td>Day 7</td>
+<td>SMS</td>
+<td>rep</td>
+<td>close out your file?</td>
+<td>Takeaway</td>
+</tr>
+<tr>
+<td>EN11</td>
+<td>Day 10</td>
+<td>Email</td>
+<td>Doug</td>
+<td>waiting until after the holidays?</td>
+<td>Objection: later</td>
+</tr>
+<tr>
+<td>EN12</td>
+<td>Day 14</td>
+<td>SMS</td>
+<td>rep</td>
+<td>last text, reply TEST</td>
+<td>Final takeaway + easy yes</td>
+</tr>
+<tr>
+<td>then</td>
+<td>Weekly</td>
+<td>Email</td>
+<td>Doug</td>
+<td>Hook, Value, CTA, P.S.</td>
+<td>Ch. 6 email nurture</td>
+</tr>
+</tbody>
+</table>
+<h3>EN1 · T+0, inside 60 seconds · SMS</h3>
+<blockquote>
+<p>hey <span class="mf">{{first_name}}</span>, its <span class="mf">{{rep_name}}</span> w/ biscayne water. saw u asked about the water at ur place in <span class="mf">{{city}}</span>. is this the best number to reach u? (reply STOP to opt out)</p>
+</blockquote>
+<p><strong>ACQ:</strong> "78% of customers buy from the first company that responds"; 391% more conversion inside 60 seconds. ACQ's own first text is a simple question because a question gets a reply. Replaces "pulling the water report," which is only true if someone actually pulls it.</p>
+<h3>EN2 · T+5 min · Email · Doug (Nov 25 proposal)</h3>
+<p><strong>Subject:</strong> Doug at Biscayne Water: 5 minutes on your South Florida water</p>
+<blockquote>
+<p>Hi <span class="mf">{{first_name}}</span>,</p>
+<p>Doug here, one of the founders of Biscayne Water.</p>
+<p>I recorded a short video for South Florida homeowners. It walks through why the white film on the shower glass keeps coming back, why a fridge filter or a little shower filter often does not finish the job, and what actually shows up in local water reports, including the things you cannot see, smell, or taste.</p>
+<p>Watch it here: <span class="mf">{{vsl_link}}</span></p>
+<p>It takes about 5 minutes. After you watch it, someone from our team will reach out, ask a few questions about your home, and if an in-home visit is the right next step, we will test your water and show you the options. You do not have to buy a system just to understand those options.</p>
+<p>If you would rather pick a time yourself, reply with a time that works today.</p>
+<p>Doug<br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> 5-P VSL before the call (proof, promise, pain, plan, picture). <strong>Ogilvy:</strong> brand, founder, place and time promise in the subject line.</p>
+<h3>EN3 · T+1 h · SMS (LIVE question)</h3>
+<blockquote>
+<p>quick one so i send the right specialist: is ur house on city water or a well? - <span class="mf">{{rep_name}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> setter checklist qualifier; well homes go to the well path. Third touch on day 0 (ACQ: about 3 texts on day 1).</p>
+<h3>EN4 · T+4 h · SMS</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span> easiest next step is a water test right at ur kitchen sink. 45-60 min, no cost, no obligation. are mornings or evenings better for u this week?</p>
+</blockquote>
+<p><strong>ACQ:</strong> sell the appointment, not the system; two-option close. <strong>Halbert:</strong> risk reversal stated plainly.</p>
+<h3>EN5 · Day 1 · SMS (LIVE copy)</h3>
+<blockquote>
+<p>most families we help reach out bc of dry skin, spots on the shower glass or buying bottled water every week. which one is it for u? - <span class="mf">{{rep_name}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> personalization pillar; the answer arms the next call. <strong>Halbert:</strong> three pictures they already live with.</p>
+<h3>EN6 · Day 1, +2 h · Email</h3>
+<p><strong>Subject:</strong> What's in <span class="mf">{{city}}</span> tap water (from EWG)</p>
+<blockquote>
+<p>Hi <span class="mf">{{first_name}}</span>,</p>
+<p>I looked up the water utility that serves <span class="mf">{{city}}</span> in the EWG Tap Water Database. Here's what it shows:<br />
+<span class="mf">{{ewg_lines}}</span><br />
+Full report: <span class="mf">{{ewg_link}}</span></p>
+<p>Two things to know. This is the utility's report, not a test of your faucet. And the utility tests at the plant and a sample of homes, not inside yours. Your own pipes can change what comes out of your tap.</p>
+<p>That's why we test at your sink. A specialist comes to your home, tests the water in front of you, and shows you what's in it. 45 to 60 minutes, no cost, no obligation.</p>
+<p>Pick a time here: <span class="mf">{{calendly_link}}</span>, or reply with a morning or evening that works.</p>
+<p><span class="mf">{{rep_name}}</span><br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ/Ogilvy:</strong> helpful information hooks more readers; a real number for their own city beats "your area." <strong>Halbert:</strong> exact details make it believable. If EWG has no page for the utility, send the fallback line "your city's report doesn't show what's in your own pipes" and skip the numbers.</p>
+<h3>EN7 · Day 2 · SMS</h3>
+<blockquote>
+<p>fyi <span class="mf">{{first_name}}</span>, we've done this for 1000+ south florida homes, 5 stars. the test is at ur sink so u see the results urself. want me to grab u a time? <span class="mf">{{calendly_link}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> proof before the ask. <strong>Ogilvy:</strong> facts, not adjectives.</p>
+<h3>EN8 · Day 3 · Email</h3>
+<p><strong>Subject:</strong> Getting other quotes? Compare these 5 things first</p>
+<blockquote>
+<p>Hi <span class="mf">{{first_name}}</span>,</p>
+<p>If you're getting a few water quotes, good. You should compare.</p>
+<p>Just know a lower number and a higher number are often not for the same system. Before you compare price, compare these five things:</p>
+<ol>
+<li><strong>The exact equipment.</strong> Brand, size, and what it's built to reduce.</li>
+<li><strong>What it covers.</strong> The whole home, or one faucet.</li>
+<li><strong>The install.</strong> Who does it, how long it takes, and how long your water is off. Ours takes 4 to 6 hours, with water off for 30 to 45 minutes.</li>
+<li><strong>The warranty.</strong> Ours is an extended 15 year warranty.</li>
+<li><strong>What happens after.</strong> Who you call when you need service.</li>
+</ol>
+<p>Once the right system is picked, there's a $0 down, 0% interest option with payments as low as $69/mo.</p>
+<p>The easiest way to compare is to have your water tested first, so every quote is for your actual water. Pick a time here: <span class="mf">{{calendly_link}}</span>, and if you already have another quote, bring it. We'll go through it together line by line.</p>
+<p><span class="mf">{{rep_name}}</span><br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ playbook, objection #1 (shopping, 30.1% of calls):</strong> "compare apples to apples," get the written scope, book a review. Financing comes after the system is chosen, never invented beyond the approved line.</p>
+<h3>EN9 · Day 4 · SMS</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span> one thing that helps: most homeowners have their spouse or partner there for the test so u both see the same results. what evening works for both of u?</p>
+</blockquote>
+<p><strong>ACQ playbook, objection #3 (spouse, 21.6%):</strong> "the goal is for both of you to have the same facts." Two-option close by time of day.</p>
+<h3>EN10 · Day 7 · SMS (LIVE copy)</h3>
+<blockquote>
+<p>should i close out ur file <span class="mf">{{first_name}}</span>? - <span class="mf">{{rep_name}}</span></p>
+</blockquote>
+<p><strong>ACQ/Halbert:</strong> takeaway close gives a reason to reply.</p>
+<h3>EN11 · Day 10 · Email · Doug</h3>
+<p><strong>Subject:</strong> Waiting until after the holidays?</p>
+<blockquote>
+<p>Hi <span class="mf">{{first_name}}</span>,</p>
+<p>A lot of people tell us they want to wait until January. That's fine.</p>
+<p>But waiting to install is different from waiting to decide. If you already want better water at home, you can get the test done now, see what's in your water, and pick an install date that fits your schedule.</p>
+<p>The test is 45 to 60 minutes at your kitchen sink. No cost, no obligation. You leave with real numbers for your own home instead of a guess.</p>
+<p>Pick a time here: <span class="mf">{{calendly_link}}</span>, or reply with the week that works and we'll put it on the calendar now, so this doesn't get lost after the holidays.</p>
+<p>Doug<br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ playbook, objection #4 (later/holidays, 21.6%):</strong> "is January when you want the installation, or when you want to make the decision?" Book a date now. No fake deadline.</p>
+<h3>EN12 · Day 14 · SMS</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span> last text from me. if u still want to know whats in ur water, reply TEST and i'll send 2 times. if not, all good, i'll stop texting - <span class="mf">{{rep_name}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> reach out at least 5 times (ACQ: 44% of salespeople stop after one try); end with one easy word to reply. Then the lead drops to a weekly Doug email (Hook, Value, CTA, P.S.), which ACQ says drives 25 to 45% of revenue.</p>
+<h2>3. Spanish new leads (Meta Spanish form, not booked) · setter: Eddie</h2>
+<p><strong>Not a translation.</strong> Same goal (conversation, then a booked test), different angles: ask the city first (the Spanish form has no ZIP), give them the choice of call or text, lead with family and the bottled-water jugs, use the FIU study that names Hialeah, La Pequeña Habana and Homestead, and close on the whole household being there. Voice: warm, "usted," the way a Miami rep texts a homeowner. Fewer emails than English, more short texts.</p>
+<h3>Timing table</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>When</th>
+<th>Channel</th>
+<th>From</th>
+<th>Job</th>
+<th>ACQ principle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ES1</td>
+<td>T+0 (under 60 s)</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>which city do you live in</td>
+<td>Speed + question</td>
+</tr>
+<tr>
+<td>ES2</td>
+<td>T+10 min</td>
+<td>Email</td>
+<td>Eddie</td>
+<td>what the visit is, local team</td>
+<td>Pre-frame</td>
+</tr>
+<tr>
+<td>ES3</td>
+<td>T+1 h</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>call or text, your choice</td>
+<td>Convenience pillar</td>
+</tr>
+<tr>
+<td>ES4</td>
+<td>T+3 h</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>city water or well</td>
+<td>Qualify</td>
+</tr>
+<tr>
+<td>ES5</td>
+<td>Day 1</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>jugs, chlorine smell, white spots</td>
+<td>Personalization</td>
+</tr>
+<tr>
+<td>ES6</td>
+<td>Day 2</td>
+<td>Email</td>
+<td>Eddie</td>
+<td>what FIU found by neighborhood</td>
+<td>Helpful info, local facts</td>
+</tr>
+<tr>
+<td>ES7</td>
+<td>Day 3</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>weekday or weekend</td>
+<td>Two-option close, weekends</td>
+</tr>
+<tr>
+<td>ES8</td>
+<td>Day 5</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>whole household there</td>
+<td>Objection: spouse/family</td>
+</tr>
+<tr>
+<td>ES9</td>
+<td>Day 7</td>
+<td>Email</td>
+<td>Eddie</td>
+<td>wait until January?</td>
+<td>Objection: later</td>
+</tr>
+<tr>
+<td>ES10</td>
+<td>Day 9</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>¿cierro su archivo?</td>
+<td>Takeaway</td>
+</tr>
+<tr>
+<td>ES11</td>
+<td>Day 14</td>
+<td>SMS</td>
+<td>Eddie</td>
+<td>last text, reply AGUA</td>
+<td>Final takeaway</td>
+</tr>
+<tr>
+<td>then</td>
+<td>Monthly</td>
+<td>Email</td>
+<td>Eddie</td>
+<td>Spanish nurture</td>
+<td>Ch. 6 email nurture</td>
+</tr>
+</tbody>
+</table>
+<h3>ES1 · T+0, inside 60 seconds · SMS</h3>
+<blockquote>
+<p>hola <span class="mf">{{first_name}}</span>, le escribe eddie de biscayne water. vi que nos escribió sobre el agua de su casa. ¿en qué ciudad vive? así le digo qué reporta el agua de su zona (responda STOP para no recibir mensajes)</p>
+</blockquote>
+<p><strong>ACQ:</strong> speed to lead, first text is a question. Practical too: the Spanish form doesn't ask for a ZIP, so the city tells us the utility and whether we serve them (Miami-Dade and Broward only). Eddie has to actually send the report line when they answer.</p>
+<h3>ES2 · T+10 min · Email · Eddie</h3>
+<p><strong>Subject:</strong> <span class="mf">{{first_name}}</span>, gracias por escribirnos sobre el agua de su casa</p>
+<blockquote>
+<p>Hola <span class="mf">{{first_name}}</span>,</p>
+<p>Le escribe Eddie, de Biscayne Water. Somos un equipo local, aquí en Coral Gables, y trabajamos con familias en Miami-Dade y Broward.</p>
+<p>Le cuento cómo funciona, para que sepa qué esperar:</p>
+<ol>
+<li>Un especialista va a su casa y prueba el agua ahí en su fregadero, frente a usted.</li>
+<li>Le enseña qué tiene el agua y qué significa para su familia.</li>
+<li>Le explica las opciones y responde todas sus preguntas.</li>
+</ol>
+<p>Son de 45 a 60 minutos. No tiene costo y no hay compromiso.</p>
+<p>El agua de la ciudad puede cumplir la ley y todavía traer cosas que usted no ve, no huele y no sabe. La única forma de saber qué sale de su llave es probarla.</p>
+<p>Escoja el día que le quede mejor aquí: <span class="mf">{{calendly_link}}</span>, o contésteme este correo y yo le busco la hora.</p>
+<p>A la orden,<br />
+Eddie<br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ:</strong> pre-frame the visit (sell the appointment). <strong>Ogilvy:</strong> flag the prospect and the place; local team is a fact, not an adjective. Doug's VSL is English only, so the Spanish lane pre-frames in writing until there is a Spanish video.</p>
+<h3>ES3 · T+1 h · SMS</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span>, ¿prefiere que le llame o seguimos por aquí por texto? lo que le sea más cómodo - eddie</p>
+</blockquote>
+<p><strong>ACQ:</strong> convenience is one of the four follow-up pillars. Letting them choose the channel gets more replies than pushing a call.</p>
+<h3>ES4 · T+3 h · SMS</h3>
+<blockquote>
+<p>una pregunta rápida para mandarle al especialista correcto: ¿su casa tiene agua de la ciudad o de pozo? - eddie</p>
+</blockquote>
+<p><strong>ACQ:</strong> setter qualifier (city vs well changes the test and the system). Fills the gap Viktor's Nov 22 review flagged in the Spanish draft.</p>
+<h3>ES5 · Day 1 · SMS</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span>, muchas familias nos llaman porque se cansaron de cargar garrafones, por el olor a cloro o por las manchas blancas en la ducha. ¿cuál es su caso? - eddie</p>
+</blockquote>
+<p><strong>ACQ:</strong> personalization; their answer is the hook for the call. <strong>Halbert:</strong> pictures from their own kitchen and bathroom (the jugs, the smell, the glass).</p>
+<h3>ES6 · Day 2 · Email · Eddie</h3>
+<p><strong>Subject:</strong> Hialeah, La Pequeña Habana, Homestead: lo que encontró FIU en el agua</p>
+<blockquote>
+<p>Hola <span class="mf">{{first_name}}</span>,</p>
+<p>En agosto, el Miami Herald publicó una investigación de la Universidad Internacional de la Florida (FIU). Encontraron que entre el 80 y el 95 por ciento de las muestras de 18 códigos postales de Miami-Dade estaban por encima del nuevo límite federal de 4 ppt para PFAS, los "químicos eternos". Los niveles más altos estaban en La Pequeña Habana, Hialeah, Grapeland Heights cerca del aeropuerto, Homestead y Pembroke Pines.</p>
+<p>El propio informe de 2025 de Miami-Dade dice que el agua cumplió todas las normas actuales. El mismo informe muestra PFOS de hasta 33 ppt. El límite federal de 4 ppt empieza a contar en 2029.</p>
+<p>Cumplir la ley no es lo mismo que agua sin nada.</p>
+<p>Es el agua con la que usted cocina, con la que se bañan los niños y la que toma la familia. Por eso la probamos en su casa, en su fregadero, frente a usted. De 45 a 60 minutos, sin costo y sin compromiso.</p>
+<p>Escoja su día aquí: <span class="mf">{{calendly_link}}</span>, o contésteme con el día que le quede mejor.</p>
+<p>A la orden,<br />
+Eddie<br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+<p>Fuentes: Miami Herald, 7 de agosto de 2026 (investigación de FIU); Informe de Calidad del Agua 2025 del Departamento de Agua y Alcantarillado de Miami-Dade.</p>
+</blockquote>
+<p><strong>Broward version:</strong> swap paragraphs 1 and 2 for <code><span class="mf">{{ewg_lines}}</span></code> for their utility (EWG Tap Water Database), keep the rest. <strong>Halbert:</strong> exact numbers and named neighborhoods make it believable. <strong>Ogilvy:</strong> news plus a benefit, localized. Every figure is from our AEO page sources (checked Nov 22).</p>
+<h3>ES7 · Day 3 · SMS</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span>, la prueba es en su cocina, frente a usted. 45 a 60 min, sin costo y sin compromiso. ¿le queda mejor entre semana o el fin de semana? - eddie</p>
+</blockquote>
+<p><strong>ACQ:</strong> two-option close; selling on weekends adds about 40%, so offer it up front.</p>
+<h3>ES8 · Day 5 · SMS</h3>
+<blockquote>
+<p>para que nadie tenga que explicarlo después, lo ideal es que estén todos los que deciden en la casa, su pareja o sus papás. ¿qué día pueden estar juntos? - eddie</p>
+</blockquote>
+<p><strong>ACQ playbook, objection #3 (ES):</strong> "Deben decidirlo juntos." Names parents too, so the question fits a home where more than one generation decides.</p>
+<h3>ES9 · Day 7 · Email · Eddie</h3>
+<p><strong>Subject:</strong> ¿Mejor esperar a enero?</p>
+<blockquote>
+<p>Hola <span class="mf">{{first_name}}</span>,</p>
+<p>Mucha gente nos dice que prefiere esperar hasta después de las fiestas. Está bien.</p>
+<p>Pero esperar para instalar no es lo mismo que esperar para decidir. Puede hacer la prueba ahora, ver qué tiene el agua de su casa, y escoger la fecha de instalación cuando le convenga.</p>
+<p>Unos datos para que tenga todo claro:<br />
+- Más de 1000 clientes, 5 estrellas.<br />
+- Garantía extendida de 15 años.<br />
+- $0 de entrada, 0% de interés, pagos desde $69 al mes.<br />
+- La instalación toma de 4 a 6 horas, y el agua se corta solo de 30 a 45 minutos.</p>
+<p>Escoja su día aquí: <span class="mf">{{calendly_link}}</span>, o dígame qué semana le sirve y la dejamos en el calendario desde ahora, para que no se pierda con las fiestas.</p>
+<p>A la orden,<br />
+Eddie<br />
+Biscayne Water</p>
+<p><span class="mf">{{unsubscribe_link}}</span></p>
+</blockquote>
+<p><strong>ACQ playbook, objection #4 (ES):</strong> separate deciding from installing; book a specific date. Proof and the money line are the approved house lines only.</p>
+<h3>ES10 · Day 9 · SMS (draft copy, kept)</h3>
+<blockquote>
+<p>¿cierro su archivo <span class="mf">{{first_name}}</span>? - eddie</p>
+</blockquote>
+<h3>ES11 · Day 14 · SMS</h3>
+<blockquote>
+<p><span class="mf">{{first_name}}</span>, último mensaje mío. si todavía quiere saber qué tiene el agua de su casa, responda AGUA y le mando dos horarios. si no, no se preocupe, no le escribo más por aquí - eddie</p>
+</blockquote>
+<p><strong>ACQ:</strong> five-plus touches, then a one-word yes. After this, a monthly Spanish email (Hook, Value, CTA, P.S.).</p>
+<h2>4. How the three sequences differ</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>In-home (booked)</th>
+<th>English new</th>
+<th>Spanish new</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>show up, both DMs, ready to decide</td>
+<td>first conversation, then a booked test</td>
+<td>same as English</td>
+</tr>
+<tr>
+<td>Clock</td>
+<td>booking + appointment time</td>
+<td>form submit, 14 days</td>
+<td>form submit, 14 days</td>
+</tr>
+<tr>
+<td>Sender</td>
+<td>Amanda (SMS), Doug (email), specialist (on the way)</td>
+<td>assigned setter, Doug on VSL emails</td>
+<td>Eddie</td>
+</tr>
+<tr>
+<td>Main asset</td>
+<td>Doug VSL + EWG for their city</td>
+<td>Doug VSL + EWG for their city</td>
+<td>written pre-frame, FIU study by neighborhood</td>
+</tr>
+<tr>
+<td>First question</td>
+<td>reply YES</td>
+<td>is this the best number</td>
+<td>which city do you live in</td>
+</tr>
+<tr>
+<td>Angles</td>
+<td>the four no-show reasons</td>
+<td>shower spots, dry skin, bottled water, comparing quotes</td>
+<td>family, the jugs, chlorine smell, call or text, whole household</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td>no-show (5), reschedule (3)</td>
+<td>weekly email after Day 14</td>
+<td>monthly email after Day 14</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Open questions (need an owner's call before anything loads)</h2>
+<ol>
+<li><strong>New-lead sender.</strong> Steven wants Amanda on in-home only, but the live English sequence sends from Amanda. Who is <code><span class="mf">{{rep_name}}</span></code> for English new leads, and from which number? (The number the live sequence uses was flagged for call reputation on Nov 22.)</li>
+<li><strong>Spanish sender.</strong> Eddie was Chad's pick in the Nov 22 draft. Is that still right, and is there a Spanish-speaking specialist for Spanish in-home visits? This draft does not promise one.</li>
+<li><strong><code><span class="mf">{{vsl_link}}</span></code>.</strong> Still needs the unlisted URL for Doug's pre-sales video. VSL lines should stay off until it exists. Is a Spanish version planned? There is a "Doug Spanish Video Ad" in the ad account that might work as the pre-frame.</li>
+<li><strong>Show-up gift.</strong> ACQ's biggest single show-rate play is a small unconditional gift sent before the visit ($5 to $10 gift card). We have nothing approved, so it is not in the copy. Want to test it on the in-home lane? It needs an owner's yes because it spends money.</li>
+<li><strong>Proof line.</strong> The copy uses "1000+ customers, 5 stars" (the approved ad line). The setter script says "131 installs since August 22, 5.0 stars on Google." Confirm which one to use in follow-up.</li>
+<li><strong>Usted vs tú.</strong> The Spanish new-lead lane uses "usted" (like Eddie's draft); the Nov 29 Spanish confirmation used "tú." Pick one for all Spanish copy.</li>
+<li><strong>Weekend visits.</strong> ES7 and RS1 offer weekends (Sunday visits happened Nov 29). Confirm weekends stay open on the in-home calendar.</li>
+<li><strong>December offer.</strong> Black Friday terms were left out because they end. If there's a December offer, it can go into EN8, EN11 and ES9.</li>
+<li><strong>"GB-14" notes.</strong> Nothing by that name turned up on the box or in transcripts. Offers and live copy came from the Close sequence export (Nov 22), the Nov 25 new-lead proposal, the booking zap copy and the Nov 29 confirmations. If GB-14 holds different offer details, send the link and I'll check the copy against it.</li>
+<li><strong>Merge data.</strong> <code><span class="mf">{{concern}}</span></code>, <code><span class="mf">{{city}}</span></code> and <code><span class="mf">{{ewg_lines}}</span></code> need Close fields that are actually filled in (the EWG lines need a lookup step, like the Nov 29 confirmations). Until then, send the fallback versions.</li>
+</ol>
+<p><em>Built Sun Nov 29, 2026 (ET). Drafts only: nothing changed in Close, Zapier or Calendly; nothing sent.</em></p></div></body></html>
