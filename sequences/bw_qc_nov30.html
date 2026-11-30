@@ -1,0 +1,150 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Biscayne Water nurture QC · Nov 30, 2026</title><style>@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.45}
+.c{max-width:920px;margin:0 auto;padding:8px 10px 18px}
+h1{font-size:21px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11px}
+h2{font-size:16px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:13px;color:#fff;margin:12px 0 5px;page-break-after:avoid}
+a{color:#78DBFF}p{margin:0 0 6px;color:#cbd5e1}strong{color:#fff}li{color:#cbd5e1;margin:0 0 4px}
+blockquote{background:#121a25;border:1px solid #1f2a3b;border-left:3px solid #78DBFF;border-radius:10px;padding:8px 12px;margin:6px 0;page-break-inside:avoid}
+blockquote p{color:#e6edf3;margin:0 0 5px}
+code{background:#16202d;color:#FBBF24;padding:0 4px;border-radius:4px;font-size:10.5px}
+.mf{color:#FBBF24;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:10.5px}
+th,td{border:1px solid #1f2a3b;padding:5px 6px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}
+.kpi{display:flex;gap:7px;margin:8px 0}.kpi div{flex:1;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:7px;text-align:center}
+.kpi b{display:block;font-size:14px;color:#FBBF24}.kpi span{font-size:10px;color:#9fb0c6}
+em{color:#8ea3bb}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:12.6px;line-height:1.5}
+pre.flow{background:#0f1620;border:1px solid #1f2a3b;border-radius:10px;padding:10px;font-size:9.6px;line-height:1.35;color:#a7f3d0;overflow:hidden;page-break-inside:avoid;white-space:pre}
+small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:700;font-size:10.5px}.ok{background:#0f3d2a;color:#6ee7b7}.bad{background:#4a1520;color:#fda4af}.mid{background:#43320c;color:#fcd34d}</style></head><body><div class="c">
+<h1>Biscayne Water nurture QC: first 24 hours live</h1>
+<p>For Steven, Doug and AG · Mon Nov 30, 2026, 4:35 PM ET · window: launch Sun Nov 29 5:18 PM ET to Mon Nov 30 4:30 PM ET · read only, built from raw Close activity, Slack history, Zapier run logs and DNS, plus one live outside test · no changes made except the test lead · names are first name and last initial</p>
+<div class="kpi"><div><b>18 / 18</b><span>new leads enrolled in one lane (17 real + test)</span></div><div><b>37</b><span>workflow texts sent, 0 errors</span></div><div><b>15</b><span>workflow emails sent, 1 bounce (fake address)</span></div><div><b>8 / 8</b><span>lane replies alerted in Slack in 1 to 2 min</span></div><div><b>3 / 3</b><span>STOPs honored, nothing sent after</span></div><div><b>4m 38s</b><span>quiz submit to text on my phone</span></div></div>
+
+<h2>Scorecard</h2>
+<table><thead><tr><th>Area</th><th>Result</th><th>One line</th></tr></thead><tbody>
+<tr><td>1. Funnel entry</td><td><span class="p mid">PASS, gaps</span></td><td>Every new lead landed in exactly one lane in about 2 to 3 min. No Google PPC or CallRail leads came in, so those two paths are untested. One Spanish campaign lead was typed English.</td></tr>
+<tr><td>2. Firing</td><td><span class="p mid">PASS, gaps</span></td><td>Texts and emails fire on cadence inside the 9 AM to 8 PM window from Amanda's ...3955. Guard ran 31 times with 0 failures. One bug: a late night booking for next day got no confirmation text or email.</td></tr>
+<tr><td>3. Duplicates</td><td><span class="p bad">FAIL</span></td><td>One lead (Klaus D.) got lane texts from Amanda's ...3955 and a manual text from the shared line ...4936 between steps. Nothing else doubled. seq_12GL still paused with 0 active.</td></tr>
+<tr><td>4. Replies</td><td><span class="p ok">PASS</span></td><td>All 8 lane replies were read, tagged, alerted and answered by a human (0 to 17 min). 4 reader tasks are still open after the reply was handled.</td></tr>
+<tr><td>5. Opt-outs and deliverability</td><td><span class="p ok">PASS</span></td><td>3 STOPs: run stopped, opt-out Yes, DNC, Not Interested, nothing sent after. SPF and DKIM ok, DMARC is p=none. Email is not marked unsubscribed on STOP.</td></tr>
+<tr><td>6. Open build items</td><td><span class="p bad">FAIL</span></td><td>8273 still not the sender. IH6 to 8 and no-show still not built. Eddie's number unverified and the Spanish lane has had 0 runs. The 5:03 to 5:18 gap missed nobody.</td></tr>
+</tbody></table>
+
+<h2>Outside test (real quiz endpoint, my own phone line)</h2>
+<p>I posted a lead named ZZTEST Grok QC to the same <code>/api/lead</code> endpoint the quiz page calls, with my own phone line and no email, so no real person was texted. Timeline (ET):</p>
+<table><thead><tr><th>Time</th><th>Step</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>4:22:04 PM</td><td>Quiz submit</td><td>Site answered <code>ok:true, delivered: zapier</code></td></tr>
+<tr><td>4:22:11 PM</td><td>Close lead created (7 s)</td><td>Lead Type English, Website Form Name "Quiz: The Scrubber's House", Zip 33131</td></tr>
+<tr><td>4:24:01 PM</td><td>Speed To Lead Slack alert in #new-lead</td><td>Slack ts stamped on the lead</td></tr>
+<tr><td>4:24:02 PM</td><td>Enrolled in English lane + Doug email lane (no email on file, so no email)</td><td>2 runs, active</td></tr>
+<tr><td>4:26:42 PM</td><td>EN1 sent from ...3955, status sent, no carrier error</td><td>Text arrived on my line: "hey ZZTEST, its amanda w/ biscayne water..." with STOP footer</td></tr>
+<tr><td>4:29 PM</td><td>Cleanup</td><td>Both runs paused, lead set to Bad Data with a test note. Deleting the lead was blocked by the safety check and needs an OK.</td></tr>
+</tbody></table>
+<p><small>Close reports "sent" (handed to the carrier) and an error if the carrier rejects it. It does not show a separate "delivered" receipt, so my own phone receiving EN1 is the delivery proof. All 56 outbound texts since launch show sent, none show an error.</small></p>
+
+<h2>1. Funnel entry</h2>
+<table><thead><tr><th>Source</th><th>Seen since launch</th><th>Result</th></tr></thead><tbody>
+<tr><td>Meta lead forms</td><td>11 leads (Partnership, New Pixel EN/SP, Black Friday)</td><td>All enrolled in English lane + Doug emails, 1.5 to 3 min after create</td></tr>
+<tr><td>Website forms (Google SEO)</td><td>2 leads (Walter G., Craig F.)</td><td>Enrolled</td></tr>
+<tr><td>/quiz</td><td>My test lead</td><td>Enrolled, texted in 4m 38s</td></tr>
+<tr><td>Website lander (vsl)</td><td>2 leads ("Test", David)</td><td>Enrolled. See flags.</td></tr>
+<tr><td>Calendly</td><td>2 real bookings (John M., Truderrian T.) + Steven's 2 tests</td><td>Into in-home lane, not the English lane. Slack post in #in-home-appointments.</td></tr>
+<tr><td>Google PPC (gclid)</td><td>0</td><td>Untested, no lead arrived</td></tr>
+<tr><td>CallRail calls</td><td>0 new leads</td><td>Untested, no lead arrived</td></tr>
+</tbody></table>
+<ul>
+<li>No lead was enrolled twice or in the wrong lane. English text lane + Doug email lane are a designed pair, same for in-home texts + in-home emails.</li>
+<li>Night leads (1 AM to 8 AM) were held and texted at 9:01 to 9:14 AM, as designed.</li>
+<li><strong>Flag:</strong> josefina K. came from the Spanish campaign but is typed English, so she got English texts. Before launch all 3 Spanish campaign leads were typed Spanish. Could be her form choice; needs a check. The Spanish lane has had 0 runs.</li>
+<li><strong>Flag:</strong> quiz leads with no UTM get Marketing Campaign "Organic Instagram" by default. That skews source reports.</li>
+</ul>
+
+<h2>2. Firing</h2>
+<table><thead><tr><th>Lane</th><th>Runs</th><th>Sent since launch</th><th>Timing</th></tr></thead><tbody>
+<tr><td>English texts (v2 lane)</td><td>16 (11 active, 4 paused, 1 goal)</td><td>EN1, EN3, EN4 on cadence. 0 errors.</td><td>9:01 AM to 7:10 PM ET, all from ...3955</td></tr>
+<tr><td>Doug emails (EN2)</td><td>16</td><td>15 sent from info@, 6 opened so far</td><td>9:00 AM to 7:14 PM ET, 4 to 5 min after EN1</td></tr>
+<tr><td>In-home texts + emails</td><td>5 + 5</td><td>IH1, IH2, IH3 for Truderrian T. and Steven's test</td><td>Inside 8 AM to 8 PM</td></tr>
+<tr><td>Spanish, in-home Spanish, OOA EN/ES</td><td>0</td><td>Nothing due</td><td>Untested live</td></tr>
+<tr><td>seq_12GL (old blitz)</td><td>0 active, 69 paused, 35 goal</td><td>Nothing</td><td>Paused, confirmed</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Guard</strong> (pauses runs when a lead books, replies, changes status): 31 live runs, hourly, 0 failures, last run started 4:00 PM ET. Every pause has a logged reason ("left stop-rule view" or "visit too close"). At noon it fired twice at once (12:00:58 and 12:01:00). No harm, the second pause was a no-op.</li>
+<li><strong>Reader</strong> (AI reply reader): labeled 6 leads, made 5 tasks and 8 Slack alerts, all within 1 to 2 min of the reply. Zapier's run list output was cut off, so I verified it from what it wrote in Close and Slack, not its run count.</li>
+<li><strong>Bug:</strong> John M. booked at 10:26 PM for 4 PM the next day. IH1 and the IH email waited for 8 AM, but the guard paused both at 7:01 AM ("visit too close for last step"). So he got no confirmation text or email. Amanda covered it by phone and text. Any late night booking for the next day will hit this.</li>
+</ul>
+
+<h2>3. Duplicates</h2>
+<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Lead in two text lanes</td><td>None</td></tr>
+<tr><td>Same text sent twice to one lead</td><td>None (checked all 56 outbound)</td></tr>
+<tr><td>Texts from two numbers</td><td><strong>1 lead:</strong> Klaus D. got EN1 and EN3 from ...3955, then Eddie texted him manually from the shared line ...4936 at 1:53 PM, then EN4 from ...3955 at 2:36 PM</td></tr>
+<tr><td>Manual texts to leads in an active run</td><td>Klaus D. only. Amanda's other manual texts went to leads already paused or not in a lane.</td></tr>
+<tr><td>Other people texting</td><td>Eddie (...4936) texted 4 leads, Matt (...4540) texted 2. Only Klaus overlaps a live run.</td></tr>
+<tr><td>Email sent twice</td><td>No. One bounce shows on 2 leads because both share the fake test@gmail.com; Close logs one send on both.</td></tr>
+<tr><td>Resend</td><td>Last Biscayne blast Nov 27 ("last chance for $500 off"), before launch. Nothing since.</td></tr>
+<tr><td>Kit</td><td>Only non-Biscayne sequences. No Biscayne sends.</td></tr>
+<tr><td>Valentina</td><td>Meta DM bot that sends people to the quiz. No SMS.</td></tr>
+<tr><td>GHL, old zaps</td><td>Not checkable with my access (no GHL connector, no zap list). No texts from any non-Close number show up in Close.</td></tr>
+</tbody></table>
+
+<h2>4. Replies</h2>
+<table><thead><tr><th>Lead</th><th>Reply (ET)</th><th>Tagged</th><th>Slack</th><th>Task</th><th>Human answer</th></tr></thead><tbody>
+<tr><td>Mimi</td><td>STOP 9:04 AM</td><td>STOP, DNC</td><td>9:06</td><td>none (by design)</td><td>n/a</td></tr>
+<tr><td>Tina S.</td><td>STOP 11:52 AM</td><td>STOP, DNC</td><td>11:53</td><td>none</td><td>n/a</td></tr>
+<tr><td>Julien F.</td><td>3 replies 2:22 to 2:50 PM</td><td>Yes, Question x2</td><td>2:23, 2:48, 2:51</td><td>3, still open</td><td>17 min, 0 min, 2 min (Amanda)</td></tr>
+<tr><td>David</td><td>STOP 3:17 PM</td><td>STOP, DNC</td><td>3:18</td><td>none</td><td>n/a</td></tr>
+<tr><td>Eduardo S.</td><td>"Hi, yes!" 3:39 PM</td><td>Yes</td><td>3:39</td><td>done</td><td>0 min</td></tr>
+<tr><td>John M.</td><td>"Ok" 3:45 PM</td><td>Question</td><td>3:45</td><td>open</td><td>It was an ok to Amanda's "see you in 20"</td></tr>
+</tbody></table>
+<ul>
+<li>Replies outside any lane are skipped on purpose: a "No" at 8:07 AM to an older manual text from Amanda (8 h, no reply needed) and an empty picture text from John M.</li>
+<li>One text came into ...4936 from a number with no lead (a real estate "quick deal" pitch). Looks like spam.</li>
+<li>No real hand raiser is waiting on an answer.</li>
+</ul>
+
+<h2>5. Opt-outs and deliverability</h2>
+<ul>
+<li>All 3 STOPs: run ended, SMS Opt-out = Yes, Nurture Lane = DNC, status Not Interested. No text or email after the STOP.</li>
+<li>Gap: on STOP the contact's email is not marked unsubscribed in Close, and Resend has no suppression. A future blast could still email them.</li>
+<li>Sender: info@biscaynewater.com through Google Workspace. SPF <code>include:_spf.google.com ~all</code>, DKIM google key published, DMARC <code>p=none</code> with no reporting address.</li>
+<li>Bounces: 1 (test@gmail.com on the "Test" lander lead). Spam complaints are not exposed by Close for Gmail sends, so I can't confirm zero, only that none show up.</li>
+</ul>
+
+<h2>6. Open items from the build</h2>
+<table><thead><tr><th>Item</th><th>Status now</th></tr></thead><tbody>
+<tr><td>8273 as Amanda's sender</td><td>Open. Every workflow text, including my test, went out from ...3955. 8273 is on Amanda's account but isn't her primary.</td></tr>
+<tr><td>5:03 to 5:18 PM English gap (Nov 29)</td><td>Closed. 0 leads were created in that window, so nobody was missed.</td></tr>
+<tr><td>IH6 to IH8 and no-show</td><td>Open. Not built. Matters today: John M.'s 4 PM visit has no no-show follow-up.</td></tr>
+<tr><td>seq_6xuPijYRuO9Z1unDCaM3qs</td><td>Draft, 1 email step, 0 runs. Harmless. Delete.</td></tr>
+<tr><td>Eddie's number</td><td>Open. Eddie has 4 numbers in Close plus the shared ...4936 he texts from. The Spanish lane sends from his primary, but it has had 0 runs, so it's unverified live.</td></tr>
+</tbody></table>
+
+<h2>Other flags</h2>
+<ul>
+<li>The "Test" lead from the vsl lander (2:23 PM, test@gmail.com, a 305 number) got EN1 and EN3. If that phone isn't one of ours, we are texting a stranger.</li>
+<li>David (vsl lander, partial form, source Other) texted STOP 11 min after EN1. Check that partial lander submits have SMS consent before they enter the lane.</li>
+<li>Steven's 2 Calendly test leads are still in Close. The ZZTEST one got IH1 and IH3 on Steven's own phone.</li>
+<li>The reader's posts in #in-home-appointments show the sender name "Calendly" instead of "Reply Reader". Cosmetic only.</li>
+</ul>
+
+<h2>Fixes, by priority (none applied)</h2>
+<table><thead><tr><th>#</th><th>Priority</th><th>Fix</th></tr></thead><tbody>
+<tr><td>1</td><td><b>P1</b></td><td>Stop manual texts to leads with a live run from a second number (Klaus D.). Team rule now. Then have the guard pause a lead's lane when a human sends a manual text.</td></tr>
+<tr><td>2</td><td><b>P1</b></td><td>Guard in-home bug: only apply the "visit too close" rule after IH1 has gone out, so late night bookings still get their confirmation.</td></tr>
+<tr><td>3</td><td><b>P1</b></td><td>Check the vsl lander "Test" phone and the consent on partial lander submits. Mark it Bad Data if it's not ours.</td></tr>
+<tr><td>4</td><td>P2</td><td>Build IH6 to IH8 and no-show.</td></tr>
+<tr><td>5</td><td>P2</td><td>Run a Spanish test lead to prove the Spanish lane and Eddie's sender number. Check why josefina K. was typed English.</td></tr>
+<tr><td>6</td><td>P2</td><td>Make 8273 Amanda's primary if still wanted (she does it in Close, or Close support).</td></tr>
+<tr><td>7</td><td>P2</td><td>Reader: close its task when a human replies, and skip tasks for "ok" or "thanks" within 30 min of a human text.</td></tr>
+<tr><td>8</td><td>P2</td><td>On STOP, also unsubscribe the email in Close and add it to Resend suppression.</td></tr>
+<tr><td>9</td><td>P3</td><td>DMARC: add a reporting address, then move to quarantine.</td></tr>
+<tr><td>10</td><td>P3</td><td>Test a Google PPC click and a CallRail call end to end.</td></tr>
+<tr><td>11</td><td>P3</td><td>Quiz with no UTM should say "Website quiz (direct)", not "Organic Instagram".</td></tr>
+<tr><td>12</td><td>P3</td><td>Cleanup: delete seq_6xu draft, Steven's 2 Calendly test leads, my ZZTEST lead. Find why the guard fired twice at noon.</td></tr>
+</tbody></table>
+<p><small>Sources: Close API (leads, workflow runs, SMS and email activity, tasks, phone numbers), Slack history of #new-lead, #new-lead-sp and #in-home-appointments, Zapier run logs for the guard and reader, Resend and Kit send lists, public DNS for biscaynewater.com, and the live quiz test above.</small></p>
+</div></body></html>
