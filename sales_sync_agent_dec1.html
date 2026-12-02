@@ -1,0 +1,201 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One sale ledger: Close, HCP, Cortana and Meta in sync · Biscayne Water · Dec 1, 2026</title><style>@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.45}
+.c{max-width:920px;margin:0 auto;padding:8px 10px 18px}
+h1{font-size:21px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11px}
+h2{font-size:16px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:13px;color:#fff;margin:12px 0 5px;page-break-after:avoid}
+a{color:#78DBFF}p{margin:0 0 6px;color:#cbd5e1}strong{color:#fff}li{color:#cbd5e1;margin:0 0 4px}
+blockquote{background:#121a25;border:1px solid #1f2a3b;border-left:3px solid #78DBFF;border-radius:10px;padding:8px 12px;margin:6px 0;page-break-inside:avoid}
+blockquote p{color:#e6edf3;margin:0 0 5px}
+code{background:#16202d;color:#FBBF24;padding:0 4px;border-radius:4px;font-size:10.5px}
+.mf{color:#FBBF24;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:10.5px}
+th,td{border:1px solid #1f2a3b;padding:5px 6px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}
+.kpi{display:flex;gap:7px;margin:8px 0}.kpi div{flex:1;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:7px;text-align:center}
+.kpi b{display:block;font-size:14px;color:#FBBF24}.kpi span{font-size:10px;color:#9fb0c6}
+em{color:#8ea3bb}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:12.6px;line-height:1.5}
+pre.flow{background:#0f1620;border:1px solid #1f2a3b;border-radius:10px;padding:10px;font-size:9.6px;line-height:1.35;color:#a7f3d0;overflow:hidden;page-break-inside:avoid;white-space:pre}
+small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:700;font-size:10.5px}.ok{background:#0f3d2a;color:#6ee7b7}.bad{background:#4a1520;color:#fda4af}.mid{background:#43320c;color:#fcd34d}
+.kpi{display:flex;gap:8px;margin:10px 0}.kpi div{flex:1;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:8px 10px}.kpi b{display:block;font-size:20px;color:#78DBFF}.kpi span{font-size:10px;color:#9fb3c8}
+.card{background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:8px 12px;margin:6px 0;page-break-inside:avoid}
+.card .t{display:flex;justify-content:space-between}.card .t b{font-size:13px;color:#fff}.sc{background:#FBBF24;color:#0b0f14;border-radius:6px;padding:1px 7px;font-weight:700}
+.m{color:#9fb3c8;font-size:10.5px}.q{color:#e6edf3;font-style:italic}.ang{color:#7ee2a8}
+td.s{text-align:center;font-weight:700;color:#FBBF24}tr{page-break-inside:avoid}
+ol li{margin-bottom:6px}pre.rp{background:#0f1620;border:1px solid #1f2a3b;border-radius:10px;padding:10px;font-size:9px;line-height:1.38;color:#d6e2ee;white-space:pre-wrap;word-break:break-word}</style></head><body><div class="c">
+<h1>One sale ledger: keeping Close, HCP, Cortana and Meta in sync</h1>
+<p>Biscayne Water · built Tue Dec 1, 2026, about 9 PM ET · research and design only, read only: nothing was written to Close, HCP, Cortana or Meta · window: sales dated Nov 1 to Dec 1, 2026 (ET) · customers shown as initials and HCP job numbers only</p>
+
+<div class="kpi"><div><b>42</b><span>sold in Close (active or won)</span></div><div><b>43 + 2 tests</b><span>Cortana purchase events, $220,885</span></div><div><b>33</b><span>real sales: Close sale + live HCP job</span></div><div><b>$149,517</b><span>HCP total on those 33</span></div></div>
+
+<h2>The 7 things that matter</h2>
+<ol>
+<li><strong>Cortana counts 10 more customers than are really sold.</strong> 43 customers (plus two $1 test sales) vs 33 with a live HCP job. By value Cortana shows $220,883 for real customers vs $160,902 in Close value on the 33 real sales and $149,517 in HCP totals.</li>
+<li><strong>Cancels never leave Cortana or Meta.</strong> 8 customers canceled in HCP ($40,489) are still counted in Cortana, and 7 of them still sit in a sale stage in Close (only one moved to Deal Lost). Cortana's Close webhook listens to opportunity created and status changes, and per Viktor its API can't edit or delete events. Meta can't take back a sent Purchase.</li>
+<li><strong>2 sales have no HCP job at all</strong> ($6,500 and $12,992). The $12,992 one was added on purpose on Nov 16 without a Sold card; the $6,500 one has no job, install or cancel on record.</li>
+<li><strong>Value drift on 7 of the 33 real sales.</strong> Cortana copies the Close value once, at the stage change, and never updates. Examples: #1429 is $5,992 in Close and Cortana vs $4,992 in HCP; #1400 $3,992 vs $3,492; #1420 $4,992 vs $4,920; #1414 is a $4,600 sale with a $0 HCP job.</li>
+<li><strong>Meta gets credit on only a slice of the Meta buyers.</strong> 17 sold Close leads carry a Meta lead form id and ad id. Cortana credits "Meta Ads" on 7 sales and labels 12 more as Instagram DM or Messenger even though their first click was a Meta ad. Viktor recorded on Nov 16 that Cortana only sends a Purchase to Meta when the deal traces to an ad, so some Meta buyers likely never reach the pixel. Which ones reached Meta is not verifiable without Events Manager.</li>
+<li><strong>The new pixel may not be getting Cortana's purchases at all.</strong> The site fires both pixels (old 954126314057751 and new 29342304545402779; the VSL lander fires only the new one), and the "PD_NewPixel" campaigns are live. Cortana's CAPI setup was recorded on the old pixel on Nov 16, with no later record of a switch. This needs a look in Cortana's CAPI settings.</li>
+<li><strong>No click ids reach a sale.</strong> 0 of 45 Cortana purchases and 0 of 422 November Cortana lead events carry an fbclid. The quiz and VSL lander keep fbclid only inside the lead's message text (cut at 120 characters); Close has no fbclid, fbc or fbp field, and nothing captures the _fbp or _fbc cookies. The best match key we do have is the Meta lead id, stored in Close as "Facebook Lead ID" on 17 of 43 sold leads, and nothing sends it to Meta today.</li>
+</ol>
+
+<h2>1. How a sale flows today</h2>
+<pre class="flow">Lead
+  Meta lead form ──(Zapier, connection owned by an outside agency login)──► Close lead (Facebook Lead ID, ad_id, campaign_id)
+  Quiz / site / VSL lander ──► /api/lead ──► Zapier website zap ──► Close lead (fbclid only inside message text)
+  Phone (CallRail) ─────────────────────────► rep creates the Close lead by hand (often no source)
+  Cortana: own Close webhook (contacts, leads, opps, status changes) + Meta lead events + CallRail
+
+Sale
+  Rep publishes the "Sold" card in Close
+    ├─ Sold / PandaDoc zap ─► agreement + HCP job (job # written back to the Close lead)
+    └─ Grok's Sold-card zap (live Nov 25) ─► one opp at Install Scheduled / Contract Sent (value = card price)
+                                             (guard: no new opp if one exists in the last 60 days)
+  Cortana sees the opp hit Contract Sent ─► "New Deals Closed" event (value = opp value at that moment)
+  Cortana CAPI (setup 09bf7214, last recorded on pixel 954126314057751) ─► Meta Purchase, only for ad-traced deals
+  Pixel on site: PageView, Lead and VSL events to both pixels; no Purchase in the browser
+
+After the sale
+  HCP: scheduled ─► complete or canceled.  Nothing carries a cancel or a price change back to Cortana or Meta.</pre>
+<p><strong>What Cortana is:</strong> Biscayne Water's attribution and ads tool (business 66386146-c06f-43b3-8b94-b577feb11d76). It ingests Close through a webhook, tracks first click and credited source, and sends conversions to Meta through its own CAPI connection. Its REST API (app.usecortana.ai/api/v1, bearer key on the box) reads conversions, contacts and custom fields and supports webhooks and creating conversions. There is no Cortana app in Zapier (searched); an n8n community node exists. Edits and deletes of events are UI only.</p>
+<p><strong>Earlier work this builds on:</strong> the Nov 16 tracking fix (trigger moved to Contract Sent only, $5,000 fallback for a blank Purchase value, $0 copies removed), Viktor's Nov 16 cancel audit (68 canceled sales in Cortana since Sep 1), the Nov 24 to 25 opp backfills after Sold zap failures, the Nov 30 Meta commission check, and the Nov 30 Cortana duplicate cleanup.</p>
+
+<h2>2. Drift, last 30 days</h2>
+<h3>Canceled in HCP, still counted in Cortana</h3>
+<table><tr><th>Customer</th><th>HCP job</th><th>HCP status</th><th>Close stage</th><th>Cortana value</th></tr><tr><td>Y.D.</td><td>#1357</td><td>user canceled</td><td>Contract Sent</td><td>$3,492</td></tr><tr><td>S.P.</td><td>#1366</td><td>user canceled</td><td>Contract Sent</td><td>$3,492</td></tr><tr><td>Z.</td><td>#1370</td><td>pro canceled</td><td>Contract Sent</td><td>$6,995</td></tr><tr><td>M.C.</td><td>#1371</td><td>user canceled</td><td>Contract Sent</td><td>$3,492</td></tr><tr><td>F.P.</td><td>#1386</td><td>user canceled</td><td>Contract Sent</td><td>$4,484</td></tr><tr><td>Z.O.</td><td>#1389</td><td>user canceled</td><td>Deal Lost</td><td>$7,342</td></tr><tr><td>Et.</td><td>#1422</td><td>pro canceled</td><td>Contract Sent</td><td>$9,692</td></tr><tr><td>Ka.</td><td>#1423</td><td>user canceled</td><td>Contract Sent</td><td>$1,500</td></tr></table>
+<h3>Sold in Close and Cortana, no HCP job</h3>
+<table><tr><th>Customer</th><th>Close stage</th><th>Value</th></tr><tr><td>M.F.</td><td>Contract Sent</td><td>$6,500</td></tr><tr><td>R.C.</td><td>Contract Sent</td><td>$12,992</td></tr></table>
+<h3>Value differs between Close/Cortana and HCP (real sales)</h3>
+<table><tr><th>Customer</th><th>HCP job</th><th>Close and Cortana</th><th>HCP total</th><th>Gap</th></tr><tr><td>D.C.</td><td>#1378</td><td>$3,492</td><td>$1,746</td><td>$-1,746</td></tr><tr><td>G.E.</td><td>#1381</td><td>$4,992</td><td>$1,500</td><td>$-3,492</td></tr><tr><td>Aa.</td><td>#1396</td><td>$1,200</td><td>$1,225</td><td>$25</td></tr><tr><td>D.Pr.</td><td>#1400</td><td>$3,992</td><td>$3,492</td><td>$-500</td></tr><tr><td>R.Ca.</td><td>#1414</td><td>$4,600</td><td>$0</td><td>$-4,600</td></tr><tr><td>A.R.L.</td><td>#1420</td><td>$4,992</td><td>$4,920</td><td>$-72</td></tr><tr><td>S.F.</td><td>#1429</td><td>$5,992</td><td>$4,992</td><td>$-1,000</td></tr></table>
+<h3>Other flags</h3>
+<ul>
+<li>Two $1 test purchases sit in Cortana (Nov 17), and a $1 "Grok" opp is still open in Close at Contract Sent.</li>
+<li>One sale (#1356) has been "needs scheduling, Tentative" in HCP since Nov 1 while Close and Cortana count it.</li>
+<li>#1398 is complete in HCP but also carries a cancel timestamp; #1413 is labeled "Add-on: extra work" in HCP but is a $4,142 sale in Close. Both counted as sales here; they need a human ruling.</li>
+<li>#1431 is a $6,992 sale in all three systems but may be a waiting list hold (open in #admin).</li>
+<li>5 HCP jobs with sale-sized totals have no Close opportunity and no Cortana event: #1358, #1367, #1372, #1373 (all "needs scheduling" since Nov 2 to 5) and #1406 ($5,600, in progress, note says canceled). Not counted as sales; they need a ruling.</li>
+<li>The #1421 sale (Nov 27) sits on a duplicate Close lead without his original Meta ad ids (Viktor, Nov 27).</li>
+</ul>
+<p><small>Method: Close opps created Nov 1 to Dec 1 (Zapier raw GET), HCP jobs API, Cortana "New Deals Closed" entries. Matched by name, time and value; Viktor's rules applied (customers not jobs, cancel plus later job = reschedule, water test / salt / leak not sales, test jobs excluded). October sales rebooked in November (3 customers) are left out of the window.</small></p>
+
+<h2>3. Single source of truth</h2>
+<div class="rule"><strong>A sale = a Close opportunity in a sale stage + its HCP job not canceled.</strong> Value = the HCP job total. Sale time = when the Close opp was created from the Sold card. Close is the system of record for "who bought and from which lead" (it holds the Meta lead id, ad ids, campaign and contacts). HCP is the system of record for "is the job real and at what price" (cancels and discounts land there first, and Viktor's Dec 1 corrections all match HCP). Cortana and Meta become readers of this ledger, never sources.</div>
+<h3>When the Purchase fires</h3>
+<p><strong>Recommended: at the sale, once the HCP job exists and is not canceled</strong> (normally minutes after the Sold card), with a short hold if the HCP total is $0 or more than 25% off the Close value. Waiting for install completion would push the signal 9 to 16 days out for Floridian systems and past Meta's 7 day window for server events in some cases, and it would starve the pixel of volume. Install completion and cancels still go to Meta as separate events, so the account learns both.</p>
+<table><tr><th>Moment</th><th>Meta event</th><th>Rule</th></tr>
+<tr><td>Sold + HCP job live</td><td>Purchase</td><td>Once per customer, event_id bw_pur_&lt;close opp id&gt;</td></tr>
+<tr><td>HCP complete</td><td>InstallCompleted (custom)</td><td>Once, bw_inst_&lt;opp id&gt;, value = HCP total</td></tr>
+<tr><td>HCP canceled, no rebook after 48 h</td><td>SaleCanceled (custom)</td><td>bw_canc_&lt;opp id&gt;; feeds an exclusion audience; Purchase cannot be retracted</td></tr>
+<tr><td>Price change after send</td><td>none</td><td>Logged and flagged, never a second Purchase</td></tr>
+<tr><td>Cancel then rebook</td><td>none</td><td>Reschedule of the first sale</td></tr></table>
+
+<h3>Meta event spec (Conversions API)</h3>
+<pre class="flow">POST https://graph.facebook.com/v25.0/29342304545402779/events
+{"data":[{
+  "event_name": "Purchase",
+  "event_time": &lt;unix seconds of the sale, within 7 days&gt;,
+  "event_id": "bw_pur_&lt;close opportunity id&gt;",
+  "action_source": "system_generated",
+  "user_data": {
+    "em": ["&lt;sha256 lowercase email&gt;"], "ph": ["&lt;sha256 digits with 1&gt;"],
+    "fn": ["&lt;sha256&gt;"], "ln": ["&lt;sha256&gt;"], "ct": ["&lt;sha256&gt;"], "st": ["&lt;sha256 fl&gt;"],
+    "zp": ["&lt;sha256 5 digit zip&gt;"], "country": ["&lt;sha256 us&gt;"],
+    "external_id": ["&lt;sha256 close lead id&gt;"],
+    "lead_id": &lt;Close "Facebook Lead ID", not hashed, when present&gt;,
+    "fbc": "fb.1.&lt;ms&gt;.&lt;fbclid&gt;" and "fbp": "&lt;_fbp cookie&gt;"  (not hashed, once captured)
+  },
+  "custom_data": {"value": &lt;HCP total&gt;, "currency": "USD", "order_id": "&lt;HCP invoice #&gt;",
+                  "content_name": "&lt;package&gt;", "event_source": "crm", "lead_event_source": "Close"}
+}]}</pre>
+<ul>
+<li><strong>One sender only.</strong> Turn off Cortana's Purchase mapping for the new dataset (or keep Cortana on the old pixel) so Meta never gets two Purchases for one customer. We can't set Cortana's event ids, so dedup by event_id between Cortana and the agent isn't possible; the pixel fires no browser Purchase, so there is nothing to dedup on the web side.</li>
+<li><strong>Every real sale goes to Meta</strong>, not only ad-traced ones. Meta matches on hashed contact data and lead id; non-ad buyers still teach it who buys. If the team wants Meta-only optimization, filter on lead id or ad id, but send cancels for every sale already sent.</li>
+<li><strong>Where the match keys live today:</strong> email on 42 of 43 sold leads, phone on 43 of 43, Meta lead id + ad id on 17 of 43 (Close fields "Facebook Lead ID", ad_id, adset_id, campaign_id; the "leadgen_id" field is empty on all 43), Zip Code field on 12 of 43 (HCP has the zip on every job), Google Click ID 0 of 43, fbclid only in lead message text from the quiz and VSL lander, fbc and fbp nowhere.</li>
+<li><strong>Gaps to close:</strong> add Close lead fields fbclid, fbc, fbp; have the site set and forward _fbc/_fbp and the full fbclid in /api/lead (no 120 character cut); keep phone leads' source; stop selling on duplicate leads (merge onto the lead with the ad ids).</li>
+</ul>
+
+<h2>4. The agent</h2>
+<p><strong>Shape:</strong> a recurring routine every 30 minutes from 8 AM to 10 PM ET plus an 11:15 PM ET nightly rebuild of the last 35 days. A Zapier trigger on the Sold card is faster but can't see cancels or price changes, which is where most of the drift is, so the routine is the spine and the existing Sold zap stays as is.</p>
+<table><tr><th>Checks</th><th>Fixes on its own (after go live)</th><th>Flags to #admin</th></tr>
+<tr><td>New Close sale opps; HCP job status and total; Cortana purchase events; duplicates; stale unscheduled jobs; Meta send results</td><td>Sends Purchase, InstallCompleted and SaleCanceled to the new dataset, each once, with a ledger on the box</td><td>No HCP job; cancel still counted in Close or Cortana (with the Cortana event to delete in the UI); value drift; missing or extra Cortana event; HCP job with no Close opp; duplicate lead; stale; any Meta error or held event</td></tr></table>
+<p>It writes nothing to Close, HCP or Cortana. It runs in shadow mode (payloads logged, nothing sent) until AG, Doug or Steven says go live.</p>
+<h3>Access it still needs</h3>
+<ol>
+<li><strong>Meta Conversions API token</strong> for dataset 29342304545402779 (system user in business portfolio 1494774865453551, with ads_management), saved on the box. Confirm the new pixel is owned by our portfolio, not the ads agency's.</li>
+<li><strong>Cortana CAPI settings:</strong> which pixel or dataset it sends to, which conversions map to Purchase, and someone (Chad or AG) to switch its Purchase off for the new dataset at go live. UI only.</li>
+<li><strong>Cortana cleanup:</strong> event deletes are UI only (Chad or AG). Our API key reads conversions; whether it can create them wasn't tested (no writes this pass).</li>
+<li><strong>Events Manager read</strong> for the weekly proof (the same token can read dataset stats; otherwise a browser check).</li>
+<li><strong>Site change</strong> for fbc, fbp and full fbclid, plus 3 new Close lead fields.</li>
+<li>Risk: the Zapier "Facebook Lead Ads" connection that feeds Close runs on an outside agency login; if it is revoked, lead ids stop arriving.</li>
+</ol>
+<h3>Routine prompt (paste as is)</h3>
+<pre class="rp">BW SALES SYNC AGENT (Close + HCP + Cortana + Meta)
+
+Schedule: every 30 minutes from 8:00 AM to 10:00 PM ET, plus a nightly reconcile at 11:15 PM ET.
+Mode: SHADOW until AG, Doug or Steven says &quot;sync go live&quot; in HSM or #admin. In shadow mode, build every Meta payload and log it, but send nothing to Meta and change nothing anywhere.
+
+Goal: one sale ledger that Close, Cortana and Meta all agree with, so the new pixel learns from real buyers only.
+
+SOURCE OF TRUTH (a &quot;sale&quot;)
+A customer counts as a sale when ALL of these hold:
+1. Close: an opportunity in the Sales pipeline at Install Scheduled / Contract Sent, Install Scheduled / Contract Signed, or Job Complete (not Deal Lost).
+2. HCP: the matching job exists and its work_status is not &quot;user canceled&quot; or &quot;pro canceled&quot;. Match by the Close lead field &quot;HCP Job ID&quot; first, then phone, then full name. If the HCP job has both a complete status and a canceled_at stamp, flag it, do not decide.
+3. It is not a water test, salt, leak, repair, add-on or other $0 service visit, and it is not test job #1119 to #1147, #1325, #1392 or #1409, or any lead or contact named Test, ZZTEST, Grok or County Route Test.
+Count customers, not jobs. A cancel followed by a later job for the same customer is a reschedule of the first sale, not a new sale.
+Sale time = the Close opportunity date_created. Sale value = the HCP job total_amount in dollars (HCP is in cents). If the HCP total is $0 or differs from the Close value by more than 25%, HOLD the event and flag it instead of sending.
+
+DATA PULLS (read only)
+1. Close via the Zapier Close &quot;Make API GET Request&quot; action, header Content-Type: application/json.
+   GET https://api.close.com/api/v1/opportunity/ with date_updated__gte = 48 hours ago (nightly: 35 days ago), _limit 200, _fields id,lead_id,lead_name,status_label,status_type,value,date_created,date_won,date_updated,user_name,pipeline_name,note.
+   GET https://api.close.com/api/v1/lead/ with query opportunity_created &gt;= &quot;&lt;window start&gt;&quot; and _fields id,display_name,custom,contacts. Use custom fields: HCP Job ID, HCP Customer ID, Facebook Lead ID, ad_id, adset_id, campaign_id, Marketing Campaign, Zip Code, City, fbclid/fbc/fbp once those fields exist.
+2. HCP: https://api.housecallpro.com/jobs?page=N&amp;page_size=100&amp;sort_direction=desc with header &quot;Authorization: Token &lt;contents of /home/box/secrets/hcp_api_key&gt;&quot;. Stop paging once created_at is older than the window. Use address.zip, address.city, address.state for matching data.
+3. Cortana: GET https://app.usecortana.ai/api/v1/businesses/66386146-c06f-43b3-8b94-b577feb11d76/conversions/entries?configId=ff4c03ea-0a04-40af-851a-c3bab63347dd&amp;limit=100&amp;page=N with &quot;Authorization: Bearer &lt;contents of /home/box/secrets/cortana_api_key&gt;&quot;. Match events to customers by email, then phone, then name and value.
+Never print a key, token or full phone or email in any message or log.
+
+LEDGER
+Keep /workspace/sync_agent/state/ledger.json keyed by Close opportunity id: customer initials, HCP job #, sale value, status (sold, installed, canceled, held), Meta event ids sent with the API response (events_received, fbtrace_id), and each flag already raised with the time. Never send the same event id twice and never raise the same flag twice unless it changed.
+
+META EVENTS (only after go live, and only when a Conversions API token for dataset 29342304545402779 exists in /home/box/secrets/meta_capi_token)
+POST https://graph.facebook.com/v25.0/29342304545402779/events with one event per request.
+- New sale: event_name &quot;Purchase&quot;, event_id &quot;bw_pur_&lt;close opp id&gt;&quot;, event_time = sale time (must be within the last 7 days; if older, flag instead), action_source &quot;system_generated&quot;.
+  user_data: em and ph (SHA-256 of the trimmed lowercase email and of the digits with country code 1), fn, ln, ct, st, zp (first 5 digits), country &quot;us&quot; (all SHA-256 after lowercase and trim), external_id = SHA-256 of the Close lead id, lead_id = Close &quot;Facebook Lead ID&quot; unhashed when present, fbc and fbp unhashed when captured.
+  custom_data: value, currency &quot;USD&quot;, order_id = HCP invoice #, content_name = package, event_source &quot;crm&quot;, lead_event_source &quot;Close&quot;.
+- Install done (HCP completed): event_name &quot;InstallCompleted&quot;, event_id &quot;bw_inst_&lt;close opp id&gt;&quot;, same user_data, value = HCP total.
+- Cancel (a sold customer&#x27;s HCP job goes to user canceled or pro canceled and no later job exists after 48 hours): event_name &quot;SaleCanceled&quot;, event_id &quot;bw_canc_&lt;close opp id&gt;&quot;, value = the original sale value. Meta cannot delete a sent Purchase; this event feeds an exclusion audience and the count check.
+- Value change after a Purchase was sent: do not resend Purchase. Log it and flag it.
+
+AUTO FIXES (after go live)
+Only the Meta sends above. Do not write to Close, HCP or Cortana. Cortana&#x27;s API cannot edit or delete events, so every Cortana fix is a flag for Chad or AG to do in the Cortana UI.
+
+FLAG TO SLACK #admin (C0C1LQMR0BS), using first name plus last initial and HCP job # only
+1. Sold in Close but no HCP job after 2 hours.
+2. HCP job canceled but the Close opp is still in a sale stage, or Cortana still counts the sale (give the Cortana event date and value to delete in the UI).
+3. Value drift: Close or Cortana value differs from the HCP total (show both).
+4. Sold in Close but no Cortana purchase event after 2 hours, or a Cortana purchase with no Close sale (tests included).
+5. HCP sale job with no Close opportunity.
+6. Duplicate Close lead for the same phone or email where the sale sits on the lead without ad ids (Meta loses credit).
+7. Stale: sold more than 14 days ago, HCP still &quot;needs scheduling&quot; with no date.
+8. Any Meta API error or a held event.
+Post at most one message per 30 minute run, and only when there is something new. Viktor owns playbook edits; tag Viktor only on counting rule questions.
+
+NIGHTLY RECONCILE (11:15 PM ET)
+Rebuild the last 35 days from scratch and post one #admin summary: sales in the source of truth (count and $), Close sold count, Cortana count and $, Meta events sent today and in 7 days, open flags by type, and the share of today&#x27;s sales that carried lead_id, fbc and email. Once a week (Monday), also pull Meta Events Manager numbers if the token allows: Purchase events received for the dataset, deduplicated count, and event match quality, and compare them to the ledger.
+
+STOP RULES
+If a source fails to load, say which one in the run summary and skip sending for that run. Never guess a match: if two customers could match, flag it. Never message customers, HSM or any chat other than #admin.
+</pre>
+
+<h2>5. How we prove it works</h2>
+<ol>
+<li><strong>Test event first.</strong> Send one Purchase with a test_event_code and confirm it shows in Events Manager, Test Events, with no errors and the expected parameters.</li>
+<li><strong>Daily count match.</strong> Purchases Meta received for the dataset per day = sales the ledger sent per day (each send logs events_received = 1). Any gap is a bug.</li>
+<li><strong>No doubles.</strong> After Cortana's Purchase is off for the dataset, Events Manager should show one Purchase per sale and no duplicate warnings in Diagnostics.</li>
+<li><strong>Event match quality.</strong> Target 6.0 or higher ("Good") on Purchase within two weeks; track the share of sales sent with lead id, email, phone and zip.</li>
+<li><strong>Weekly three way count.</strong> Ledger sales = Close sale stage minus flagged = Cortana purchases minus pending UI deletes. Meta attributed purchases in Ads Manager should be at or below the ledger's Meta-sourced sales; report the ratio weekly.</li>
+<li><strong>Value check.</strong> Sum of Purchase value sent = sum of HCP totals for ledger sales.</li>
+</ol>
+<p><small>Sources: Close API via Zapier (opportunities, leads, custom fields, webhooks), HCP jobs API, Cortana API (conversion configs, purchase and lead entries, custom fields, webhooks), live page source of biscaynewater.com, /quiz/ and /vsl-lander/, Slack #admin and #dispatching history (Nov 16, Oct 31, Nov 24 to 30, Dec 1), box files from the Nov 16 tracking fix. All pulled Dec 1, 2026 between about 8:30 and 9 PM ET. Not checked: Meta Events Manager, Cortana CAPI settings page, Cortana UI.</small></p>
+</div></body></html>
