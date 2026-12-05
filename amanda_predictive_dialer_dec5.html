@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanda’s Predictive Dialer guide · Biscayne Water · Dec 5, 2026</title>
+<style>
+@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5}
+.c{max-width:820px;margin:0 auto;padding:10px 12px 16px}
+h1{font-size:21px;color:#fff;margin:0 0 4px;line-height:1.25;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11.5px;margin:8px 0 12px}
+h2{font-size:16px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:16px 0 8px;page-break-after:avoid}
+ol.steps{margin:4px 0 10px;padding-left:22px}
+ol.steps li{margin:0 0 8px;color:#cbd5e1}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:11.5px}
+th,td{border:1px solid #1f2a3b;padding:6px 7px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}
+tr{page-break-inside:avoid}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:13px;line-height:1.55}
+.warn{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #fb7185;border-radius:10px;padding:10px 14px;margin:8px 0}
+.ok{background:#0f1c18;border:1px solid #1d3b30;border-left:4px solid #6ee7b7;border-radius:10px;padding:10px 14px;margin:8px 0}
+a{color:#78DBFF;word-break:break-word}
+p{margin:0 0 7px;color:#cbd5e1}
+strong{color:#fff}
+small{color:#8ea3bb;font-size:10.5px}
+.yes{color:#6ee7b7;font-weight:700}
+.no{color:#fda4af;font-weight:700}
+</style>
+</head>
+<body>
+<div class="c">
+<h1>How Amanda uses the Predictive Dialer on the P views</h1>
+<p>Biscayne Water · for Steven to show Amanda · Sat Dec 5, 2026 (America/New_York) · clicks match Close’s official help at <a href="https://help.close.com/feature-guide/power-predictive-dialing/using-the-predictive-dialer">help.close.com/feature-guide/power-predictive-dialing/using-the-predictive-dialer</a></p>
+
+<div class="ok"><strong>Already on.</strong> The company is on the Scale plan and <strong>predictive_dialer_status is enabled</strong>. Amanda’s built-in User role has calling turned on and can see all leads (no Lead Visibility), which is what Close needs for this dialer.</div>
+
+<div class="rule"><strong>The big limit:</strong> Close does not let you type a number of lines. It sets the line count itself. If only 1 person is dialing, Close keeps it near 1 line so calls do not get abandoned. Real multi-line calling needs 2 or more people dialing the same smart view at the same time.</div>
+
+<h2>Steps for Amanda (do these in order)</h2>
+<ol class="steps">
+<li>Open Close, then open an English P smart view (look for the names that start with a lightning bolt and P0, P1, P2, P3, P4, P5, or P6). Start with P0 if it has replies, then work P1, P2, and so on.</li>
+<li>Click the <strong>Call</strong> dropdown, then click <strong>Manage</strong>.</li>
+<li>Click the <strong>dialer settings</strong> icon next to <strong>Start calling</strong>. That opens Dialer options.</li>
+<li>Select <strong>Predictive dialer</strong>.</li>
+<li>Under <strong>Call from</strong>, pick the number people will see. Right now none of our Close numbers have “Allow anyone in your organization to use this number as caller ID” turned on, and Close needs that for a regular number on this dialer. So pick <strong>Local Presence</strong>, or ask an admin to turn that setting on under Settings &gt; Phone &gt; Phone numbers, on the number, in the Members section.</li>
+<li>Start calling. You will only get connected when a person picks up. Voicemails and no-answers are skipped. You do not pick how many lines. Close does that for you.</li>
+</ol>
+<p>Official click path is on this page: <a href="https://help.close.com/feature-guide/power-predictive-dialing/using-the-predictive-dialer">https://help.close.com/feature-guide/power-predictive-dialing/using-the-predictive-dialer</a></p>
+
+<h2>The P smart views (counts as of Dec 5, 2026, ET)</h2>
+<p>Amanda can open the English views because she is in the Sales Reps English group. She is not in Sales Reps Spanish, so she cannot open the SP views. Every lead in these views has at least one phone number. The dialer only calls the first number on the first contact.</p>
+<table>
+<thead>
+<tr><th>Smart view</th><th>Leads</th><th>With a phone</th><th>Shared with Amanda?</th></tr>
+</thead>
+<tbody>
+<tr><td>P0 Replies &amp; Callbacks (Last 7 Days)</td><td>42</td><td>42</td><td class="yes">Yes (Sales Reps English)</td></tr>
+<tr><td>P0 Replies &amp; Callbacks (Last 7 Days) SP</td><td>0</td><td>0</td><td class="no">No (Sales Reps Spanish only)</td></tr>
+<tr><td>P1 SPEED TO LEAD</td><td>7</td><td>7</td><td class="yes">Yes (Sales Reps English)</td></tr>
+<tr><td>P1 SPEED TO LEAD SP</td><td>2</td><td>2</td><td class="no">No (Sales Reps Spanish only)</td></tr>
+<tr><td>P2 SPEED TO LEAD</td><td>11</td><td>11</td><td class="yes">Yes (Sales Reps English)</td></tr>
+<tr><td>P2 SPEED TO LEAD SP</td><td>0</td><td>0</td><td class="no">No (Sales Reps Spanish only)</td></tr>
+<tr><td>P3 SPEED TO LEAD (1–3 Days)</td><td>15</td><td>15</td><td class="yes">Yes (Sales Reps English)</td></tr>
+<tr><td>P3 SPEED TO LEAD (1–3 Days) SP</td><td>2</td><td>2</td><td class="no">No (Sales Reps Spanish only)</td></tr>
+<tr><td>P4 SPEED TO LEAD (3–6 Days)</td><td>21</td><td>21</td><td class="yes">Yes (Sales Reps English)</td></tr>
+<tr><td>P4 SPEED TO LEAD (3–6 Days) SP</td><td>3</td><td>3</td><td class="no">No (Sales Reps Spanish only)</td></tr>
+<tr><td>P5 SPEED TO LEAD (6–10 Days)</td><td>22</td><td>22</td><td class="yes">Yes (Sales Reps English)</td></tr>
+<tr><td>P5 SPEED TO LEAD (6–10 Days) SP</td><td>4</td><td>4</td><td class="no">No (Sales Reps Spanish only)</td></tr>
+<tr><td>P6 Pipeline Clean-Up (10+ Days)</td><td>405</td><td>405</td><td class="yes">Yes (Sales Reps English)</td></tr>
+<tr><td>P6 Pipeline Clean-Up (10+ Days) SP</td><td>95</td><td>95</td><td class="no">No (Sales Reps Spanish only)</td></tr>
+</tbody>
+</table>
+
+<h2>If she is calling alone, try the Power Dialer</h2>
+<p>The Power Dialer calls one lead after another as soon as she hangs up. Close itself says that if you dial alone, the Power Dialer may be a better fit. Same starting place: Call dropdown, then Manage, then pick Power dialer in Dialer options.</p>
+
+<div class="warn"><strong>If Eddie or Matt want to join her</strong> so there are 2 people on the same view (the way you get more than 1 line), their current role has Lead Visibility. Close says the Predictive Dialer is not compatible with Lead Visibility and will show an error. Do not change their role unless you mean to. The info@ admin seat does not have that limit.</div>
+
+<h2>Abandoned call message, 3% rule, and Florida consent</h2>
+<p>Close requires one abandonment message for the whole company. It must say the company name and a number the person can call back. Set or change it under <strong>Settings &gt; Phone &gt; Dialer</strong>. The API did not return the wording (the message endpoint redirected, which usually means a recording is already stored). Please play it once and confirm it says Biscayne Water plus a callback number.</p>
+<p>Keep abandoned live-answered sales calls at 3% or under over 30 days, and connect a live person within 2 seconds. That is the FCC rule.</p>
+<p>Florida’s FTSA also requires prior express written consent before placing unsolicited autodialed sales calls.</p>
+<p><small>Checked in Close on Dec 5, 2026 (ET). No plan change and no seat change was made. Official help: https://help.close.com/feature-guide/power-predictive-dialing/using-the-predictive-dialer</small></p>
+</div>
+</body>
+</html>
