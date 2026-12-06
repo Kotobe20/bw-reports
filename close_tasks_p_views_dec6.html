@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why tasks pulled leads out of the P views · Biscayne Water · Dec 6, 2026</title><style>
+@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5}
+.c{max-width:820px;margin:0 auto;padding:10px 12px 20px}
+h1{font-size:22px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11.5px}
+h2{font-size:17px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:14px;color:#fff;margin:12px 0 5px;page-break-after:avoid}
+a{color:#78DBFF;word-break:break-word}p{margin:0 0 7px;color:#cbd5e1}strong{color:#fff}li{color:#cbd5e1;margin:0 0 5px}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:11.5px}
+th,td{border:1px solid #1f2a3b;padding:6px 7px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:13.5px;line-height:1.55}
+.kpi{display:flex;gap:7px;margin:8px 0;flex-wrap:wrap}.kpi div{flex:1;min-width:130px;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:18px;color:#FBBF24}.kpi span{font-size:10.5px;color:#9fb0c6}
+small,.src{color:#8ea3bb;font-size:10.5px}
+</style></head><body><div class="c">
+<h1>Why tasks pulled leads out of the P views</h1>
+<p>Biscayne Water · Close CRM · pulled from the live API on Dec 6, 2026 · public names are first name + last initial only</p>
+
+<div class="rule"><strong>The problem, in one line.</strong> The P lists are supposed to refresh a lead every 3 hours so any rep can call them over about 7 days. P1 through P6 were also set to hide any lead with any open task. Automations (not reps) left 417 open tasks sitting there, 383 of them overdue, and that hid 252 still-callable leads from the shared dial lists.</div>
+
+<div class="kpi">
+<div><b>417</b><span>open tasks</span></div>
+<div><b>383</b><span>already overdue (inbox)</span></div>
+<div><b>252</b><span>P/Q unbooked leads hidden only by a task</span></div>
+<div><b>12 / 12</b><span>P1–P6 EN+SP views already updated</span></div>
+</div>
+
+<h2>1. Who created the tasks</h2>
+<p>Almost none of this is a rep clicking “create task.” Close sequences only have SMS and email steps. They cannot create tasks. The generic Follow up and contract tasks were created by automations running as two Close users: <strong>RevPilot Team</strong> (older automation, 276 tasks, last Follow up on Nov 16) and <strong>Biscayne Water / info@</strong> (the Zapier user, 125 tasks, last generic Follow up on Nov 29). Current setters almost never write a generic Follow up.</p>
+<table>
+<thead><tr><th>Open task type</th><th>RevPilot</th><th>Biscayne Water (Zapier)</th><th>Mike Z.</th><th>Indira G.</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Follow up (just the words “Follow up”)</td><td>179</td><td>46</td><td>10</td><td>2</td><td>237</td></tr>
+<tr><td>Contract sent successfully</td><td>69</td><td>31</td><td>0</td><td>0</td><td>100</td></tr>
+<tr><td>Customer has signed the contract</td><td>15</td><td>3</td><td>0</td><td>0</td><td>18</td></tr>
+<tr><td>In-home confirm call (night before / morning of)</td><td>0</td><td>23</td><td>0</td><td>0</td><td>23</td></tr>
+<tr><td>Reply Reader (inbound SMS classified, then a Close task)</td><td>0</td><td>20</td><td>0</td><td>0</td><td>20</td></tr>
+<tr><td>Install not complete</td><td>12</td><td>0</td><td>0</td><td>0</td><td>12</td></tr>
+<tr><td>Other (real dated callbacks, one “do not call” hold, one address fix)</td><td>1</td><td>2</td><td>0</td><td>4</td><td>7</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>276</strong></td><td><strong>125</strong></td><td><strong>10</strong></td><td><strong>6</strong></td><td><strong>417</strong></td></tr>
+</tbody>
+</table>
+<p>Examples (these were open when I pulled the data):</p>
+<ul>
+<li>Mauricio B., Reply Reader, created today by Biscayne Water: “Reply: Yes, call or text back within 5 min. They said: Cuando puedas me das una llamada.”</li>
+<li>David M., generic Follow up, created Nov 29 by Biscayne Water. Due date already passed. That one leftover task was enough to hide him from P1–P6.</li>
+<li>Jeffrey A., in-home confirm call, created by Biscayne Water for the Thu Dec 10 1:00 PM visit. This kind of future-dated task is useful and should still keep a lead off the shared dial list until the confirm is done.</li>
+<li>Indira G. does create real callbacks by hand (for example a Jan 4 call after a move, and an April callback a customer asked for). Those should stay.</li>
+</ul>
+
+<h2>2. Why they left the P views</h2>
+<p>P0 (replies and callbacks) never had a task filter. P1 through P6, English and Spanish, all required <strong>num_incomplete_tasks &lt; 1</strong>. That means “zero open tasks.” It does not care if the task is 2 months late, if it is a 5-minute Reply Reader task nobody completed, or if the lead was just called 4 hours ago and should be back in the bucket.</p>
+<p>The 3-hour refresh Steven described is a different filter: P3–P5 already say “do not show a lead if a call was created in the last 3 hours” (P6 uses 8 hours). That part was doing its job. The open-task rule was the premature pull-out.</p>
+<p>Of the 252 Potential or Qualified, not-booked leads hidden only by an open task: <strong>239 Qualified, 13 Potential</strong> · <strong>172 English, 28 Spanish, 52 with no Lead Type</strong>. The tasks sitting on them: 223 generic Follow ups, 65 Contract sent, 16 Reply Reader, plus a few contract-signed and install-not-complete leftovers.</p>
+
+<h2>3. What I already changed (reversible)</h2>
+<p>On Dec 6 I replaced the “no open tasks” rule on all 12 P1–P6 views (English and Spanish) with: <strong>hide the lead only if it has an incomplete task dated today or later</strong>. Overdue tasks no longer hide anyone. A real future callback still does. P0 was left alone. Booked in-home leads still leave the P lists because those views only include Potential and Qualified, and they already exclude booked = Yes.</p>
+<p>Backups of every view live in the audit folder. This can be rolled back in one PUT per view if needed.</p>
+
+<h2>4. What I did not do, and the next cleanup</h2>
+<p>I did not bulk-complete any tasks. If Steven okays it, the clean next step is:</p>
+<ul>
+<li>Complete the <strong>200 tasks due 30 or more days ago</strong> (193 of them were created by RevPilot Team, 7 by Mike Z.).</li>
+<li>Complete the <strong>61 tasks on already-closed leads</strong> (Customer, Deal Lost, or Not Interested). Those sit on 34 leads and do not belong in a live queue.</li>
+<li>On every still-open lead, keep one dated next task if there is a real reason to call at a specific time. Otherwise let the 3-hour last-call filter run the cadence for about 7 days.</li>
+<li>Stop the leftover automations from creating a generic undated “Follow up” on every qualified lead. The last of those on the Zapier user was Nov 29. The last on RevPilot was Nov 16. Worth confirming they are actually off, not just paused.</li>
+</ul>
+<p class="src">Source: Close API task list (417 incomplete), saved-search queries for P0–P6 EN+SP, Close sequence steps (SMS and email only), and the Reply Reader workflow that writes a Close task after an inbound SMS is classified. No Zapier zaps were edited in this pass.</p>
+</div></body></html>
