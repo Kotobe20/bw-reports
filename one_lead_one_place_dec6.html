@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>One lead one place Dec 6</title><style>
+@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5}
+.c{max-width:820px;margin:0 auto;padding:10px 12px 16px}
+h1{font-size:21px;color:#fff;margin:0 0 4px;line-height:1.25;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11.5px;margin:8px 0 12px}
+h2{font-size:16px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:16px 0 8px;page-break-after:avoid}
+ol.steps{margin:4px 0 10px;padding-left:22px}
+ol.steps li{margin:0 0 8px;color:#cbd5e1}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:11.5px}
+th,td{border:1px solid #1f2a3b;padding:6px 7px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}
+tr{page-break-inside:avoid}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:13px;line-height:1.55}
+.warn{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #fb7185;border-radius:10px;padding:10px 14px;margin:8px 0}
+.ok{background:#0f1c18;border:1px solid #1d3b30;border-left:4px solid #6ee7b7;border-radius:10px;padding:10px 14px;margin:8px 0}
+a{color:#78DBFF;word-break:break-word}
+p{margin:0 0 7px;color:#cbd5e1}
+strong{color:#fff}
+small{color:#8ea3bb;font-size:10.5px}
+.yes{color:#6ee7b7;font-weight:700}
+.no{color:#fda4af;font-weight:700}
+</style></head><body><div class="c"><h1>One lead, one place, one contact</h1>
+<p>Biscayne Water · for Steven · Sun Dec 6, 2026 (America/New_York) · GB-137</p>
+<div class="ok"><strong>Enforced now.</strong> A lead guard merges duplicates (same email or same phone, never name alone). Speed To Lead, partial and in-home zaps check for an existing lead and a prior Slack post, so one lead has one post. Test leads can no longer reach rep channels.</div>
+<h2>What is live</h2>
+<table><tr><th>Piece</th><th>What it does</th></tr>
+<tr><td>Lead identity guard (01a24c3e-97c6)</td><td>~150s after a new lead, same email or same normalized phone merges into the OLDEST lead. Contacts, notes, calls, tasks, activities move over. Status never goes down (Customer stays Customer). Empty fields copied. A partial lead gets the fuller form data. If first names clearly differ (spouses sharing a phone) both stay and a note is added.</td></tr>
+<tr><td>Contact identity guard (01a24c3e-97a8)</td><td>One contact per email or phone on a lead. Never collapses two contacts with different first names.</td></tr>
+<tr><td>Speed To Lead (01a22929-e335)</td><td>Checks the whole family (same email or phone) and stored Slack channel and ts. First post is the main post. A returning lead threads under it. Same event within 3 minutes adds no post.</td></tr>
+<tr><td>Partial (01a24806-9b7d)</td><td>Skips if the lead already has a higher post. If the lead later completes, the partial post is tombstoned and the full lead posts.</td></tr>
+<tr><td>In-home (01a2237e-b79e)</td><td>Booked goes to #in-home-appointments only. The new-lead post is marked updated. Booked In-Home status is set by the stamp zap and never downgrades Customer or Sold.</td></tr>
+<tr><td>Test isolation</td><td>Any lead with ZZTEST, @mail.grokbot.com or a 555 phone posts only to a private test channel.</td></tr></table>
+<p>Precedence: booked → in-home only; then new-lead / new-lead-sp; then partial. Slack channel and ts live in Close custom fields. @channel and Amanda tags, Source line, and unqualified reasons are unchanged.</p>
+<h2>Proof (fake leads, all deleted after)</h2>
+<table><tr><th>Scenario</th><th>Result</th></tr>
+<tr><td>Same person submits twice</td><td>1 lead, 1 post</td></tr>
+<tr><td>Submits a third time later</td><td>Still 1 lead, threaded reply on the original post</td></tr>
+<tr><td>Partial, then full submit</td><td>1 lead, 1 post, with the full answers</td></tr>
+<tr><td>Form, then Calendly booking</td><td>1 lead, moved to in-home, old post marked updated, status Booked In-Home</td></tr>
+<tr><td>Same email, different phone</td><td>1 lead, 1 post</td></tr>
+<tr><td>Same phone, different first names</td><td>2 leads kept, note added (different people)</td></tr>
+<tr><td>Customer, then a new submit</td><td>Stays Customer, no new post</td></tr>
+<tr><td>Booked stamp on a Customer</td><td>Not downgraded</td></tr></table>
+<h2>Classic zaps</h2>
+<p>The guards already cover Facebook Lead Form 1 to 14, website, quiz and PPC, because they act on any new Close lead. The only gap is the ~150s before the merge. Click by click steps for adding a lookup inside each zap are in the playbook below.</p>
+<h2>Playbook text</h2>
+<p>Zaps that still create Close leads and cannot be edited by API:</p>
+<p>1. Facebook Lead Form 1 to 14 (14 zaps)</p>
+<p>2. Website inbound, zap 380204283</p>
+<p>3. Quiz, zap 386335261</p>
+<p>4. PPC / Google Ads form, zap 380514840</p>
+<h2>Do you even need to do this? Short answer</h2>
+<p>Not urgently. Two live safety nets already cover these zaps (no browser needed):</p>
+<p>- &quot;Close: lead identity guard&quot; (wf 01a24c3e-97c6): about 150 seconds after any new lead is created, if the same email OR the same normalized phone already exists, it merges the new lead into the OLDEST lead (activities, contacts, tasks, notes, opportunities move over; status never goes down; Customer stays Customer; empty fields copied; older partial gets the fuller form data). It never merges on name alone, and if the first names clearly differ (husband and wife sharing a phone) it leaves both leads and adds a &quot;possible duplicate&quot; note.</p>
+<p>- &quot;Close: contact identity guard&quot; (wf 01a24c3e-97a8): collapses two contacts on one lead that share an email or phone (never two contacts with different first names).</p>
+<p>- Speed To Lead, partial and in-home zaps now check the whole family (same email or phone) and the stored Slack place before posting, so even a duplicate lead can never produce a second post.</p>
+<p>What is left without the browser edit: for about 150 seconds a duplicate lead can exist in Close before the guard merges it, and the merge adds a &quot;Duplicate lead auto-merged&quot; note. Reps could in theory see two leads in that window. Doing the edits below removes that window.</p>
+<h2>Edit per zap (same steps for each of the 17 zaps)</h2>
+<p>Open https://zapier.com/app/zaps and search the zap name or id.</p>
+<p>1. Click the zap, click Edit (pencil, top right). Do NOT turn it off while editing.</p>
+<p>2. Find the step &quot;Close: Find or Create Lead&quot; (or &quot;Create Lead&quot;). Note its fields (name, email, phone, custom fields). You will keep them.</p>
+<p>3. Click the + between the trigger (or the last Formatter step) and the Close step.</p>
+<p>4. Add a Formatter by Zapier step &gt; Text &gt; Replace. Input = the phone field. Find = [^0-9] with regex turned on. Replace with = leave empty. The output is digits only (example 3055550123). Name it &quot;digits&quot;. If the number starts with 1 and is 11 long, the Close search in step 5 still matches, so no second formatter is needed.</p>
+<p>5. Click + again, choose Close &gt; &quot;Find Lead&quot; (action name may be &quot;Find Lead&quot; or &quot;Lead Search&quot;). Search query:</p>
+<p>email:&quot;{{email}}&quot; or phone:&quot;{{digits}}&quot;</p>
+<p>Turn ON &quot;Create Close Lead if it doesn&#x27;t exist yet?&quot; = NO (we want the lookup only).</p>
+<p>6. Click + &gt; Paths by Zapier (or Filter). Path A rule: Close &quot;Find Lead&quot; &gt; ID exists. Path B rule: ID does not exist.</p>
+<p>7. Path B: move the ORIGINAL &quot;Create Lead&quot; step here, unchanged (same fields).</p>
+<p>8. Path A: add Close &gt; &quot;Update Lead&quot; with Lead = ID from the Find step. Set only: Status = leave empty, Description = &quot;Re-submitted via &lt;zap name&gt;&quot;, and the custom fields &quot;Marketing Campaign&quot; and &quot;Website Form Name&quot; if you want them updated. Never overwrite Status or Lead Type.</p>
+<p>9. After both paths, the &quot;01. New Activity&quot; custom activity step must get the lead id from whichever path ran. In Zapier use the &quot;Lead ID&quot; from Find (Path A) or from Create (Path B): put the activity step INSIDE each path (copy it into both paths) instead of after the paths.</p>
+<p>10. Click Publish. Run &quot;Test&quot; once with a ZZTEST sample that uses an email ending @mail.grokbot.com (test leads are routed to the private #zz-grok-tests channel and never to the rep channels).</p>
+<p>11. Delete the test lead in Close (search ZZTEST).</p>
+<p>Repeat for the next zap. Facebook Lead Form 1 to 14: do zap 1, then use Zapier &quot;Copy&quot; on the Path structure is not possible, so repeat; Spanish forms keep their Lead Type = Spanish step.</p>
+<h2>After you finish</h2>
+<p>Tell Grok. The guard stays on as the safety net. Do not turn the guards off.</p>
+<h2>Existing duplicates</h2>
+<p>Nothing below was merged by me. The guard only acts on NEW leads. Only real merge the guard did so far: lead &quot;3057485377&quot; (lead_mOW0CrWX7P...) merged into lead_rAUDASu... at 12:58 ET today (same phone or email, nothing lost).</p>
+<p>Rule used: same person = same (or nickname/typo) first name + same phone or email. Keeper = oldest lead; Customer/Booked status carries over; contacts, notes, activities move over.</p>
+<h2>A. SAME PERSON, recommend MERGE into the oldest (23)</h2>
+<p>1. Paul (lead_Rragt9J..., Sep 22, Booked In-Home) + Paul (lead_sysf6Lp, Nov 27, Qualified): same email+phone. Keep Sep 22, keep Booked In-Home. Check there is only one appointment.</p>
+<p>2. James Payne (lead_UadQDoJ, Oct 8, Booked) + James (lead_Q6HlLtx, Dec 6, Booked, has STL post): same email, new phone. Keep Oct 8. Check for two appointments.</p>
+<p>3. Milagris Rubiano x2 (lead_QiT1lHJ Sep 29, lead_rW07Q2k Dec 1): same phone, email typo (4jidx vs 4kidx). Keep Sep 29.</p>
+<p>4. Wirliana Camarena x2 (lead_ahVD59l, lead_Eg8Su1h, 1 min apart): same name+phone, 2 emails. Keep first; keep both emails.</p>
+<p>5. Alana (lead_oG4x8OH Oct 31, Qualified) + Alana Markus (lead_hpJi5vT Nov 27): same phone, email typo. Keep Oct 31.</p>
+<p>6. Debora Estevez x2 (lead_IYw5DzW, lead_amnLOdA): same name+phone. Keep first.</p>
+<p>7. Stephanie Rubin x2 (lead_elwcBJF, lead_4Cu14ov): same name+phone.</p>
+<p>8. Chelleann Haas Kim + Chelleann (lead_fXq3bjh, lead_8ALg0CD): same phone, email typo (.vom).</p>
+<p>9. Sandra Trujillo x2 (lead_aDRld3e Potential, lead_cxyV9pp Qualified, same minute): keep first, status goes to Qualified.</p>
+<p>10. Jorge Rivero (lead_GljyhDr Nov 16 Qualified) + JORGE EHANDRY RIVERO (lead_06YjxyV Nov 18 CUSTOMER): same phone. Keep Nov 16, status must become Customer. Verify the sale is on one lead.</p>
+<p>11. Vanessa (lead_kINwIU5, Not Interested) + Vanessa de Zafra (lead_St2ffS2, CUSTOMER): same phone. Keep first, status becomes Customer.</p>
+<p>12. Raul Moise Rive (lead_mLPf32x) + Moises Rivera (lead_KvMzSl7), 1 min apart same phone: looks like same person with typo name. Merge, keep both emails.</p>
+<p>13. Juan Ares x2 (lead_FEsRPRe, lead_gSZuyJt): same name+phone.</p>
+<p>14. Sharon Sizemore x2 (lead_gls7i9c Deal Lost, lead_N5QxaxM Qualified): same name+phone. Keep first; decide status (Qualified is newer, probably the live one).</p>
+<p>15. Elizabeth (lead_OeoDG72) + Elizabeth Perez (lead_9DeSL67): same email+phone.</p>
+<p>16. Charlie Rodgers + Charlie (lead_soCQkym, lead_JYwpW9l): same phone, both Deal Lost.</p>
+<p>17. Giancomo R + Giancarlo Rodriguez (lead_HqYpBZ1, lead_2BJjcm4): same phone, both Qualified.</p>
+<p>18. Yolanda Smith x2 (lead_rE0Ii78, lead_sAT8u2O): same name+phone, both Not Interested.</p>
+<p>19. Michele G. Morrow DO + Michrle G. Morrow (lead_M2HWF7f, lead_wByNZEy): same phone, typo name.</p>
+<p>20. Gy Eszti + Eszter Gyarfas (lead_6nwLa4R, lead_5WDhttB): same phone, same minute.</p>
+<p>21. Sergio Quintero + Sergio (lead_rO7lf6B, lead_TrRN095): same phone+email.</p>
+<p>22. BLOOMWISE Romina Navarrete + Romina Navarrete (lead_P7nOQAI, lead_KE1D2m3): same phone.</p>
+<p>23. Charles (lead_4gnmoI0 Nov 16 Qualified) + Charles Greszes (lead_NsNczVD Qualified): same phone 5164262848. Merge these two. See B for the third.</p>
+<h2>B. DO NOT MERGE, different people or junk (7 groups, item 24 is part of the Charles group)</h2>
+<p>24. &quot;bob&quot; bob@frontporchwater.com (lead_dRNwkzp), shares phone 5164262848 with the Charles pair. Looks like a competitor or spam form fill. Leave, or mark Bad Data.</p>
+<p>25. Kathleen Castillo (lead_NjVhAxp, Bad Data) + Michael Sanders (lead_wic90ki): same phone 8453151046, different work emails (selbyquill / mallowdean). Spam pattern. Leave.</p>
+<p>26. Ÿwän Yair (lead_wMsRNSB) + FABIAN ANDRES ALFONSO (lead_y8mBAFY): share ywanworld@me.com only, different phones and names. Leave.</p>
+<p>27. Luis A. Marquez (lead_fPpnBdP) + Claudia Marquez (lead_K7O9Psa): same phone, different people (family). Leave, both Not Interested.</p>
+<p>28. Keyshawn Cole (lead_eVpJXLI, CUSTOMER) + Shannon Jabbour (lead_hmq0rOi, Qualified): same phone, different names. Leave. Ask the rep whose number it is.</p>
+<p>29. &quot;DO NOT DISTURB or CALL&quot; (lead_8dipxmr) + &quot;Amanda DONT CALL&quot; (lead_thpBgT3): same phone, both do not contact. Optional merge, harmless either way. Leave.</p>
+<p>30. Internal tests: Doug Grindstaff + Doug test run (8655996588), and test@gmail.com / &quot;Test&quot; x3 (lead_SSfMQfU, lead_rf5nky2, lead_baYLN1s). Recommend delete the test leads, not merge.</p>
+<h2>Waiting for your OK</h2>
+<p>Say &quot;merge A&quot; and the guard code will run the same merge (oldest kept, status never down, fields and contacts copied, all activities kept). Rows 1, 2, 10, 11 touch Booked or Customer leads, so I would do those last and check them by hand.</p>
+</div></body></html>
