@@ -1,0 +1,12 @@
+{
+  "en": [
+    { "name": "Amanda", "phone": "+1__________", "close_user_id": "user_...", "on_shift": true },
+    { "name": "Ramani", "phone": "+1__________", "on_shift": true }
+  ],
+  "es": [
+    { "name": "Eddie", "phone": "+1__________", "on_shift": true }
+  ],
+  "testLegs": [
+    { "name": "TEST rep (Grok number)", "phone": "+1__________" }
+  ]
+}
