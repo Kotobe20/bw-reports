@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>No gaps follow up system · Biscayne Water · Dec 6, 2026</title><style>
+@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5}
+.c{max-width:820px;margin:0 auto;padding:10px 12px 20px}
+h1{font-size:22px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11.5px}
+h2{font-size:17px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:14px;color:#fff;margin:12px 0 5px;page-break-after:avoid}
+a{color:#78DBFF;word-break:break-word}p{margin:0 0 7px;color:#cbd5e1}strong{color:#fff}li{color:#cbd5e1;margin:0 0 5px}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:11.5px}
+th,td{border:1px solid #1f2a3b;padding:6px 7px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:13.5px;line-height:1.55}
+.kpi{display:flex;gap:7px;margin:8px 0;flex-wrap:wrap}.kpi div{flex:1;min-width:130px;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:18px;color:#FBBF24}.kpi span{font-size:10.5px;color:#9fb0c6}
+small,.src{color:#8ea3bb;font-size:10.5px}
+
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 7px;border-radius:8px;margin-left:4px}.on{background:#0f3a2a;color:#6ee7b7}.ok{background:#3a2d0a;color:#FBBF24}
+</style></head><body><div class="c">
+<h1>No gaps follow up system</h1>
+<p>Biscayne Water · Close CRM · built from Amanda's and Steven's texts on Dec 6 and the live Close API · names are first name + last initial</p>
+<div class="rule"><strong>What Amanda asked for:</strong> one single inbox for text message replies only. Her Close inbox mixes texts with contract, deposit, in home confirm and meeting tasks. <strong>Built and live:</strong> a shared smart view called <strong>📩 SMS REPLIES INBOX</strong>.</div>
+<h2>1. The text only inbox (live)</h2>
+<p><strong>How to open it:</strong> in Close, left sidebar, Smart Views, search "SMS REPLIES INBOX". It lists every lead whose last message is a text from them that nobody has answered, across every number and every rep, oldest first. A call or a text back drops the lead off by itself. Close's own inbox has an SMS tab at the top, but it only shows texts sent to your own number (Rachel D. and Jason Y. texted Matt's number), so the smart view is the master list.</p>
+<p>Tested on live data: 29 real leads today, including Mauricio B. (Dec 6), Michael J., Helene S. M., Jean Pierre F., Johanne C., Ethera, Dana R., Salome, Alexander B., Rachel D., Jason Y. Test leads and STOP / Not Interested replies are excluded. A reply from a Customer shows too. If an automatic sequence text goes out after their reply, the lead drops off, so the reply reader pauses sequences on reply.</p>
+<h2>2. The cases that fell through, and why</h2>
+<table><thead><tr><th>Lead</th><th>What happened</th><th>Root cause in Close</th></tr></thead><tbody>
+<tr><td>Helene S. M.</td><td>Nov 25: "Pls don't bother me till next week."</td><td>Only an old undated "Follow up" task from Nov 25. No task for the date she asked for. Sitting in the inbox 11 days.</td></tr>
+<tr><td>Ethera</td><td>Dec 1: "haven't even circled back around to the water."</td><td>Only an old Contract sent task due Nov 27. No dated next step.</td></tr>
+<tr><td>Jean Pierre F. and Johanne C.</td><td>Nov 29: replied "Yes" and "Yes, but not today". Zero calls since.</td><td>Reply came before the reply reader was live, so no task. Both age out of the P0 reply list after 7 days. Today: 0 open tasks.</td></tr>
+<tr><td>Rachel D. and Jason Y.</td><td>Nov 23 and Nov 25. Rachel asked about maintenance after a flood. Jason asked "Do you have financing."</td><td>Both texted Matt's number, so nothing reached Amanda's inbox. No task, no logged text back. Rachel is still marked Qualified.</td></tr>
+<tr><td>Mauricio B.</td><td>Dec 6 reply "Cuando puedas me das una llamada".</td><td>Reply task went to Eddie because the Spanish lane owner is Eddie. Working as built, but Amanda's list never showed it.</td></tr>
+<tr><td>Michael J.</td><td>Dec 5, three replies in one chat.</td><td>One reply task per text: 3 open tasks for one conversation.</td></tr>
+<tr><td>13 booked in home leads</td><td>Visit date passed, no result.</td><td>No status and no task. Fixed earlier today with Booked In-Home and Amanda tasks.</td></tr>
+</tbody></table>
+<h2>3. Why the inbox is jumbled</h2>
+<p>Close shows every task in the inbox. 417 open tasks: 100 Contract sent, 18 Contract signed, 23 in home confirm calls, 20 reply reader tasks, 237 old follow ups. Amanda holds 188. Opportunity reminders also land there. Close has no setting to hide types, only tabs and filters, so the clean fix is fewer automatic tasks on Amanda and one text list.</p>
+<h2>4. The no gaps system</h2>
+<table><thead><tr><th>Piece</th><th>Status</th><th>How it works</th></tr></thead><tbody>
+<tr><td>📩 SMS REPLIES INBOX<span class="tag on">LIVE</span></td><td>built</td><td>Unanswered texts, all numbers, oldest first.</td></tr>
+<tr><td>🧭 REPLIED, NO OPEN TASK<span class="tag on">LIVE</span></td><td>built</td><td>Replied in the last 14 days and no open task at all. Catches Jean Pierre and Johanne type gaps.</td></tr>
+<tr><td>🧭 BOOKED IN HOME, VISIT PASSED, NO RESULT<span class="tag on">LIVE</span></td><td>built</td><td>13 today. Must be empty each morning.</td></tr>
+<tr><td>🧭 NO NEXT STEP<span class="tag on">LIVE</span></td><td>built</td><td>Qualified with no future dated task. 498 today, so it cannot reach zero tonight. Needs the triage below.</td></tr>
+<tr><td>Later means a dated task<span class="tag ok">RULE</span></td><td>say yes</td><td>When someone says "after the holiday", set a task for that day. P1 to P6 now hide a lead with a future task, so nobody calls them early, and the task pops in the owner's inbox that day.</td></tr>
+<tr><td>Reply reader to the lead owner, else Amanda<span class="tag ok">NEEDS OK</span></td><td>zap change</td><td>Plus one task per conversation, not per text. Spanish stays with Eddie but shows in the shared list.</td></tr>
+<tr><td>Slack SLA<span class="tag ok">NEEDS OK</span></td><td>zap change</td><td>Unanswered text 15 min: post in one Slack channel tagging Amanda. 60 min: tag Steven. Inside 8 AM to 8 PM only; overnight texts are due at 8:05 AM.</td></tr>
+<tr><td>No show or past visit alert<span class="tag ok">NEEDS OK</span></td><td>zap change</td><td>Past visit with no result: Amanda task plus Slack alert 2 hours after the visit.</td></tr>
+<tr><td>Overnight coverage<span class="tag ok">NEEDS OK</span></td><td>plan</td><td>Auto text goes out at once. Texts and leads from 8 PM to 8 AM wait; Amanda's first 30 minutes: SMS REPLIES INBOX, then P1.</td></tr>
+<tr><td>End of day zero list<span class="tag ok">NEEDS OK</span></td><td>checklist</td><td>7 PM: 1) SMS Replies Inbox empty 2) Replied no task empty 3) Visit passed empty 4) every "later" has a dated task. The hygiene sweep texts the counts.</td></tr>
+<tr><td>8 AM exceptions report<span class="tag ok">NEEDS OK</span></td><td>sweep change</td><td>Add the four counts and names to the CRM hygiene sweep text.</td></tr>
+<tr><td>Triage of the 498<span class="tag ok">NEEDS OK</span></td><td>bulk edit</td><td>Complete 200 tasks that are 30 or more days late, 61 on closed leads, then give each live Qualified lead one dated task or move cold ones to Potential.</td></tr>
+</tbody></table>
+<p class="src">Sources: Close API (leads, SMS, calls, tasks, saved searches), Close Help: Inbox (tabs for emails, calls, SMS, tasks; no push notifications; replying or calling clears an SMS notification), Close developer docs: Advanced Filtering Fields. No Zapier zaps were edited. All four views can be deleted in one click.</p>
+</div></body></html>
