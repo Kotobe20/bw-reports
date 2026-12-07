@@ -21,6 +21,7 @@ em{color:#8ea3bb}
 pre.flow{background:#0f1620;border:1px solid #1f2a3b;border-radius:10px;padding:10px;font-size:9.6px;line-height:1.35;color:#a7f3d0;overflow:hidden;page-break-inside:avoid;white-space:pre}
 small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:700;font-size:10.5px}.ok{background:#0f3d2a;color:#6ee7b7}.bad{background:#4a1520;color:#fda4af}.mid{background:#43320c;color:#fcd34d}table{font-size:9.6px}pre{background:#0f1620;border:1px solid #1f2a3b;border-radius:10px;padding:10px;font-size:9px;line-height:1.35;color:#a7f3d0;white-space:pre-wrap;word-break:break-word;page-break-inside:avoid}pre code{background:none;color:#a7f3d0;padding:0}hr{border:0;border-top:1px solid #1f2a3b;margin:12px 0}td code,li code{word-break:break-all}</style></head><body><div class=c><h1>Claude Code prompt: Section G, head agent + subagents (Grok's part)</h1>
 <p>Biscayne Water: Founder dashboard and Dispatching dashboard. Written by Grok, Dec 7 2026. This merges with Viktor's sections (systems, KPI rules, dashboard requirements, design). Anything marked <code>[VIKTOR: ...]</code> is a plug-in point for his part. This section sets no visual design or branding; Viktor owns that.</p>
+<p><strong>Precedence between sections:</strong> Viktor's KPI and financial rules (installed-revenue accrual, booked/confirmed/installed/paid states, conversation definitions, cancellation denominators) win on anything about how a number is defined. This section wins on agent roles, routing, handoff contracts, permissions and the audit trail. His "plan, not code" first response and approval stop apply to everything here.</p>
 <hr />
 <h2>G0. What this section tells Claude Code to build</h2>
 <p>You (Claude Code) are building the agent layer behind two dashboards:</p>
@@ -122,6 +123,7 @@ small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;borde
 </tbody>
 </table>
 <p>Why a separate <code>bw-reconciler</code>: a fresh context window that didn't write the code catches its mistakes (Boris Cherny, Claude Code lead, on uncorrelated context windows). The builder never grades its own work.</p>
+<p>Teammate bots are reached only through verified callable interfaces (API, queue or SDK), never through Slack mentions. Until a bot's interface is verified, the Claude Code subagent file is the working specialist and the bot is listed as an integration gap.</p>
 <p>Hard cap: about 10 agents. Add a new one only when an existing one keeps needing a human for the same thing.</p>
 <hr />
 <h2>G2. Source-of-truth precedence</h2>
@@ -170,14 +172,21 @@ small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;borde
 <td><strong>HCP</strong></td>
 <td>Close status</td>
 <td>none</td>
-<td>Cancel rate comes from HCP</td>
+<td>Cancel rate comes from HCP. HCP "complete" alone isn't proof of install. "Installed" uses Viktor's combined confirmation rule</td>
 </tr>
 <tr>
-<td>Invoiced revenue, payments, AR</td>
+<td>Agreement signed / status</td>
+<td><strong>PandaDoc</strong></td>
+<td>Close note</td>
+<td>none</td>
+<td>Needed for the dispatch deposit/agreement rule</td>
+</tr>
+<tr>
+<td>Invoice and payment dollars, AR</td>
 <td><strong>QuickBooks Online</strong></td>
-<td>HCP invoice</td>
+<td>HCP invoice (can be $0)</td>
 <td>Close won value</td>
-<td>Close "won" value is a forecast, not revenue</td>
+<td>Close "won" value is a forecast, not revenue. A QBO invoice is not installed revenue (Viktor's accrual rule)</td>
 </tr>
 <tr>
 <td>Cash actually received</td>
@@ -188,7 +197,7 @@ small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;borde
 </tr>
 <tr>
 <td>Ad spend</td>
-<td><strong>Meta Ads</strong> (and other ad platforms)</td>
+<td><strong>Meta Ads</strong>, <strong>Google Ads</strong></td>
 <td>Cortana spend import</td>
 <td>none</td>
 <td></td>
@@ -232,7 +241,7 @@ small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;borde
 <ul>
 <li><strong>Sources</strong>: HCP jobs, schedule, employees, job notes (R, W* append-only notes). Google Calendar (R). Calendly scheduled events and invitees (R). Close appointment activities, notes, custom fields (R). Slack <code>#in-home-appointments</code> C0CMHF17C8K (R).</li>
 <li><strong>Tiles (Dispatching)</strong>: today/tomorrow/7-day board by tech and rep, unassigned jobs, double bookings, appointments missing in one system, travel-time conflicts, install readiness (with <code>bw-inventory</code>), latest Close note on each card.</li>
-<li><strong>Note flow (the "auto-update" ask)</strong>: when a Close note or status change lands on a lead with a booked in-home appointment or HCP job, append it to the HCP job/customer notes with a header <code>[Close note &lt;note_id&gt; by &lt;user&gt; at &lt;ET time&gt;]</code>. Idempotency key = Close note ID. Never edit or delete HCP notes. This write path is W* until AG approves the rule once. After that it runs automatically and is logged.</li>
+<li><strong>Note flow (the "auto-update" ask)</strong>: when a Close note or status change lands on a lead with a booked in-home appointment or HCP job, append it to the HCP job/customer notes with a header <code>[Close note &lt;note_id&gt; by &lt;user&gt; at &lt;ET time&gt;]</code>. Idempotency key = Close note ID. Never edit or delete HCP notes. Apply Viktor's field mapping and privacy filter first: sensitive sales or financial notes never go into HCP or shared calendars. The dashboard shows every Close note regardless. This write path is W* until AG approves the rule once. After that it runs automatically and is logged.</li>
 <li><strong>Routes here</strong>: "who's on tomorrow", "move/assign", "is X booked", "why isn't this on the calendar", calendar conflicts.</li>
 <li><strong>Refresh</strong>: webhooks (Close, Calendly, HCP, Google Calendar push) with a 5-minute polling backfill. Each card shows its "last synced" time.</li>
 </ul>
@@ -259,7 +268,7 @@ small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;borde
 </ul>
 <h3><code>bw-ads</code> (BW Ai Ads)</h3>
 <ul>
-<li><strong>Sources</strong>: Meta Ads insights (R), other ad platforms per <code>[VIKTOR: list]</code> (R), Cortana attribution and conversion log (R).</li>
+<li><strong>Sources</strong>: Meta Ads and Google Ads insights (R), other ad platforms per <code>[VIKTOR: list]</code> (R), Cortana attribution and conversion log (R).</li>
 <li><strong>Tiles (Founder)</strong>: spend, leads, CPL, booked, CPA, sold, ROAS by source/campaign. Uses Cortana for attribution, and labels first vs last touch.</li>
 <li><strong>Routes here</strong>: ad performance, "where did this lead come from", attribution disputes (with <code>bw-paper-trail</code>). Budget or campaign changes are W*.</li>
 <li><strong>Refresh</strong>: hourly intraday + nightly final.</li>
@@ -543,7 +552,7 @@ maxTurns: 30
 ---
 (system prompt: G2 precedence rows for appointments/jobs, G3 bw-dispatch spec, G5 contracts, G6 safeguards)
 </code></pre>
-<p>Build order:
+<p>Build order (after the plan-only first response is approved):
 1. Raw sync + event store + identity resolution.
 2. Views per <code>[VIKTOR: KPI defs]</code> with unit tests + golden fixtures.
 3. Reconciler green for 3 nights in a row.
