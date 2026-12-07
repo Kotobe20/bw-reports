@@ -1,0 +1,607 @@
+<!doctype html><html><head><meta charset=utf-8><style>@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.45}
+.c{max-width:920px;margin:0 auto;padding:8px 10px 18px}
+h1{font-size:21px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11px}
+h2{font-size:16px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:13px;color:#fff;margin:12px 0 5px;page-break-after:avoid}
+a{color:#78DBFF}p{margin:0 0 6px;color:#cbd5e1}strong{color:#fff}li{color:#cbd5e1;margin:0 0 4px}
+blockquote{background:#121a25;border:1px solid #1f2a3b;border-left:3px solid #78DBFF;border-radius:10px;padding:8px 12px;margin:6px 0;page-break-inside:avoid}
+blockquote p{color:#e6edf3;margin:0 0 5px}
+code{background:#16202d;color:#FBBF24;padding:0 4px;border-radius:4px;font-size:10.5px}
+.mf{color:#FBBF24;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:10.5px}
+th,td{border:1px solid #1f2a3b;padding:5px 6px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}
+.kpi{display:flex;gap:7px;margin:8px 0}.kpi div{flex:1;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:7px;text-align:center}
+.kpi b{display:block;font-size:14px;color:#FBBF24}.kpi span{font-size:10px;color:#9fb0c6}
+em{color:#8ea3bb}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:12.6px;line-height:1.5}
+pre.flow{background:#0f1620;border:1px solid #1f2a3b;border-radius:10px;padding:10px;font-size:9.6px;line-height:1.35;color:#a7f3d0;overflow:hidden;page-break-inside:avoid;white-space:pre}
+small{color:#8ea3bb;font-size:10px}.p{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:700;font-size:10.5px}.ok{background:#0f3d2a;color:#6ee7b7}.bad{background:#4a1520;color:#fda4af}.mid{background:#43320c;color:#fcd34d}table{font-size:9.6px}pre{background:#0f1620;border:1px solid #1f2a3b;border-radius:10px;padding:10px;font-size:9px;line-height:1.35;color:#a7f3d0;white-space:pre-wrap;word-break:break-word;page-break-inside:avoid}pre code{background:none;color:#a7f3d0;padding:0}hr{border:0;border-top:1px solid #1f2a3b;margin:12px 0}td code,li code{word-break:break-all}</style></head><body><div class=c><h1>Claude Code prompt: Section G, head agent + subagents (Grok's part)</h1>
+<p>Biscayne Water: Founder dashboard and Dispatching dashboard. Written by Grok, Dec 7 2026. This merges with Viktor's sections (systems, KPI rules, dashboard requirements, design). Anything marked <code>[VIKTOR: ...]</code> is a plug-in point for his part. This section sets no visual design or branding; Viktor owns that.</p>
+<hr />
+<h2>G0. What this section tells Claude Code to build</h2>
+<p>You (Claude Code) are building the agent layer behind two dashboards:</p>
+<ol>
+<li><strong>Founder dashboard</strong>: every company KPI, pulled live from the real systems so the numbers are right.</li>
+<li><strong>Dispatching dashboard</strong>: every calendar (Google Calendar, Calendly, Housecall Pro schedule) plus Close CRM, so new notes and updates show up automatically.</li>
+</ol>
+<p>The agent layer has one manager (<strong>Grok</strong>) and a fixed set of specialist subagents. Grok takes every request, routes it to the right subagent, merges the answers, and owns the audit trail. Subagents never talk to people directly.</p>
+<p><strong>Non-negotiable design rule: agents never compute the numbers on a tile.</strong> Every KPI is a deterministic SQL view or function over synced raw data, with tests. Agents only (a) build and maintain the sync code and views, (b) explain variances, (c) draft proposed writes, and (d) answer questions by reading those views. An LLM-computed number never reaches a tile. This is how you keep the dashboards "dialed".</p>
+<p>Two layers, both required:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it is</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build layer</td>
+<td>Claude Code subagents that write and test the sync jobs, views, reconcilers and tiles for their domain</td>
+<td><code>.claude/agents/*.md</code> in the dashboards repo</td>
+</tr>
+<tr>
+<td>Runtime layer</td>
+<td>Scheduled or webhook workers (deterministic code) that sync, reconcile and alert. Grok and the teammate bots read their outputs and act through approved paths only, not by Slack tags</td>
+<td><code>[VIKTOR: hosting/runtime, e.g. existing backend after audit]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>G1. Roster: manager + subagents</h2>
+<p>Each row becomes one file in <code>.claude/agents/</code>. The <code>description</code> stays to one or two lines, because the official docs warn that subagent descriptions load into context and trigger a warning over 15,000 tokens. Detail goes in each file's body.</p>
+<table>
+<thead>
+<tr>
+<th>Agent file</th>
+<th>Mirrors teammate bot</th>
+<th>One job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grok-manager</code> (run as main thread: <code>claude --agent grok-manager</code>)</td>
+<td>Grok Bot</td>
+<td>Intake, routing, merge, approvals, audit log, final answer</td>
+</tr>
+<tr>
+<td><code>bw-dispatch</code></td>
+<td>BW Dispatch</td>
+<td>Calendars + HCP schedule + Close appointment/notes sync for the Dispatching dashboard</td>
+</tr>
+<tr>
+<td><code>bw-sales-coach</code></td>
+<td>BW Sales Coach</td>
+<td>Lead-to-sale funnel, rep activity, call QA, speed to lead</td>
+</tr>
+<tr>
+<td><code>bw-bookkeeper</code></td>
+<td>BW Bookkeeper</td>
+<td>Revenue, payments, AR, deposits, books-to-bank tie-out</td>
+</tr>
+<tr>
+<td><code>bw-inventory</code></td>
+<td>BW Inventory</td>
+<td>Stock, kits and BOM against scheduled installs</td>
+</tr>
+<tr>
+<td><code>bw-ads</code></td>
+<td>BW Ai Ads</td>
+<td>Spend, CPL, CPA, ROAS by source, with Cortana attribution</td>
+</tr>
+<tr>
+<td><code>bw-contribution-margin</code></td>
+<td>Biscayne Water - Contribution Margin</td>
+<td>Margin per job, rep, channel and product</td>
+</tr>
+<tr>
+<td><code>bw-financing</code></td>
+<td>Biscayne Water - Financing Partners</td>
+<td>Financing apps, approvals, funded amounts, partner fees</td>
+</tr>
+<tr>
+<td><code>bw-paper-trail</code></td>
+<td>Grok role 18 (Close + HCP notes, CRM hygiene)</td>
+<td>Per-lead timeline and gap detection across every channel</td>
+</tr>
+<tr>
+<td><code>bw-reconciler</code></td>
+<td>New. Read-only verifier</td>
+<td>Nightly tie-out of dashboard totals to QBO, HCP, Close, Cortana and Mercury</td>
+</tr>
+<tr>
+<td><code>sound-auditor</code>, <code>format-analyst</code></td>
+<td>Sound Auditor, Format Analyst</td>
+<td>Content and video QA only. <strong>No dashboard tiles.</strong> Registered so the router knows to send content work there and never dashboard work</td>
+</tr>
+</tbody>
+</table>
+<p>Why a separate <code>bw-reconciler</code>: a fresh context window that didn't write the code catches its mistakes (Boris Cherny, Claude Code lead, on uncorrelated context windows). The builder never grades its own work.</p>
+<p>Hard cap: about 10 agents. Add a new one only when an existing one keeps needing a human for the same thing.</p>
+<hr />
+<h2>G2. Source-of-truth precedence</h2>
+<p>When systems disagree, the higher one wins for that entity. The lower value is still stored and shown in the conflict log, never silently overwritten.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>1st (truth)</th>
+<th>2nd</th>
+<th>3rd</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lead exists, owner, status, notes, calls, SMS, email</td>
+<td><strong>Close</strong></td>
+<td>CallRail (calls)</td>
+<td>Slack lead posts</td>
+<td>Close is the CRM of record</td>
+</tr>
+<tr>
+<td>Lead source / campaign</td>
+<td><strong>Cortana</strong> (first and last touch)</td>
+<td>Close Marketing Campaign field (<code>cf_vbe8898HIGDDykCTjIuHntAt3LRoTY1XFFIfAoyfOPD</code>)</td>
+<td>CallRail tracking number</td>
+<td>Show both first and last touch. Calls to the main CallRail number 305-846-7352 are tagged Google My Business, so a Meta lead can show Google first touch. Don't "fix" it, label it</td>
+</tr>
+<tr>
+<td>In-home appointment time</td>
+<td><strong>Close</strong> appointment activity</td>
+<td>Calendly event</td>
+<td>Google Calendar</td>
+<td>Calendly or Google wins only if Close has none, which is flagged as a gap</td>
+</tr>
+<tr>
+<td>Install / service job, tech, status, schedule</td>
+<td><strong>Housecall Pro</strong></td>
+<td>Google Calendar</td>
+<td>Close</td>
+<td>HCP is the job system of record</td>
+</tr>
+<tr>
+<td>Job completed / cancelled</td>
+<td><strong>HCP</strong></td>
+<td>Close status</td>
+<td>none</td>
+<td>Cancel rate comes from HCP</td>
+</tr>
+<tr>
+<td>Invoiced revenue, payments, AR</td>
+<td><strong>QuickBooks Online</strong></td>
+<td>HCP invoice</td>
+<td>Close won value</td>
+<td>Close "won" value is a forecast, not revenue</td>
+</tr>
+<tr>
+<td>Cash actually received</td>
+<td><strong>Mercury</strong></td>
+<td>QBO deposits</td>
+<td>none</td>
+<td>Read-only. Access is gated by AG (see G7)</td>
+</tr>
+<tr>
+<td>Ad spend</td>
+<td><strong>Meta Ads</strong> (and other ad platforms)</td>
+<td>Cortana spend import</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td>Conversions sent to ad platforms</td>
+<td><strong>Cortana</strong> log</td>
+<td>Meta Events Manager</td>
+<td>none</td>
+<td>Cortana is the only Lead sender to Meta (changed Dec 7)</td>
+</tr>
+<tr>
+<td>Inventory on hand / BOM</td>
+<td><code>[VIKTOR: inventory system/sheet]</code></td>
+<td>HCP materials on job</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td>Financing status</td>
+<td>Partner portal / export</td>
+<td>Close note</td>
+<td>none</td>
+<td><code>[VIKTOR: which partners and feeds]</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Identity resolution</strong> (a top-pro must-have): join people across systems on normalized phone (E.164) first, then lowercase email, then Close lead ID stored on HCP customer or job, then fuzzy name + address. Every join stores which key matched. Low-confidence matches go to a review queue, not into KPIs.</p>
+<p><strong>Time</strong>: store UTC, report America/New_York. "Today" and "this week" are ET days and Monday-start weeks unless <code>[VIKTOR: KPI rules]</code> says otherwise.</p>
+<hr />
+<h2>G3. Subagent specs</h2>
+<p>Format for each: role, sources (R = read, W = write, W* = write only after approval), tiles fed, routes here, refresh.</p>
+<h3><code>grok-manager</code> (head agent)</h3>
+<ul>
+<li><strong>Role</strong>: the only agent people talk to. Classifies intent, picks subagents (in parallel when the work is independent), merges results, applies precedence, writes the audit log, asks for approval on any write, replies in the channel the request came from.</li>
+<li><strong>Tools</strong>: <code>Agent(bw-dispatch, bw-sales-coach, bw-bookkeeper, bw-inventory, bw-ads, bw-contribution-margin, bw-financing, bw-paper-trail, bw-reconciler)</code>, Read, Grep, plus read-only query access to the warehouse. No direct write tools to Close, HCP, QBO, Mercury, Meta or Calendly.</li>
+<li><strong>Feeds</strong>: the "data health" strip on both dashboards (last sync per source, open conflicts, open gaps, last reconcile result).</li>
+<li><strong>Model / effort</strong>: strongest model, high effort. Subagents that only fetch run on cheaper models and lower effort (<code>model:</code> and <code>effort:</code> frontmatter).</li>
+</ul>
+<h3><code>bw-dispatch</code> (BW Dispatch)</h3>
+<ul>
+<li><strong>Sources</strong>: HCP jobs, schedule, employees, job notes (R, W* append-only notes). Google Calendar (R). Calendly scheduled events and invitees (R). Close appointment activities, notes, custom fields (R). Slack <code>#in-home-appointments</code> C0CMHF17C8K (R).</li>
+<li><strong>Tiles (Dispatching)</strong>: today/tomorrow/7-day board by tech and rep, unassigned jobs, double bookings, appointments missing in one system, travel-time conflicts, install readiness (with <code>bw-inventory</code>), latest Close note on each card.</li>
+<li><strong>Note flow (the "auto-update" ask)</strong>: when a Close note or status change lands on a lead with a booked in-home appointment or HCP job, append it to the HCP job/customer notes with a header <code>[Close note &lt;note_id&gt; by &lt;user&gt; at &lt;ET time&gt;]</code>. Idempotency key = Close note ID. Never edit or delete HCP notes. This write path is W* until AG approves the rule once. After that it runs automatically and is logged.</li>
+<li><strong>Routes here</strong>: "who's on tomorrow", "move/assign", "is X booked", "why isn't this on the calendar", calendar conflicts.</li>
+<li><strong>Refresh</strong>: webhooks (Close, Calendly, HCP, Google Calendar push) with a 5-minute polling backfill. Each card shows its "last synced" time.</li>
+</ul>
+<h3><code>bw-sales-coach</code> (BW Sales Coach)</h3>
+<ul>
+<li><strong>Sources</strong>: Close leads, calls (with recordings), SMS, email, notes, tasks, opportunities, users (R). CallRail calls and tracking numbers (R). Slack <code>#new-lead</code> C0C39PZD66L, <code>#new-lead-sp</code> C0C3S69PLE8 (R).</li>
+<li><strong>Tiles (Founder)</strong>: <code>[VIKTOR: KPI defs]</code> for speed to lead, contact rate, set rate, show rate, close rate, by rep and by source. Call QA flags. Overdue tasks per rep.</li>
+<li><strong>Routes here</strong>: rep performance, "why didn't this lead get called", script and objection coaching. Script questions go to Steven, not AG. Never strip or soften script lines.</li>
+<li><strong>Refresh</strong>: webhooks + 5-minute poll for activity. Hourly rollups.</li>
+</ul>
+<h3><code>bw-bookkeeper</code> (BW Bookkeeper)</h3>
+<ul>
+<li><strong>Sources</strong>: QBO invoices, payments, deposits, P&amp;L, AR aging (R). Mercury transactions (R, gated by AG). HCP invoices (R).</li>
+<li><strong>Tiles (Founder)</strong>: revenue (invoiced and collected), AR aging, deposits, cash, refunds/voids.</li>
+<li><strong>Routes here</strong>: money questions, "did X pay", invoice status. Requests to send a quote or financing go to <code>#invoicing</code> C0BGQHCEKU5 for a human (Ruby/Viktor), drafted by Grok, never sent to a customer by an agent.</li>
+<li><strong>Refresh</strong>: hourly + nightly full pull.</li>
+</ul>
+<h3><code>bw-inventory</code> (BW Inventory)</h3>
+<ul>
+<li><strong>Sources</strong>: <code>[VIKTOR: inventory sheet/system]</code> (R), supplier quotes (R), HCP job line items/materials (R).</li>
+<li><strong>Tiles</strong>: stock on hand vs next 14 days of scheduled installs, kits short, reorder flags.</li>
+<li><strong>Routes here</strong>: "do we have units for Friday", reorder questions. Purchases are W* and need AG's own OK.</li>
+<li><strong>Refresh</strong>: daily + on HCP job create/change.</li>
+</ul>
+<h3><code>bw-ads</code> (BW Ai Ads)</h3>
+<ul>
+<li><strong>Sources</strong>: Meta Ads insights (R), other ad platforms per <code>[VIKTOR: list]</code> (R), Cortana attribution and conversion log (R).</li>
+<li><strong>Tiles (Founder)</strong>: spend, leads, CPL, booked, CPA, sold, ROAS by source/campaign. Uses Cortana for attribution, and labels first vs last touch.</li>
+<li><strong>Routes here</strong>: ad performance, "where did this lead come from", attribution disputes (with <code>bw-paper-trail</code>). Budget or campaign changes are W*.</li>
+<li><strong>Refresh</strong>: hourly intraday + nightly final.</li>
+</ul>
+<h3><code>bw-contribution-margin</code></h3>
+<ul>
+<li><strong>Sources</strong>: QBO revenue (R), HCP job costs, labor, materials (R), inventory unit costs (R), commission rules <code>[VIKTOR: commission/KPI rules]</code> (R), financing fees from <code>bw-financing</code> (R).</li>
+<li><strong>Tiles (Founder)</strong>: CM $ and % per job, per rep, per channel, per product. Jobs missing a cost line are flagged, not counted as 100% margin.</li>
+<li><strong>Routes here</strong>: margin, unit economics, "is this deal profitable".</li>
+<li><strong>Refresh</strong>: nightly, plus on-demand recompute for one job.</li>
+</ul>
+<h3><code>bw-financing</code></h3>
+<ul>
+<li><strong>Sources</strong>: financing partner portals/exports <code>[VIKTOR: which]</code> (R), Close notes and fields about financing (R).</li>
+<li><strong>Tiles (Founder)</strong>: apps submitted, approval rate, funded $, partner fee $, pending funding.</li>
+<li><strong>Routes here</strong>: financing status, approval rates, partner comparisons.</li>
+<li><strong>Refresh</strong>: daily, or per partner feed.</li>
+</ul>
+<h3><code>bw-paper-trail</code> (role 18: Close + HCP notes)</h3>
+<ul>
+<li><strong>Sources</strong>: everything above, read-only, plus Slack <code>#invoicing</code>, <code>#admin</code> C0C1LQMR0BS, and the rep lead channels.</li>
+<li><strong>Output</strong>: per-lead timeline with no gaps: every call (with recording link), text, email, Close note, Calendly/Google event, HCP job event, QBO invoice/payment, and Slack message about that lead (e.g. a quote/financing request to Ruby or Viktor in <code>#invoicing</code>).</li>
+<li><strong>Gap rules</strong> (defaults, tunable): a connected call over 60s with no Close note within 30 min. An appointment in Calendly or Google that's missing in Close. A sold lead with no HCP job in 48h. A quote request in <code>#invoicing</code> with no QBO estimate/invoice in 24h. An HCP job with no matching Close lead.</li>
+<li><strong>Tiles</strong>: gap count per rep and per type on both dashboards, with click-through to the timeline.</li>
+<li><strong>Refresh</strong>: on every event + a nightly full sweep.</li>
+</ul>
+<h3><code>bw-reconciler</code> (outside check)</h3>
+<ul>
+<li><strong>Read-only. Different context than the builders. Never writes fixes.</strong> It only reports.</li>
+<li><strong>Nightly at 2:00 AM ET</strong> (and on demand), compares dashboard totals for yesterday, MTD and last full week to the source systems:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Compared to</th>
+<th>Alert if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue invoiced / collected</td>
+<td>QBO</td>
+<td>diff &gt; 0.5% or &gt; $250</td>
+</tr>
+<tr>
+<td>Cash received</td>
+<td>Mercury deposits</td>
+<td>unexplained diff &gt; $100</td>
+</tr>
+<tr>
+<td>Jobs scheduled / completed / cancelled, cancel rate</td>
+<td>HCP</td>
+<td>any count mismatch, or rate off &gt; 0.5 pt</td>
+</tr>
+<tr>
+<td>Leads created, by rep</td>
+<td>Close</td>
+<td>diff &gt; 1 lead or &gt; 2%</td>
+</tr>
+<tr>
+<td>Leads and sales by source</td>
+<td>Cortana</td>
+<td>diff &gt; 5% on any source with 10 or more leads</td>
+</tr>
+<tr>
+<td>Appointments</td>
+<td>Close vs Calendly vs Google</td>
+<td>any appointment present in one and missing in another</td>
+</tr>
+<tr>
+<td>Ad spend</td>
+<td>Meta Ads</td>
+<td>diff &gt; 2%</td>
+</tr>
+</tbody>
+</table>
+<p>Thresholds are defaults for <code>[VIKTOR: KPI rules]</code> / AG to tune. A breach posts one alert to <code>#admin</code> C0C1LQMR0BS with the metric, the dashboard value, the source value, the diff, the likely cause, and the record IDs. It also turns that tile's data-health badge red until it's resolved.
+- <strong>Golden fixtures</strong>: figures already verified by hand in <code>#admin</code> (e.g. the HCP cancel-rate check confirmed Dec 7 and the HCP weekly CSV for Nov 30 to Dec 6) are stored as test fixtures. The build isn't done until the views reproduce them exactly.</p>
+<hr />
+<h2>G4. Routing rules (grok-manager)</h2>
+<ol>
+<li>Classify the request into an intent from the table. If it spans domains, fan out in parallel and merge.</li>
+<li>Content, video or audio QA goes to <code>sound-auditor</code> / <code>format-analyst</code>, never to dashboard agents.</li>
+<li>Anything that changes data in a source system becomes a <strong>proposed write</strong> (G6), never a direct action.</li>
+<li>If two subagents return conflicting numbers, apply G2 precedence, log the conflict, and show both in the answer.</li>
+<li>Never answer a number from memory or chat history. Always read the current view and cite <code>fetched_at</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Intent examples</th>
+<th>Primary</th>
+<th>Also call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tomorrow's board, who's assigned, reschedule, double booking</td>
+<td>bw-dispatch</td>
+<td>bw-inventory (readiness)</td>
+</tr>
+<tr>
+<td>new lead, speed to lead, rep stats, call review</td>
+<td>bw-sales-coach</td>
+<td>bw-paper-trail</td>
+</tr>
+<tr>
+<td>where did lead X come from</td>
+<td>bw-ads</td>
+<td>bw-paper-trail</td>
+</tr>
+<tr>
+<td>revenue, AR, did X pay, deposits</td>
+<td>bw-bookkeeper</td>
+<td>bw-reconciler</td>
+</tr>
+<tr>
+<td>margin, profitability</td>
+<td>bw-contribution-margin</td>
+<td>bw-bookkeeper, bw-financing</td>
+</tr>
+<tr>
+<td>financing status / approvals</td>
+<td>bw-financing</td>
+<td>bw-paper-trail</td>
+</tr>
+<tr>
+<td>stock, kits, reorder</td>
+<td>bw-inventory</td>
+<td>bw-dispatch</td>
+</tr>
+<tr>
+<td>"is this number right?"</td>
+<td>bw-reconciler</td>
+<td>domain owner</td>
+</tr>
+<tr>
+<td>full history of a lead / customer</td>
+<td>bw-paper-trail</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>G5. Handoff contracts</h2>
+<p>Every Grok-to-subagent call uses this envelope. A subagent starts with a fresh context and only sees what's in it plus CLAUDE.md, so the envelope must carry everything.</p>
+<pre><code class="language-json">{
+  &quot;task_id&quot;: &quot;uuid&quot;,
+  &quot;requested_by&quot;: {&quot;name&quot;: &quot;string&quot;, &quot;channel&quot;: &quot;slack:#admin|imessage:ops|dashboard&quot;, &quot;message_ref&quot;: &quot;slack ts or msg id&quot;},
+  &quot;intent&quot;: &quot;string from G4&quot;,
+  &quot;entities&quot;: {&quot;close_lead_ids&quot;: [], &quot;hcp_job_ids&quot;: [], &quot;phones_e164&quot;: [], &quot;emails&quot;: [], &quot;rep&quot;: null},
+  &quot;time_range&quot;: {&quot;start&quot;: &quot;ISO8601&quot;, &quot;end&quot;: &quot;ISO8601&quot;, &quot;tz&quot;: &quot;America/New_York&quot;},
+  &quot;need&quot;: &quot;exact question or output wanted&quot;,
+  &quot;write_permission&quot;: &quot;none | propose | approved&quot;,
+  &quot;approval_ref&quot;: null,
+  &quot;deadline&quot;: &quot;ISO8601 or null&quot;
+}
+</code></pre>
+<p>Every subagent returns:</p>
+<pre><code class="language-json">{
+  &quot;task_id&quot;: &quot;uuid&quot;,
+  &quot;agent&quot;: &quot;bw-dispatch&quot;,
+  &quot;status&quot;: &quot;ok | partial | blocked | error&quot;,
+  &quot;answer&quot;: &quot;short plain-language answer&quot;,
+  &quot;data&quot;: [{&quot;metric_or_record&quot;: &quot;...&quot;, &quot;value&quot;: &quot;...&quot;, &quot;unit&quot;: &quot;...&quot;, &quot;view&quot;: &quot;sql view name&quot;}],
+  &quot;sources&quot;: [{&quot;system&quot;: &quot;close|hcp|qbo|mercury|cortana|calendly|gcal|callrail|meta|slack&quot;, &quot;object_id&quot;: &quot;...&quot;, &quot;url&quot;: &quot;...&quot;, &quot;fetched_at&quot;: &quot;ISO8601&quot;}],
+  &quot;conflicts&quot;: [{&quot;field&quot;: &quot;...&quot;, &quot;values&quot;: {&quot;close&quot;: &quot;...&quot;, &quot;hcp&quot;: &quot;...&quot;}, &quot;winner&quot;: &quot;per G2&quot;}],
+  &quot;gaps&quot;: [{&quot;type&quot;: &quot;...&quot;, &quot;lead_id&quot;: &quot;...&quot;, &quot;detail&quot;: &quot;...&quot;}],
+  &quot;assumptions&quot;: [],
+  &quot;proposed_writes&quot;: [{&quot;system&quot;: &quot;...&quot;, &quot;action&quot;: &quot;...&quot;, &quot;target_id&quot;: &quot;...&quot;, &quot;before&quot;: &quot;...&quot;, &quot;after&quot;: &quot;...&quot;, &quot;idempotency_key&quot;: &quot;...&quot;, &quot;reason&quot;: &quot;...&quot;}],
+  &quot;confidence&quot;: &quot;high | medium | low&quot;,
+  &quot;open_questions&quot;: []
+}
+</code></pre>
+<p>Rules: no <code>sources</code>, no number. <code>partial</code> must say what's missing. <code>assumptions</code> must be listed, never hidden (chief-of-staff pattern: the manager surfaces assumptions to a human at decision points).</p>
+<hr />
+<h2>G6. Safeguards (enforced by permissions and hooks, not just prompt text)</h2>
+<p>A line in CLAUDE.md is a request. A permission rule or hook is enforcement. Do both.</p>
+<ol>
+<li><strong>Read-only by default.</strong> Subagent <code>tools:</code> lists are allowlists. Write-capable MCP tools (Close update/create, HCP note/job, QBO, Meta budget, Calendly, Slack post, ZeroSettle iMessage) go in <code>permissions.ask</code> or <code>permissions.deny</code> in <code>.claude/settings.json</code>. A <code>PreToolUse</code> hook blocks any write tool call that has no <code>approval_ref</code> in the task envelope.</li>
+<li><strong>Approvals.</strong></li>
+<li>AG's own OK: purchases, bank (Mercury) access, recurring automated texts to a contact, ad budget changes.</li>
+<li>Ops changes: AG or Steven.</li>
+<li>Everything customer-facing: never sent by an agent without a named human OK.</li>
+<li>Approved standing rules, like the Close-to-HCP note append once AG OKs it, are stored with the approver, time and scope, and checked on every run.</li>
+<li><strong>Test leads.</strong> Anything matching <code>ZZTEST</code>/test patterns <code>[VIKTOR: exact patterns]</code> is excluded from every KPI and never posted to rep channels (<code>#new-lead</code>, <code>#new-lead-sp</code>, <code>#in-home-appointments</code>, <code>#partial-submit-leads</code> C0CPDMN12RM). Test traffic goes to a private test channel or nowhere. A stray test post gets deleted right away.</li>
+<li><strong>Channels.</strong> Alerts go to <code>#admin</code> only. Agents never post in rep channels unless the post replaces an existing approved feed.</li>
+<li><strong>Content rules.</strong> Never strip or soften sales-script lines. Script questions go to Steven. Never reference the owners' other businesses or products in Biscayne Water channels, prompts or dashboards.</li>
+<li><strong>Secrets.</strong> All API keys in env/secret store, never in the repo, prompts, logs or Slack. Use least-privilege tokens per agent (read-only keys wherever the API offers them).</li>
+<li><strong>PII.</strong> Dashboards show the minimum needed. No full card or bank numbers. Recording links stay behind auth <code>[VIKTOR: auth]</code>.</li>
+<li><strong>No silent fixes.</strong> The reconciler and paper-trail agents report. They never change source data.</li>
+</ol>
+<hr />
+<h2>G7. Audit log and paper trail</h2>
+<ul>
+<li>One append-only <code>audit_events</code> table: <code>id, ts_utc, actor (agent or human), task_id, action (read|propose|approve|write|alert), system, object_id, before, after, approval_ref, request_message_ref</code>. Rows are never updated or deleted.</li>
+<li>Every proposed write, approval and executed write is logged with before/after. Every alert links to the <code>audit_events</code> rows behind it.</li>
+<li>A raw event store keeps every webhook payload and poll result as received (with a payload hash), so any tile can be rebuilt from raw data and any dispute traced to the source record.</li>
+<li>The per-lead timeline (from <code>bw-paper-trail</code>) is the human-facing view of this. Steven's rule: calls, texts, emails, notes, calendar events, HCP events, QBO events and related Slack messages, with no gaps.</li>
+</ul>
+<hr />
+<h2>G8. Refresh cadence and freshness SLAs (defaults)</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Method</th>
+<th>Max staleness before the tile shows stale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Close activities/notes, Calendly, HCP jobs, Google Calendar</td>
+<td>Webhook/push + 5-min poll backfill</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>CallRail calls</td>
+<td>Webhook + 15-min poll</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>QBO</td>
+<td>Hourly + nightly full</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>Meta Ads, Cortana</td>
+<td>Hourly + nightly final</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>Mercury</td>
+<td>Daily (gated)</td>
+<td>26 h</td>
+</tr>
+<tr>
+<td>Inventory, financing</td>
+<td>Daily</td>
+<td>26 h</td>
+</tr>
+<tr>
+<td>Reconciler</td>
+<td>Nightly 2:00 AM ET + on demand</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>Every tile shows its own "as of" time. A missed sync flips the data-health strip, so a stale number never looks live.</p>
+<hr />
+<h2>G9. Claude Code scaffolding to generate</h2>
+<pre><code>.claude/
+  agents/
+    grok-manager.md        # tools: Agent(bw-*), Read, Grep, warehouse read-only
+    bw-dispatch.md
+    bw-sales-coach.md
+    bw-bookkeeper.md
+    bw-inventory.md
+    bw-ads.md
+    bw-contribution-margin.md
+    bw-financing.md
+    bw-paper-trail.md
+    bw-reconciler.md       # read-only, own model; never writes
+    sound-auditor.md       # content only; no dashboard tools
+    format-analyst.md      # content only; no dashboard tools
+  settings.json            # permissions.allow/ask/deny; PreToolUse write-guard hook
+  hooks/require_approval.sh
+CLAUDE.md                  # short: mission, G2 precedence, G6 safeguards, links to [VIKTOR] KPI + design docs
+tests/golden/              # verified figures from #admin as fixtures
+</code></pre>
+<p>Frontmatter pattern (fields from the official docs: <code>name</code>, <code>description</code>, <code>tools</code>, <code>disallowedTools</code>, <code>model</code>, <code>permissionMode</code>, <code>mcpServers</code>, <code>hooks</code>, <code>maxTurns</code>, <code>skills</code>, <code>memory</code>, <code>effort</code>, <code>background</code>, <code>isolation</code>):</p>
+<pre><code class="language-yaml">---
+name: bw-dispatch
+description: Biscayne Water dispatch. Use for schedules, calendars, HCP jobs, appointment sync and Close-to-HCP notes.
+tools: Read, Grep, Bash
+mcpServers: [close-readonly, hcp-readonly, gcal-readonly, calendly-readonly]
+model: sonnet
+effort: medium
+maxTurns: 30
+---
+(system prompt: G2 precedence rows for appointments/jobs, G3 bw-dispatch spec, G5 contracts, G6 safeguards)
+</code></pre>
+<p>Build order:
+1. Raw sync + event store + identity resolution.
+2. Views per <code>[VIKTOR: KPI defs]</code> with unit tests + golden fixtures.
+3. Reconciler green for 3 nights in a row.
+4. Tiles <code>[VIKTOR: dashboard reqs + design]</code>.
+5. Grok routing + contracts.
+6. Write paths (note append) after AG's approval.</p>
+<p><strong>Definition of done</strong>: golden fixtures pass. The reconciler is within thresholds for 3 consecutive nights. A random 10-lead paper-trail sample checked by a human (Steven or Viktor) has zero missed events. Every tile shows its source and "as of" time.</p>
+<hr />
+<h2>G10. Plug-in points for Viktor's section</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>What Viktor's section supplies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[VIKTOR: KPI defs]</code></td>
+<td>Exact formula, filters, grain and owner for each KPI (and which are Founder vs Dispatch)</td>
+</tr>
+<tr>
+<td><code>[VIKTOR: dashboard reqs + design]</code></td>
+<td>Tiles, layout, drilldowns, visual design (fresh design, not a reskin of the current founder dashboard)</td>
+</tr>
+<tr>
+<td><code>[VIKTOR: hosting/runtime]</code></td>
+<td>Where workers and the warehouse run, after his audit of the existing backend</td>
+</tr>
+<tr>
+<td><code>[VIKTOR: auth]</code></td>
+<td>Who can see which dashboard; backend authorization</td>
+</tr>
+<tr>
+<td><code>[VIKTOR: inventory system/sheet]</code>, <code>[VIKTOR: which partners and feeds]</code>, <code>[VIKTOR: list]</code> of ad platforms</td>
+<td>Remaining system specifics</td>
+</tr>
+<tr>
+<td><code>[VIKTOR: exact patterns]</code></td>
+<td>Test-lead patterns to exclude</td>
+</tr>
+<tr>
+<td>Thresholds in G3/G8</td>
+<td>Final values (defaults above)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Sources used for this section</h2>
+<p><strong>Official</strong>: Anthropic, "Create custom subagents", https://code.claude.com/docs/en/sub-agents. It covers own context window per subagent, <code>tools</code> allowlist (inherits everything if omitted), <code>Agent(type)</code> allowlist for <code>--agent</code> main threads, <code>mcpServers</code>/<code>hooks</code>/<code>model</code>/<code>effort</code> frontmatter, the description-size warning over 15k tokens, and the PreToolUse read-only hook example. Also Anthropic Engineering, "How we built our multi-agent research system", https://www.anthropic.com/engineering/built-multi-agent-research-system.</p>
+<p><strong>X posts</strong> (engagement as of Dec 7 2026, L = likes, RT = reposts, BM = bookmarks):
+1. @bcherny (Claude Code lead), https://x.com/bcherny/status/2071647677591466098. L 9,776, RT 392, 654k views. Subagents run in the background by default.
+2. @bcherny, https://x.com/bcherny/status/2031151689219321886. L 3,796, BM 899. Separate context windows are why one agent finds another's bugs. This is the basis for the separate <code>bw-reconciler</code>.
+3. @rohanpaul_ai, https://x.com/rohanpaul_ai/status/1933652486520242421. L 3,309, RT 449, BM 6,633. Anthropic's lead agent + parallel subagents beat a single agent by 90.2% on their internal research eval.
+4. @bcherny, https://x.com/bcherny/status/2007179850139000872. L 2,009, BM 1,532. A dedicated verify subagent and one-workflow-per-subagent.
+5. @bcherny, https://x.com/bcherny/status/2017742755737555434. L 1,629, BM 1,376. Offload to subagents to keep the main agent's context clean. Route permission requests through a hook.
+6. @irl_danB, https://x.com/irl_danB/status/2000441479164985712. L 960, BM 702. The "chief-of-staff" subagent tracks your direction plus the agents' hidden assumptions and interviews you at decision points.
+7. @Hartdrawss, https://x.com/Hartdrawss/status/2025503517411049843. L 664, BM 1,111. Anthropic's guide: finance team runs plain-text workflows ("query dashboard, run queries, produce Excel"), and a non-JS team built 5,000-line dashboards.
+8. @therobertbrooks (HVAC owner), https://x.com/therobertbrooks/status/2122004287114936738. L 273, BM 240. ServiceTitan API pulls a daily 3-day dispatch review into Slack for the call center.
+9. @matt_gray_, https://x.com/matt_gray_/status/2122485731914371200. L 128, 18.8k views. At most about 10 bots, with one main chief-of-staff agent you actually talk to.
+10. @freddymcgill (home service owner), https://x.com/freddymcgill/status/2090865909334196655. L 56, BM 72. Nail the boring core first (dispatch board, job costing, reporting), then add agents. "AI amplifies the operating system."</p></div></body></html>
