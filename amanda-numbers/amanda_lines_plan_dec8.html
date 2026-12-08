@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Amanda lines: auto cap, rotation and call drops plan (Dec 8)</title><style>
+@page { size: 11in 8.5in; margin:0.4in; background:#0b0f14; }
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;line-height:1.4}
+.c{padding:6px 4px 20px}
+h1{font-size:24px;margin:2px 0 4px;color:#fff} h2{font-size:15px;margin:16px 0 6px;color:#60a5fa;border-left:3px solid #3b82f6;padding-left:9px;page-break-after:avoid}
+.sub{color:#94a3b8;font-size:11px;margin-bottom:10px}
+.badge{display:inline-block;background:#1e293b;color:#93c5fd;border:1px solid #334155;border-radius:999px;padding:2px 9px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:5px}
+.cards{display:flex;gap:8px;margin:10px 0} .card{flex:1;background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:10px;page-break-inside:avoid}
+.num{font-size:20px;font-weight:800;color:#fff} .r{color:#f87171} .y{color:#fbbf24} .g{color:#4ade80}
+.lbl{color:#94a3b8;font-size:10px;margin-top:3px}
+.box{background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:9px 12px;margin:8px 0;page-break-inside:avoid} .box.red{border-color:#7f1d1d;background:#1a1114} .box.yel{border-color:#854d0e;background:#1a150d}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:9.6px}
+th{text-align:left;background:#182233;color:#93c5fd;padding:4px 5px;border:1px solid #243247} td{padding:4px 5px;border:1px solid #1f2a3b;color:#cbd5e1;vertical-align:top} tr{page-break-inside:avoid}
+.tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:700;white-space:nowrap}
+.t-ok{background:#0f2a1a;color:#4ade80} .t-bad{background:#3f1d1d;color:#fca5a5} .t-unk{background:#2a2410;color:#fbbf24} .t-info{background:#16233a;color:#93c5fd}
+.small{color:#94a3b8;font-size:9px} ol,ul{margin:4px 0 8px;padding-left:20px;color:#cbd5e1} li{margin-bottom:5px} p{margin:0 0 6px;color:#cbd5e1}
+.pb{page-break-before:always}
+</style></head><body><div class="c">
+<span class="badge">Biscayne Water</span><span class="badge">Close CRM</span><span class="badge">Plan, nothing changed yet</span>
+<h1>Amanda's lines: 50 dial cap, auto rotation, SMS line and dropped calls</h1>
+<div class="sub">For Steven. Built Tue Dec 8 2026, 10 AM ET. Data: Close API (read only), 4,887 calls and 1,799 texts from Nov 7 to Dec 8 9:01 AM ET, 102 call recordings transcribed, Close help center docs. Nothing in Close or Zapier was changed and nothing was bought.</div>
+
+<div class="cards">
+<div class="card"><div class="num y">No</div><div class="lbl">Close has no built in per number cap. "Local Presence doesn't rotate numbers or limit calls per number" (Close docs)</div></div>
+<div class="card"><div class="num g">6 lines</div><div class="lbl">Pool for Amanda, all already hers, all clean. 2 lanes (Miami, Palm Beach) x 3 lines. $0 to start</div></div>
+<div class="card"><div class="num g">Keep 3955</div><div class="lbl">SMS line is healthy: 310 texts 7d, 1.0% STOP, 2.6% fail, 0 carrier spam codes. Stop sending NEW leads to it instead</div></div>
+<div class="card"><div class="num y">Her setup</div><div class="lbl">Drops line up with home WiFi, a phone dying mid call and switching or holding calls. Not the number</div></div>
+<div class="card"><div class="num r">Write key</div><div class="lbl">Auto rotation needs one write scoped Close key or the Zapier Close action. Ours is read only (403)</div></div>
+</div>
+
+<h2>1. The 50 dials per line rule: how we enforce it with no one watching</h2>
+<div class="box"><b>What Close can and can't do.</b> Close has no daily cap per number. Its docs say Local Presence "doesn't rotate numbers or limit calls per number. If many of your contacts are closest to the same number, they're all called from it." Close also publishes no hard limits. Its best practice guidance is to ramp new numbers slowly, call only 8 AM to 9 PM local time, and dial one person no more than 2 times a day and 5 times a month.</div>
+<p><b>What we can control from outside.</b> Every number has a Local Presence switch ("Members' calls and SMS"). The Close API can flip it (<code>PUT /phone_number/&#123;id&#125;</code> with <code>local_presence_enabled</code>). Local Presence picks a caller ID in this order:</p>
+<ol><li>a number the lead already knows (answered call of 1 minute or more, or the lead called or texted that number). <b>This still works when the number's switch is off</b></li>
+<li>otherwise, the closest number that has the switch on</li>
+<li>otherwise, her primary number</li></ol>
+<p><b>So the system is:</b></p>
+<ol>
+<li>Amanda sets her caller ID to <b>Local Presence</b> one time, in the desktop app under Phone Settings, then her caller ID and the top option.</li>
+<li>Each morning at 7:30 AM ET, the bot turns the switch on for one Miami line and one Palm Beach line ("today's lane lines") and off for every other line she has.</li>
+<li>Every 10 minutes from 8 AM to 9 PM ET, the bot counts her outbound calls by <code>local_phone</code> for today (<code>/activity/call/</code>, <code>date_created__gte</code> = midnight ET).</li>
+<li><b>At 45 dials (yellow)</b> it sends a heads up to the group.</li>
+<li><b>At 50 (red)</b> it turns that line off and the next pool line on, then texts Amanda one line: "line swap, leave and rejoin the dialer". Close docs say a running dialer session only picks up caller ID changes after you rejoin.</li>
+<li>Leads who already talked to her keep reaching her on the number they know, so threads and callbacks never break.</li>
+<li>A line that hits 45 or more rests the next day. With 3 lines per lane, each line works about 1 day in 3.</li>
+</ol>
+<p><b>How many lines.</b> Her Close dials from Dec 1 to 7 were 70, 78, 54, 28, 15, 34 and 44 a day. Her personal cell added about 4 to 16 unique calls a day, and those come back to Close once drops are fixed. Peak is about 85 a day, which is 2 lines under 45 each. Her leads are 39% 786/305, 14% 561, 11% 954 and 36% out of area. <b>2 lanes x 3 lines = 6 lines.</b> That covers a peak day with each line resting 2 of every 3 days, and leaves a spare if one gets flagged.</p>
+<p class="small">Also counted against the cap: calls on her other numbers that come from lead history (mostly 3955). The monitor counts every local_phone, so if 3955 ever goes over 45 from callbacks alone, it gets flagged too.</p>
+
+<h2>2. Which idle lines go to Amanda (ranked)</h2>
+<table><tr><th>Rank</th><th>Line</th><th>Lane</th><th>History (30d)</th><th>Public lists Dec 7</th><th>Call</th></tr>
+<tr><td>1</td><td>786-699-8312</td><td>Miami M1</td><td>14 dials (Danielle, Nov 8), resting 30 days</td><td><span class="tag t-ok">clean</span></td><td>Start here. Already hers</td></tr>
+<tr><td>2</td><td>305-614-7257 "Miami"</td><td>Miami M2</td><td>147 dials (Mike Z), max 49 a day, last dial Nov 24</td><td><span class="tag t-ok">clean</span></td><td>Use it. A 305 looks the most local. Already hers</td></tr>
+<tr><td>3</td><td>786-284-6677</td><td>Miami M3</td><td>192 dials (Indira), max 59 a day, last Nov 20</td><td><span class="tag t-ok">clean</span></td><td>Use it. Already hers</td></tr>
+<tr><td>4</td><td>561-621-2331</td><td>Palm Beach P1</td><td>0 traffic</td><td><span class="tag t-ok">clean</span></td><td>Use it. Brand new, so ramp it: 25 day 1, 35 day 2, then 45</td></tr>
+<tr><td>5</td><td>561-325-8094</td><td>Palm Beach P2</td><td>0 traffic</td><td><span class="tag t-ok">clean</span></td><td>Use it. Same ramp</td></tr>
+<tr><td>6</td><td>561-652-2322</td><td>Palm Beach P3</td><td>current dialer, 228 dials in 7 days, 10.5% real person</td><td><span class="tag t-ok">clean</span></td><td>Rest 3 days, then back in the pool</td></tr>
+<tr><td>spare</td><td>786-527-2795, 786-321-5950</td><td>Miami spares</td><td>5 texts / 0 traffic, owned by the main Biscayne Water user</td><td><span class="tag t-ok">clean</span></td><td>Assign to Amanda only if a Miami line gets flagged (Steven yes)</td></tr>
+<tr><td>reserve</td><td>786-938-5902</td><td>Miami</td><td>her old dialer, 621 dials, peaked at 160 a day, resting since Nov 16</td><td><span class="tag t-ok">clean</span></td><td>Last choice. Do a test call on all 3 carriers first</td></tr>
+</table>
+<div class="box red"><b>Keep out of her pool:</b> 786-983-4936 (Eddie's, 689 dials, 125 in one day and 70 in one hour, at risk). 786-981-6560 (Leonel's, 500 dials, 126 in one day). 561-375-2133 (main line, RoboKiller "Scam, Negative"). 786-432-9026 (RoboKiller label "Financial Service"). 786-957-7721 (alerts line). 786-807-8273 (inbound only). 786-869-5867 (group line). Amanda was added to 4936, 6560 and 5867 on Dec 6. While she's a member, Local Presence can pick them for her. <b>Fix: take Amanda off 4936 and 6560.</b> Flipping their switch would also change Eddie's and Leonel's caller ID. Turn the switch off on 5867.</div>
+
+<h2>3. Power dialer settings</h2>
+<ol>
+<li><b>Caller ID:</b> Local Presence, set before she starts a session. Changing it mid session does nothing until she rejoins.</li>
+<li><b>Attempts per lead:</b> her max was 10 dials to one lead in a day on 3955. Add a filter to her dialer Smart Views: "last call older than 3 hours" and "fewer than 2 calls today". Close's guidance is no more than 2 a day and 5 a month. "Continue Calling" re-dials anyone not reached in the last hour, which is how leads get hammered.</li>
+<li><b>Pace:</b> no more than 25 dials an hour on one line. She hit 30 in one hour on Dec 2.</li>
+<li><b>Ring time:</b> keep the default 32 seconds ("more voicemails") for now. 19% of 2322's dials hit a call screener. Screeners need the full ring to say her name, and 20 seconds cuts them off.</li>
+<li><b>Time of day:</b> after 5 PM is her weakest window (2% real people). Do power dial blocks 9 to 12 and 1 to 4, and use evenings for callbacks and texts.</li>
+<li><b>Power vs manual:</b> power dials reach a real person 6% of the time vs 21% for manual. Use power for fresh lists only, and manual for anyone who has engaged.</li>
+</ol>
+
+<h2>4. The SMS line 786-823-3955: don't rotate it</h2>
+<table><tr><th>Check</th><th>3955 now</th><th>Read</th></tr>
+<tr><td>Texts sent, 7 days (no test numbers)</td><td>310 (most from Blitz v2 and In-home v2 sequences)</td><td>-</td></tr>
+<tr><td>STOP replies</td><td>3 in 7 days (1.0%), 9 in 30 days</td><td><span class="tag t-ok">green</span> under 2%</td></tr>
+<tr><td>Failed sends</td><td>8 in 7 days (2.6%): unreachable handset, landline, blocked after an opt out</td><td><span class="tag t-ok">green</span> no carrier spam filter codes</td></tr>
+<tr><td>Reply rate (30 days)</td><td>36%</td><td><span class="tag t-ok">green</span> carriers are delivering</td></tr>
+<tr><td>Public spam lists</td><td>clean on RoboKiller, Nomorobo, ShouldIAnswer, 800notes and FCC</td><td><span class="tag t-ok">green</span></td></tr>
+<tr><td>A2P 10DLC</td><td>SMS is on for every number. The API doesn't show brand or campaign status. Close docs: if the org is 10DLC registered, its numbers also have SHAKEN/STIR and Voice Integrity</td><td><span class="tag t-unk">check</span> Settings, then Compliance</td></tr>
+<tr><td>Also on this line</td><td>158 inbound calls in 30 days, the CallRail ad target, and hundreds of live threads</td><td>Rotating it breaks threads and ad tracking</td></tr>
+</table>
+<div class="box"><b>Answer: keep 3955 and stop feeding it new leads.</b> Swapping it would mean hundreds of people who replied to 3955 start getting a strange number, which breaks your rule that a lead is texted from the number they replied to. It would also break the CallRail ad number. It's healthy, so there is nothing to fix by rotating.
+<p style="margin-top:6px"><b>Cutover, takes 10 minutes:</b></p>
+<ol>
+<li>Turn the 3955 Local Presence switch off. Anyone who has talked to her on 3955 still gets 3955 for calls and texts, and replies stay in the thread.</li>
+<li>In Blitz v2 and In-home v2 (English and Spanish), set every SMS step to Use Local Presence, sent as Amanda. A new lead then gets the first text from today's lane line, and her calls to that lead come from the same line. Once the lead replies or picks up for a minute, that number sticks to them for good.</li>
+<li>This spreads about 35 automated texts a day across 6 numbers instead of piling them on one.</li>
+<li>Rotate 3955 only on a red flag below. Even then, keep it as her inbound and thread line and just keep the switch off.</li>
+</ol></div>
+
+<h2 class="pb">5. Why calls drop on the Close line (from real recordings)</h2>
+<p>Method: every connected Amanda call (10s or more) where she and the same lead called each other again within 3 minutes. That gave 62 pairs in 30 days. We transcribed the last 25 seconds of the first call and the first 30 seconds of the next one. About 25 were real drops or dead air. 17 of those fell between Nov 11 and 19, and 6 were in Dec 1 to 7.</p>
+<table><tr><th>What the recordings show</th><th>Examples (Close call id ending, ET)</th><th>Likely cause</th></tr>
+<tr><td>Garbled audio, then the call dies</td><td>riPx73Rn 11/28, L3bZRBPn 11/19, CjgmKZ6L 12/3</td><td>Packet loss or jitter on home WiFi</td></tr>
+<tr><td>"Hello? Hello?" at the start of inbound calls (one way audio)</td><td>qd0QPvrR 11/17, gQ9HOgoc 11/16, KTyZQBQG 11/14, S4tqQG6C 11/18 ("can you hear me now")</td><td>Mic or headset picked wrong, or the browser losing audio</td></tr>
+<tr><td>Drops after "hold on", "other line" or switching calls</td><td>RJ1xmxPI 11/19 ("call dropped" after another client beeped in), KGn6CGzF 12/5, dFiL61mV ("I accidentally ended a call when I switched over")</td><td>Taking or switching to a second call ends the first</td></tr>
+<tr><td>Her phone died mid call</td><td>XcJocjU1 11/12 ("my work phone just died"), riPx73Rn 11/28 ("thought my phone was charging ... now I'm on my laptop")</td><td>Running Close on her cell with low battery</td></tr>
+<tr><td>Many drops back to back with one lead</td><td>Juan, 11/17 12:42 to 12:48, 4 calls ("something wrong with the phone")</td><td>Network got bad for a stretch</td></tr>
+<tr><td>Her own words</td><td>5Npd3Vmt 12/7: "I'm going to call you from my personal line. Sometimes my work line drops"</td><td>-</td></tr>
+<tr><td>"Lost connection, I have construction going on at my house. I work from home"</td><td>ssg1tYqP 11/12</td><td>Home network</td></tr>
+</table>
+<table><tr><th>Compare (Nov 8 to Dec 8)</th><th>Amanda</th><th>Eddie</th><th>Leonel</th></tr>
+<tr><td>Close call errors or failures</td><td><b>3.8%</b> (74 of 1,962)</td><td>2.2%</td><td>0.8%</td></tr>
+<tr><td>Same lead re-call within 3 min, after an outbound manual call</td><td>10.3%</td><td>11.0%</td><td>10.1%</td></tr>
+<tr><td>Same lead re-call within 3 min, after an inbound call</td><td><b>15.0%</b></td><td>4.5%</td><td>-</td></tr>
+<tr><td>45% of her failed calls came within 10 min of another failure</td><td colspan="3">That's what dropped connections look like, not a blocked number</td></tr>
+</table>
+<p><b>Read:</b> the drops follow her network and device, not the phone number. Swapping numbers won't fix them. Her personal cell also has a NJ area code, records nothing, leaves no notes and builds no reputation for our lines. That's a gap in the paper trail. Since Dec 1 she logged 159 personal cell calls (about 80 real calls, since most log twice), and 5 more today before 9:01 AM.</p>
+<div class="box yel"><b>Fixes for Amanda, in order:</b>
+<ol>
+<li>Install the <b>Close desktop app</b> (app.close.com/download) and call from the laptop, plugged in, not from the browser or her phone.</li>
+<li><b>Plug in an ethernet cable.</b> If she can't, use 5 GHz WiFi close to the router. No VPN. Pause uploads and video while she's dialing.</li>
+<li><b>Use a wired USB headset</b>, not Bluetooth or laptop speakers. Pick it in the phone popover and hit Test. Restart Close after any audio change.</li>
+<li><b>Run networktest.twilio.com</b> (Close's calling partner) and send us the screenshot. High jitter or packet loss means ethernet or router QoS. If there's a firewall, allow 168.86.128.0/18 UDP on ports 10000 to 60000.</li>
+<li>If a drop happens, open Phone Settings and check the phone status. If it says "lost connection", click Reconnect, then fully quit and reopen the app.</li>
+<li><b>Never take a second call or switch lines mid call.</b> Let it go to voicemail and call back from the missed call notification, which keeps the same number.</li>
+<li><b>Backup instead of her personal cell:</b> the Close mobile app on cellular data with the phone charging. Same lines, recorded, logged.</li>
+<li><b>Flag every dropped call</b> with the black flag icon. Close support can see where the network failed.</li>
+</ol></div>
+<p><b>Test plan (3 workdays):</b> Day 1 she runs steps 1 to 4 and sends the network test. Each day at 9 PM ET we pull her failed rate, her re-call within 3 minutes rate, "hello hello" and "lost each other" hits in transcripts, and her personal cell count. <b>Pass:</b> under 1 drop a day, errors under 2% and 0 personal cell calls. <b>Still failing on ethernet:</b> we send Close support the flagged call ids and the Twilio results. Sending that needs a yes from Steven.</p>
+
+<h2>6. Auto rotation on red or yellow flags</h2>
+<table><tr><th>Check (who runs it, when)</th><th>Yellow</th><th>Red</th></tr>
+<tr><td>Dials per line today (every 10 min, Close API)</td><td>45 or more, or more than 25 in one hour</td><td>50 or more</td></tr>
+<tr><td>Same lead dialed today</td><td>3 or more</td><td>5 or more</td></tr>
+<tr><td>Public lists (daily 9 AM: RoboKiller, Nomorobo, ShouldIAnswer, 800notes, FCC complaints)</td><td>any new comment or category label</td><td>any spam, scam or negative label</td></tr>
+<tr><td>Real person pickup vs the line's own 7 day baseline (40+ dials)</td><td>down 30% for 2 days</td><td>down 50%, or under 5% on 60+ dials</td></tr>
+<tr><td>Call screener share (from transcripts)</td><td>over 25%</td><td>over 35%</td></tr>
+<tr><td>Close failed or blocked calls</td><td>over 4% in a day</td><td>"calling this number is prohibited" or 3 blocked in a day</td></tr>
+<tr><td>SMS, 7 days, per line</td><td>STOP over 2%, fail over 5%, or any carrier filter error</td><td>STOP over 4%, fail over 10%, or 3+ carrier filter errors in a day</td></tr>
+<tr><td>Carrier test calls (T-Mobile, Verizon, AT&amp;T)</td><td>shows "Spam Risk" or "Potential Spam"</td><td>shows "Scam Likely" or gets blocked</td></tr>
+</table>
+<div class="box"><b>What the bot does by itself:</b>
+<ul>
+<li><b>Yellow:</b> posts the flag and the number to the group, and rests that line early: switch off, next line on.</li>
+<li><b>Red:</b> switch off right away, next healthy line on, Amanda gets a "rejoin the dialer" text. The line rests 14 days, then gets rechecked.</li>
+<li><b>Never automatic:</b> removing Amanda from a line (that breaks threads and callbacks) and buying numbers.</li>
+<li>When a lane drops under 2 healthy lines, the bot asks to bring in a spare. If no spare is left, it asks AG to buy one: 786 or 305, picked from past the first few numbers Close lists, assigned to Amanda, then branded in First Orion as a Multi Use line, never Do Not Originate.</li>
+</ul>
+<b>The existing "Amanda SMS number spam watch" (Mon to Sat, about 9 AM ET)</b> becomes the daily health check for all 6 pool lines plus 3955. That's the public lists, the pickup baseline, screener share and the SMS rates. It writes the plan for the next day and posts one short summary to the group. The new 10 minute cap monitor is already built read only (<code>line_monitor.py</code>). A run at 9:54 AM ET today showed 0 Close dials today, 5 personal cell calls (yellow), and 3955 SMS green.</div>
+<div class="box red"><b>Access needed for the automatic switch flip.</b> Our Close API key is read only (every write gets a 403). There are two options, and neither costs money:
+<ul>
+<li><b>(a)</b> A Close admin with "Manage Team Phone Numbers" creates one new API key under Settings, then Developer. It goes in our secure key file and is only used for <code>PUT /phone_number/&#123;id&#125;</code> with <code>local_presence_enabled</code>.</li>
+<li><b>(b)</b> The existing Zapier Close connection's "Make API Mutating Request" action, doing the same call.</li>
+</ul>
+Carrier test calls have no free tool on our side. We can do a weekly manual check with 3 team phones on T-Mobile, Verizon and AT&amp;T, or a paid reputation monitor (needs AG).</div>
+
+<h2>7. Who does what</h2>
+<table><tr><th>Automatic (bot)</th><th>Amanda, one time</th><th>Needs a yes from Steven</th><th>Needs AG (money)</th></tr>
+<tr><td>7:30 AM lane setup; 10 min cap monitor (45 heads up, 50 swap); daily 9 AM health check; flag swaps; rest timers; daily drop report during the test</td>
+<td>Set caller ID to Local Presence; install the desktop app; ethernet and wired headset; network test screenshot; rejoin the dialer when texted; stop using her personal cell</td>
+<td>1. Go with the 6 line pool and lanes. 2. Flip switches: off on 3955, 5867 and non lane lines. 3. Take Amanda off 4936 and 6560. 4. Sequences send via Local Presence. 5. Smart View limit of 2 a day. 6. Write key (a) or Zapier (b). 7. First Orion branding for the 6 lines. 8. Send to Close support if drops continue</td>
+<td>Buying any new number. A paid carrier reputation monitor. Close CNAM (Support files it; check for any fee)</td></tr></table>
+<p><b>Rollout:</b> Day 0, Steven says yes and the switches and sequences get set. Day 1, Amanda fixes her setup, the lanes start at M1 + P1 (P1 ramp 25), and the monitor goes live. Days 2 and 3 are the drop test. Day 7 is a review: pickup per line vs 2322's 10.5% baseline and drops per day.</p>
+<p class="small">Sources: Close help (Local Presence; Outbound Caller ID; Using the Power Dialer; Increase Call Connections; Call Quality; Diagnosing Calling Problems; Phone Numbers API update). Recording ids are the last 8 characters of Close call activity ids. Lists checked Dec 7. Times are ET.</p>
+</div></body></html>
