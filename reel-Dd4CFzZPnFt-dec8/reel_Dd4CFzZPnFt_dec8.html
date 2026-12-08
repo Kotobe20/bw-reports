@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reel teardown: VSL stacking (Josh Hamilton) and how Biscayne Water replicates it</title><style>
+@page { size: 11in 8.5in; margin:0.4in; background:#0b0f14; }
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11.5px;line-height:1.4}
+.c{padding:6px 4px 20px}
+h1{font-size:24px;margin:2px 0 4px;color:#fff} h2{font-size:15px;margin:16px 0 6px;color:#60a5fa;border-left:3px solid #3b82f6;padding-left:9px;page-break-after:avoid}
+.sub{color:#94a3b8;font-size:11.5px;margin-bottom:10px}
+.badge{display:inline-block;background:#1e293b;color:#93c5fd;border:1px solid #334155;border-radius:999px;padding:2px 9px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:5px}
+.cards{display:flex;gap:8px;margin:10px 0} .card{flex:1;background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:10px;page-break-inside:avoid}
+.num{font-size:21px;font-weight:800;color:#fff} .r{color:#f87171} .y{color:#fbbf24} .g{color:#4ade80}
+.lbl{color:#94a3b8;font-size:10px;margin-top:3px}
+.box{background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:9px 12px;margin:8px 0;page-break-inside:avoid} .box.red{border-color:#7f1d1d;background:#1a1114}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:10px}
+th{text-align:left;background:#182233;color:#93c5fd;padding:5px 6px;border:1px solid #243247} td{padding:5px 6px;border:1px solid #1f2a3b;color:#cbd5e1;vertical-align:top} tr{page-break-inside:avoid}
+.tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:700;white-space:nowrap}
+.t-ok{background:#0f2a1a;color:#4ade80} .t-bad{background:#3f1d1d;color:#fca5a5} .t-unk{background:#2a2410;color:#fbbf24} .t-info{background:#16233a;color:#93c5fd}
+.small{color:#94a3b8;font-size:9px} ol,ul{margin:4px 0 8px;padding-left:20px;color:#cbd5e1} li{margin-bottom:5px} p{margin:0 0 6px;color:#cbd5e1}
+.pb{page-break-before:always}.q{color:#e2e8f0}.scr td{font-size:10.5px}.wf{display:flex;gap:14px;align-items:stretch;margin:8px 0}
+.ph{width:150px;height:266px;background:#05080c;border:1px solid #334155;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;flex:none}
+.ph div{display:flex;align-items:center;justify-content:center;text-align:center;font-size:8.5px;color:#94a3b8;padding:4px}
+.p1{flex:2;background:#0f1722;border-bottom:1px solid #243247}.p2{flex:.5;background:#fff;color:#0b0f14!important;font-weight:800}.p3{flex:1.4;background:#1a2230}.p4{flex:.5}
+.k{color:#93c5fd;font-weight:700}.line{color:#fde68a}</style></head><body><div class="c">
+<span class="badge">Biscayne Water</span><span class="badge">Reel teardown · Tue Dec 8, 2026</span><span class="badge">For Steven (HSM V3 #197608)</span>
+<h1>The "VSL stacking" reel: why it works and how we copy it</h1>
+<div class="sub">Reel: instagram.com/reel/Dd4CFzZPnFt by @joshhamiltonsworld (Josh Hamilton). Downloaded raw, transcribed with timestamps, 124 one-per-second keyframes read. Copy and structure only. Viktor owns design.</div>
+
+<div class="cards">
+<div class="card"><div class="num">2:04</div><div class="lbl">length (1440x2560, 9:16)</div></div>
+<div class="card"><div class="num">542 / 17</div><div class="lbl">likes / comments (IG did not expose a view count)</div></div>
+<div class="card"><div class="num">0</div><div class="lbl">hard cuts. One continuous take</div></div>
+<div class="card"><div class="num">3.8</div><div class="lbl">spoken words per second, every word captioned</div></div>
+</div>
+
+<div class="box"><b>TL;DR</b>
+<ol>
+<li><b>It is organic personal brand, not an ad.</b> No link, no offer, no spoken CTA. The long caption carries the idea (same 4 stages as the video). Posted Sep 29, 2026.</li>
+<li><b>It works because of the first 10 seconds:</b> a real client story in numbers ("$6.5M a month, 50 reps, 4,000 leads a week, 800 in-home appointments") in OUR niche (home services), then a contrarian jab ("booking a call is a small slice of what a VSL can do").</li>
+<li><b>The trick is the split screen.</b> Bottom: one guy talking to camera. Top: a dark "funnel ledger" slide that changes every ~12 seconds and shows the numbers moving as he talks ($6.5M to $9.5M+). Your eyes always have something new, so a 2 minute talking head holds.</li>
+<li><b>It is the same idea as the Dec 8 Hormozi report.</b> Video at every friction point: website, no-pickup leads, at booking, on the iPad in the home. We have 1 of the 4 done well (the in-home video). The other 3 are the build list.</li>
+<li><b>Replication for Biscayne Water:</b> 3 scripts below. Lex or a rep on camera, a "water report" panel on top, word by word captions, 25 to 45 seconds, one CTA (free in-home water test).</li>
+</ol></div>
+
+<h2>1. What the reel is, raw facts</h2>
+<table>
+<tr><td><b>Account</b></td><td>@joshhamiltonsworld, Josh Hamilton. Agency / funnel consultant voice. Sells to home service owners and other call or visit based businesses.</td></tr>
+<tr><td><b>Posted</b></td><td>Tue Sep 29, 2026 around 9:50 AM ET. Newest comment Oct 7.</td></tr>
+<tr><td><b>Numbers</b></td><td>542 likes, 17 comments. Views are not exposed to us (private to the owner). Comments are all praise. One says "Send the map". Top liked comment (5 likes): "need the Claude skill you use to build these presentations... they&#39;re crispy". So the top panel is a built HTML slide, and people notice it.</td></tr>
+<tr><td><b>Ad or organic</b></td><td>Organic. No paid label, no link in the frame, no CTA spoken. He is selling credibility. The sale happens in DMs or on his profile, not in the video.</td></tr>
+<tr><td><b>Funnel it drives to</b></td><td>Not visible. Nothing on screen or in the caption points anywhere. Best read: profile, then DM or booked call for his VSL stacking service. We could not confirm it.</td></tr>
+<tr><td><b>Caption</b></td><td>Long text version of the same pitch: "Most people use video at one point in their funnel... VSL stacking means you put video at every single point where a human would normally have to answer a question or handle an objection." Then the 4 stages (no pickup video of 2 to 5 sec, day before nurture video of 2 to 8 min, post visit walkthrough series, post signature video). The extractor cut the caption at "That&#39;s".</td></tr>
+</table>
+
+<h2>2. Beat by beat (timestamps from the transcript)</h2>
+<table><tr><th style="width:9%">Time</th><th style="width:36%">Spoken</th><th>Top panel (slide)</th><th style="width:18%">Job</th></tr>
+<tr><td>0:00 to 0:09</td><td>"I got on a call with a home services business owner doing around 6.5 million a month. He got 50 sales reps, 4,000 leads a week, 800 in-home appointments per month."</td><td>Huge serif "$6.5M a month", small "STORYTIME" tag. Cyan highlighted headline bar across the middle: "VSL STACKING TO MULTIPLY REVENUE". Funnel numbers fill in on a side ledger.</td><td>Hook: specific story, niche call out, big number</td></tr>
+<tr><td>0:09 to 0:30</td><td>"...he wanted to talk about VSLs, believe it or not. Most people use VSLs to book calls for info products. I think that&#39;s rookie shit. Booking a call is a small slice... The real game is VSL stacking. Each one moves a different number: booking rate, sit rate, close rate."</td><td>Slide: "That&#39;s rookie shit." (the word rookie in italics). Then "VSL stacking" title with three chips. Then "Here&#39;s the stack we&#39;re building for him."</td><td>Contrarian turn, names the mechanism, promises a list</td></tr>
+<tr><td>0:30 to 0:39</td><td>VSL 1 lives on the website. Sells a free report. Lead enters info, gets a 3D model of their home with personal insights. Target 10 to 20% more bookings.</td><td>"Sell the free report." Ledger bookings number ticks up.</td><td>Stack item 1 plus a target number</td></tr>
+<tr><td>0:39 to 0:50</td><td>VSL 2 goes to leads who will not pick up. "In 2026, people just ignore the phone. They want information first." Outbound team sends a video and a simple landing page. Target 5 to 10% more bookings.</td><td>"Reach the leads who won&#39;t pick up." Revenue ledger $7.15M.</td><td>Stack item 2</td></tr>
+<tr><td>0:50 to 0:59</td><td>VSL 3 at the moment somebody books. Shows what happens at the visit and who is coming to the house. Target 20% more appointments that sit.</td><td>"Confirm the visit on video." Ledger $7.51M.</td><td>Stack item 3</td></tr>
+<tr><td>0:59 to 1:09</td><td>VSL 4 is optional. Plays on an iPad while the rep walks the property. Every homeowner gets the same pitch. Target 5 to 10% more closes.</td><td>"Put the pitch on an iPad." Ledger $9.01M.</td><td>Stack item 4</td></tr>
+<tr><td>1:09 to 1:18</td><td>"Each gain multiplies the one before. Stack all four targets and 6.5 million a month becomes 9.5 to 11.3 million. Same leads, same ad spend."</td><td>Bar chart climbs, last bar in red/orange. Ledger $9.46M. "Each gain multiplies the one before it."</td><td>Payoff: the math, the dollar swing</td></tr>
+<tr><td>1:18 to 1:36</td><td>"Build it once and then test and tune. Biggest lift: how much of the existing pitch can we take out of the visit and put in the video? A salesperson&#39;s job really starts at the no anyway."</td><td>"Take the pitch out of the call. Put it in the video." Diagram of pitch / objections / close moving into video. "A salesperson&#39;s job starts at the no."</td><td>Insight: the real unlock</td></tr>
+<tr><td>1:36 to 1:55</td><td>"Buyers in 2027 have seen every pitch. They won&#39;t give you their time until you prove it&#39;s worth it. Between steps they sit in justification mode."</td><td>"Why it works": fewer people ghost, they show up educated, objections die before the pitch.</td><td>Psychology, in the viewer&#39;s language</td></tr>
+<tr><td>1:55 to 2:04</td><td>"This works in any business that sells through a call or a home visit. Fewer people ghost, booking rate up... small gains at every step compounded into real revenue. That&#39;s what I call VSL stacking."</td><td>"That&#39;s VSL stacking." fades.</td><td>Recap, no CTA. Ends on the name of the idea</td></tr>
+</table>
+
+<h2>3. Craft breakdown</h2>
+<div class="wf">
+<div class="ph"><div class="p1">TOP 45%: dark HTML slide. Big headline, one number. Right side "funnel ledger" with leads, booked, sat, closed, revenue that tick as he speaks</div><div class="p2">VSL STACKING TO MULTIPLY REVENUE</div><div class="p3">BOTTOM 35%: Josh, talking to camera. Cap, podcast mic in frame, blue and amber practical lights</div><div class="p4">one word at a time caption</div></div>
+<div style="flex:1"><table>
+<tr><td><b>Layout</b></td><td>9:16 split. Black bars top and bottom. Top slide, a fixed highlighted headline bar in the middle (white bold on cyan with the key words boxed), face below, a single word at a time caption under the headline bar.</td></tr>
+<tr><td><b>Hook (first 3s)</b></td><td>Visual: giant "$6.5M a month" plus the cyan headline. Text: "VSL STACKING TO MULTIPLY REVENUE". Spoken: "I got on a call with a home services business owner doing around 6.5 million a month."</td></tr>
+<tr><td><b>Cuts and pacing</b></td><td>No hard cuts at all (scene detect found none; one continuous take). Motion comes from the slide: about 10 slide changes in 124s, about 1 every 12s. 470 words in 124s = 3.8 words per second. Captions change every word.</td></tr>
+<tr><td><b>Shot types</b></td><td>One medium close shot of the talent, eyeline slightly off lens like he is talking to someone across the table. Hand gestures to count the stack (finger up for number 4).</td></tr>
+<tr><td><b>On-screen text</b></td><td>Title case serif headlines with one italic word for emphasis ("rookie shit", "multiplies", "no"). Cyan accent. Small mono labels ("STORYTIME", "VSL 1 · WEBSITE"). Numbers always large.</td></tr>
+<tr><td><b>Audio</b></td><td>Single close mic voice, mean level around -17 dB, peaks -0.6 dB. I could not hear it, only measure and transcribe it. The transcription picks up speech only and I found no music bed. Treat music as unconfirmed.</td></tr>
+<tr><td><b>CTA</b></td><td>None spoken or shown. The ending is the mic drop "That&#39;s what I call VSL stacking." Long caption is the only support.</td></tr>
+<tr><td><b>Production needed</b></td><td>Low to medium. 1 person, 1 phone or camera, 1 mic, 1 room. The work is the top slide (an animated HTML or Keynote ledger screen recorded) and the word by word captions. About 2 to 3 hours the first time, under an hour once the panel template exists.</td></tr>
+</table></div></div>
+
+<h2>4. Why it works, psychologically</h2>
+<ol>
+<li><b>Specific story beats a claim.</b> "6.5 million a month, 50 reps, 4,000 leads, 800 appointments" sounds like a real call, not a pitch. (Ogilvy: specifics sell. Halbert: start in the middle of a story.)</li>
+<li><b>Niche call out in sentence one.</b> "home services business owner" tells the exact buyer to stop scrolling.</li>
+<li><b>Contrarian line at 0:15.</b> "I think that&#39;s rookie shit" says the viewer is probably doing it wrong. That creates a gap he then closes.</li>
+<li><b>Open loop with a counted list.</b> "Here&#39;s the stack" plus 4 numbered items keeps people to the end. You want to see number 4.</li>
+<li><b>Every item carries a target number.</b> 10 to 20%, 5 to 10%, 20%, 5 to 10%. Then the math adds them up to a dollar figure. Compounding is easy to feel.</li>
+<li><b>Motion on the top half.</b> The face never cuts, but the ledger changes. It feels edited and visual with no editing cost.</li>
+<li><b>Insight line.</b> "A salesperson&#39;s job starts at the no" is quotable and gets saved and shared.</li>
+<li><b>Honest limit.</b> Targets are his targets, not proven results. It persuades through logic and numbers, not proof. That is where we can beat it: we have real customers and real tests.</li>
+</ol>
+
+<div class="pb"></div>
+<h2>5. What this means for Biscayne Water</h2>
+<div class="box">The reel is a consultant selling a strategy. We are a water company selling a home test, so we copy the <b>format</b> (split screen, number ledger, one take, word captions) and the <b>strategy</b> (video at every friction point). We do not copy the "get rich" framing.</div>
+<table><tr><th>Reel stack item</th><th>Biscayne Water version</th><th>Status today (from the Dec 8 Hormozi report)</th></tr>
+<tr><td>VSL 1: website, sells a free report</td><td>Lander VSL sells the free in-home water test and a "your home water report". Result: a real lab style sheet for their address.</td><td>Live, but the 3 site VSLs quote old price ($3,200, $3,492), "lifetime warranty" and a phone consult. Current is $3,992, 15 year, in-home visit. Fix first.</td></tr>
+<tr><td>VSL 2: leads who will not pick up</td><td>20 to 30s selfie video from the rep texted after 2 missed calls, with a simple page.</td><td>Not built. Close dialer and text flow is the place. Must come from the same rep number the lead has been texting.</td></tr>
+<tr><td>VSL 3: moment of booking</td><td>90 to 150s "who is coming and what happens" from Doug, texted with the booking confirmation.</td><td>Not built. IMPORTANT: Steven decided on Dec 7 that the in-home "Before Your Appointment" video is rep only inside the house. Do not send it pre-visit. This needs a new video.</td></tr>
+<tr><td>VSL 4: iPad in the house</td><td>The "Before Your Appointment" video, played while the rep builds the proposal.</td><td>Done. Make it a process rule for every visit.</td></tr>
+</table>
+
+<h2>6. Three scripts (copy only)</h2>
+<div class="small">Principles used: Halbert (hungry crowd, emotional hook, one specific promise, proof, offer, risk reversal, clear CTA) and Ogilvy (research-driven big idea, headline that carries the promise, specifics over adjectives). Every line from the sales scripts stays in as written. Where a real number is needed it is in [brackets]. I did not invent any result. Fill from the real test sheet or Miami-Dade, Broward or Palm Beach water quality reports before posting. Customer-facing, so QC and an OK from Steven or AG before it goes out.</div>
+
+<h3 style="color:#fff;margin:12px 0 4px">Script A. "What we found in a Miami kitchen" (organic reel or ad, 40s)</h3>
+<div class="small">Audience: South Florida homeowners with kids, spots on glass, itchy skin, bottled water habit. Big idea: your tap water has a report card and nobody has shown you yours. Filmed by: Lex (the in-home closer, real tests, real trust). Top panel: a "WATER REPORT" ledger that fills as he speaks.</div>
+<table class="scr"><tr><th style="width:8%">Time</th><th style="width:52%">Say (on camera)</th><th>Top panel and caption</th></tr>
+<tr><td>0:00 to 0:04</td><td><span class="line">"I tested the tap water in a [Coral Gables] kitchen yesterday. The homeowner was giving it to her kids."</span></td><td>Panel: "[HARDNESS 17 gpg] [CHLORAMINE] [___ ppb]" numbers blank. Headline bar: "WE TESTED A MIAMI TAP" </td></tr>
+<tr><td>0:04 to 0:12</td><td>"In South Florida it is almost never one problem. Our water is hard, the city treats it with chlorine and chloramine, and in parts of Miami-Dade, Broward and Palm Beach there are PFAS and arsenic on the list too."</td><td>Ledger fills one row per issue: Hard water, Chlorine, PFAS, Arsenic</td></tr>
+<tr><td>0:12 to 0:24</td><td>"You can not see it, smell it or taste it enough to know. That is why we bring the test to you. Free, in your home, about [20] minutes. I show you the number for your address, and I show you what is safe and what is not."</td><td>Panel shows "YOUR ADDRESS" card turning from grey to a result. Caption word by word</td></tr>
+<tr><td>0:24 to 0:34</td><td>"If your water is fine, I tell you so and shake your hand. If not, we fix it with whole-home filtration, softener and RO. $0 down, as low as $69 a month, and a 15 year warranty on it."</td><td>Panel: "$0 DOWN", "AS LOW AS $69/MO", "15 YEAR WARRANTY" lines appear</td></tr>
+<tr><td>0:34 to 0:40</td><td><span class="line">"Tap the link, pick a time. I will bring the test. You will know exactly what is in your water before dinner."</span></td><td>CTA bar: "FREE IN-HOME WATER TEST". Link in bio / button</td></tr>
+</table>
+<div class="small">Why this one: hungry crowd (parents), emotional hook (kids), one specific promise (a number for your address), proof (a real test on camera), offer (free test plus $0 down), risk reversal (if fine we say so, 15 year warranty), one CTA. Shoot a real test, with permission.</div>
+
+<h3 style="color:#fff;margin:12px 0 4px">Script B. Rep selfie video for leads who will not pick up (VSL 2, 25s)</h3>
+<div class="small">Sent by the rep via Close SMS plus a simple landing page. Same rep number the lead has been texting. Filmed by: that rep, on their own phone, one take, no panel needed. Reel parallel: "in 2026 people ignore the phone, they want information first."</div>
+<table class="scr"><tr><th style="width:8%">Time</th><th>Say</th></tr>
+<tr><td>0:00 to 0:05</td><td><span class="line">"Hey [first name], it&#39;s [rep] from Biscayne Water. I know you do not answer unknown numbers, so I made you this instead."</span></td></tr>
+<tr><td>0:05 to 0:15</td><td>"You asked about your water. Here is what happens: I come to [your street], I test your tap water for hardness, chlorine and the stuff that is not on the label, I show you the numbers, and you decide. Free. About [20] minutes. No pressure."</td></tr>
+<tr><td>0:15 to 0:22</td><td>"Most people have never seen their own water numbers. If yours is fine, you keep the report. If it is not, there is a $0 down option, as low as $69 a month."</td></tr>
+<tr><td>0:22 to 0:25</td><td><span class="line">"Tap the link below and pick a time that works. Or just text me back a day."</span></td></tr>
+</table>
+
+<h3 style="color:#fff;margin:12px 0 4px">Script C. Authority reel for the HSM crowd: "We stacked 4 videos on a water company" (60 to 75s)</h3>
+<div class="small">Audience: home service owners. Filmed by: Doug or Steven (their audience, their voice). Direct copy of the reel format, but with OUR numbers. Do not post until real numbers exist. Placeholders must be real: take them from Close and Cortana.</div>
+<table class="scr"><tr><th style="width:8%">Time</th><th style="width:52%">Say</th><th>Top panel</th></tr>
+<tr><td>0:00 to 0:06</td><td><span class="line">"A water company I work with books [X] in-home appointments a month. Last week I changed one thing in the funnel and it moved [Y]."</span></td><td>"$[X] / month", headline "VIDEO AT EVERY FRICTION POINT"</td></tr>
+<tr><td>0:06 to 0:16</td><td>"Most home service owners use video in one place, a homepage VSL. That is the rookie move. A visit based business has four friction points: the click, the missed call, the booking, and the kitchen table."</td><td>4 chips: Click, No pickup, Booked, In the home</td></tr>
+<tr><td>0:16 to 0:46</td><td>"One, a VSL on the lander that sells the free test. Two, a 20 second rep video to anyone who does not pick up. Three, a show-up video the minute they book, so they know who is coming. Four, the video on the iPad in the house so every homeowner hears the same pitch."</td><td>Each chip lights up with [measured lift from Close] once known</td></tr>
+<tr><td>0:46 to 0:62</td><td>"Our rep used to spend the first 20 minutes answering the same 5 objections. Now the video answers them before he rings the bell. A rep&#39;s job starts at the no."</td><td>"The pitch moved out of the visit"</td></tr>
+<tr><td>0:62 to 0:72</td><td><span class="line">"I will show you the order we built them in. Comment STACK."</span></td><td>CTA: "COMMENT STACK" (Manychat DM flow with the build order)</td></tr>
+</table>
+<div class="small">Needs: honest numbers. Today the show-up and phone-ignore videos do not exist yet, so this is a build then post story, not a post now story.</div>
+
+<div class="pb"></div>
+<h2>7. Shot list, who films, tools</h2>
+<table><tr><th>Script</th><th>Who</th><th>Shots</th><th>Tools</th><th>Length</th></tr>
+<tr><td>A</td><td>Lex (or the strongest rep on camera). Fallback: a local creator on a flat fee, but real tests only.</td><td>1) medium close, kitchen, glass of tap water in hand 2) cutaway of the test strip or kit on the counter, real reading 3) over shoulder at the sink 4) back to face for the CTA. Add the top panel in edit.</td><td>iPhone 4K on a tripod, a lav or a cheap USB mic, CapCut for word captions, the water report panel built as an HTML slide by Viktor or Grok then screen recorded.</td><td>35 to 45s</td></tr>
+<tr><td>B</td><td>The rep who is working that lead (Amanda&#39;s team or the closer who will visit).</td><td>One take, selfie camera, outside or in a car, no music, no script on screen.</td><td>Phone camera, send via Close SMS from the rep&#39;s own line.</td><td>20 to 30s</td></tr>
+<tr><td>C</td><td>Doug or Steven.</td><td>One continuous take like the reel, then the slide layer behind.</td><td>Same as A. ManyChat comment trigger for CTA.</td><td>60 to 75s</td></tr>
+</table>
+
+<h2>8. How to make the top panel (the replicable part)</h2>
+<ol>
+<li>One HTML page, dark background, one big headline and one big number per beat, plus a side ledger. Copy and numbers below for Viktor, he picks fonts, colors and logo.</li>
+<li>Panel states for Script A: (1) three blank readings, (2) four issue rows (Hard water, Chlorine, PFAS, Arsenic), (3) "your address" result, (4) "$0 down · as low as $69/mo · 15 year warranty", (5) CTA "Free in-home water test".</li>
+<li>Screen record the page while it advances every 8 to 12 seconds, drop it above a 9:16 talking head, add a bold headline bar and single word captions. No hard cuts needed.</li>
+</ol>
+
+<h2>9. Risks and open items</h2>
+<ol>
+<li><b>Claims.</b> PFAS and arsenic are named as angles, but a specific reading on camera must be a real reading from a real test with the homeowner&#39;s OK. I did not insert any number.</li>
+<li><b>Pre-visit video rule.</b> Steven&#39;s Dec 7 rule keeps "Before Your Appointment" inside the house. Script B and the booking video must be new assets.</li>
+<li><b>Old price on live VSLs.</b> Any new ad that drives to a lander with $3,200 or lifetime warranty undoes this. Fix those first (Dec 8 Hormozi report).</li>
+<li><b>Stats of the source reel.</b> Views are not available to us. Likes and comments are real as of today. Funnel behind the reel and the music are unconfirmed.</li>
+<li><b>Nothing here has been posted or sent.</b> Every script needs an OK before it goes out.</li>
+</ol>
+<div class="small">Raw files on the box: /workspace/reel_Dd4CFzZPnFt/ (reel.mp4, reel.info.json, tr.json transcript, kf_*.jpg keyframes).</div>
+</div></body></html>
