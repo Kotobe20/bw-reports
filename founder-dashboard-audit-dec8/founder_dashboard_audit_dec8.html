@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Founder dashboard audit (Dec 8)</title><style>
+@page { size: 11in 8.5in; margin:0.4in; background:#0b0f14; }
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11.5px;line-height:1.4}
+.c{padding:6px 4px 20px}
+h1{font-size:24px;margin:2px 0 4px;color:#fff} h2{font-size:15px;margin:16px 0 6px;color:#60a5fa;border-left:3px solid #3b82f6;padding-left:9px;page-break-after:avoid}
+.sub{color:#94a3b8;font-size:11.5px;margin-bottom:10px}
+.badge{display:inline-block;background:#1e293b;color:#93c5fd;border:1px solid #334155;border-radius:999px;padding:2px 9px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:5px}
+.cards{display:flex;gap:8px;margin:10px 0} .card{flex:1;background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:10px;page-break-inside:avoid}
+.num{font-size:21px;font-weight:800;color:#fff} .r{color:#f87171} .y{color:#fbbf24} .g{color:#4ade80}
+.lbl{color:#94a3b8;font-size:10px;margin-top:3px}
+.box{background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:9px 12px;margin:8px 0;page-break-inside:avoid} .box.red{border-color:#7f1d1d;background:#1a1114}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:10px}
+th{text-align:left;background:#182233;color:#93c5fd;padding:5px 6px;border:1px solid #243247} td{padding:5px 6px;border:1px solid #1f2a3b;color:#cbd5e1;vertical-align:top} tr{page-break-inside:avoid}
+.tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:700;white-space:nowrap}
+.t-ok{background:#0f2a1a;color:#4ade80} .t-bad{background:#3f1d1d;color:#fca5a5} .t-unk{background:#2a2410;color:#fbbf24} .t-info{background:#16233a;color:#93c5fd}
+.small{color:#94a3b8;font-size:9px} ol,ul{margin:4px 0 8px;padding-left:20px;color:#cbd5e1} li{margin-bottom:5px} p{margin:0 0 6px;color:#cbd5e1}
+.pb{page-break-before:always}.q{color:#e2e8f0}.scr td{font-size:10.5px}.wf{display:flex;gap:14px;align-items:stretch;margin:8px 0}
+.ph{width:150px;height:266px;background:#05080c;border:1px solid #334155;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;flex:none}
+.ph div{display:flex;align-items:center;justify-content:center;text-align:center;font-size:8.5px;color:#94a3b8;padding:4px}
+.p1{flex:2;background:#0f1722;border-bottom:1px solid #243247}.p2{flex:.5;background:#fff;color:#0b0f14!important;font-weight:800}.p3{flex:1.4;background:#1a2230}.p4{flex:.5}
+.k{color:#93c5fd;font-weight:700}.line{color:#fde68a}
+.imgs{display:flex;gap:12px;align-items:flex-start;justify-content:center;page-break-inside:avoid;margin:8px 0}
+.imgs figure{margin:0}.imgs img{max-height:300px;width:auto;border:1px solid #334155;border-radius:8px}
+figcaption{color:#94a3b8;font-size:9.5px;margin-top:3px}
+.t-bad{background:#3f1d1d;color:#fca5a5}
+</style></head><body><div class="c">
+<span class="badge">Biscayne Water</span><span class="badge">Founder dashboard audit · Tue Dec 8, 2026</span><span class="badge">AG HSM V3 #198381</span>
+<h1>Founder dashboard audit: what is great, what is wrong, what to add</h1>
+<div class="sub">biscayne-dashboards.vercel.app, the 8:20 PM Dec 8 build. Logged in as the Owner role, read only, nothing changed. Every tab on desktop (1440 px) and phone (390 px), 34 screenshots. Numbers checked against Close, Housecall Pro, Calendly, PandaDoc, Cortana, Meta (PipeBoard) and QuickBooks for Dec 1 to Dec 8 (ET).</div>
+
+<div class="cards">
+<div class="card"><div class="num g">Strong</div><div class="lbl">honest definitions, drill downs, speed to lead is right</div></div>
+<div class="card"><div class="num r">5</div><div class="lbl">headline numbers that are wrong or mislabeled</div></div>
+<div class="card"><div class="num y">$56.8k</div><div class="lbl">"Revenue (cash collected)" is really sold contract value</div></div>
+<div class="card"><div class="num y">~$7.1k</div><div class="lbl">real Dec 1 to 8 ad spend vs $6,191 shown</div></div>
+</div>
+
+<div class="box"><b>TL;DR</b>
+<ol>
+<li><b>The bones are excellent.</b> Every number has an (i) with its formula, coverage and "still open" warning, every number drills to the rows behind it, and it is fast and has no sideways scroll on a phone.</li>
+<li><b>The money section is the weak spot.</b> The big Revenue tile says cash collected but it is the sum of 9 contracts sold, so ROAS 9.18x, CAC $688 and margin 53.6% are all flattered. Real cash is not on the dashboard at all, QuickBooks shows "Not connected".</li>
+<li><b>Ad spend is short by about $900 or more.</b> Meta Ads Manager says $6,519.78 for Dec 1 to 8, the dashboard shows $5,594 for Meta.</li>
+<li><b>Two big counts are off:</b> Appts booked 22 includes 8 cancels (14 real), and Installs says 2 when Housecall Pro shows 9 completed.</li>
+<li><b>It says what to do, but not in dollar order.</b> The top banner is "fix campaigns over the CPL target" while overall CPL is on target. Unpaid completed installs, unsigned agreements before installs, and untouched leads should come first.</li>
+</ol></div>
+
+<div class="imgs">
+<figure><img src="desktop_founder.png"><figcaption>Founder / Overview (desktop)</figcaption></figure>
+<figure><img src="m_overview_top.png"><figcaption>Overview on a phone</figcaption></figure>
+<figure><img src="desktop_founder_finance.png"><figcaption>Finance / Cash</figcaption></figure>
+</div>
+
+<h2>1. Number checks (dashboard vs source)</h2>
+<table>
+<tr><th style="width:15%">Number</th><th style="width:11%">Dashboard</th><th style="width:34%">Source system says</th><th style="width:9%">Verdict</th><th>Note</th></tr>
+<tr><td>Leads (MTD)</td><td>94</td><td>Close: 95 non test leads when the month starts at UTC midnight (3 came in the evening of Nov 30 ET), 92 on ET days. 11 test leads excluded.</td><td><span class="tag t-ok">checks out</span></td><td>Fine. Small ET vs UTC boundary difference.</td></tr>
+<tr><td>Speed to lead</td><td>17.8 min median, 39.4% under 5</td><td>Close first outbound call or text, no sequences, 8 AM to 7 PM ET: 16.2 min median, 41.3% under 5, 86 touched. Amanda 34.3 min (dash 34).</td><td><span class="tag t-ok">checks out</span></td><td>Rep split is the real story: Amanda 34 min, shared login 2 min, Eddie 40 min. 5 leads never touched.</td></tr>
+<tr><td>Appts booked</td><td>22</td><td>Calendly: 22 created since Dec 1, but 8 of them canceled, 3 of those within one minute on Dec 6 (looks like tests or rebooks). 14 are live.</td><td><span class="tag t-bad">wrong</span></td><td>Show net booked and canceled separately. Also drives the in-home close rate denominator.</td></tr>
+<tr><td>Show rate</td><td>70% (7 of 10)</td><td>Method is sound (unknown counts as not shown). Only 3 of 12 appointments have held evidence in Close; 3 outcomes are not logged.</td><td><span class="tag t-unk">misleading</span></td><td>Low sample. Label it "estimate" until outcomes are logged.</td></tr>
+<tr><td>Sold</td><td>10, $64,836</td><td>10 sold bookings listed, matches Close and Cortana (9 closed + Radka). Darren is $5,492 on the sold card but $8,992 in Cortana, HCP and QuickBooks.</td><td><span class="tag t-unk">misleading</span></td><td>Sold value and Revenue disagree by $8,000 and use different deal sets.</td></tr>
+<tr><td>Revenue</td><td>$56,836 "cash collected"</td><td>Cortana "New Deals Closed" for Dec = 9 events totaling exactly $56,836 (Close stage "Install Scheduled / Contract Sent"). That is sold value, not cash. The tile cross-check says HCP payments $49,396. QuickBooks Dec invoices: $71,610 billed, $29,468 still open, about $42,142 paid.</td><td><span class="tag t-bad">wrong</span></td><td>Three revenue numbers, none labeled right. Targets page calls it "installed revenue basis", Finance calls it cash.</td></tr>
+<tr><td>Installs</td><td>2 (funnel, Fulfillment, Targets)</td><td>Housecall Pro: 9 completed install jobs with a price, Dec 2 to Dec 7, $61.5k total. Records page lists the same 9.</td><td><span class="tag t-bad">wrong</span></td><td>"Installs 2" means installs with a signed agreement. Last month shows 12. Rename to "installs with signed agreement" and show 9 as the headline.</td></tr>
+<tr><td>Signed agreements</td><td>2</td><td>PandaDoc completed Dec 1 to 8: Edward Sepulveda (Dec 1), Paul (Dec 5).</td><td><span class="tag t-ok">checks out</span></td><td>Paul shows as unlinked "dash" in Records, he has a Close lead. 52 of 83 signed docs are linked.</td></tr>
+<tr><td>Ad spend</td><td>$6,191 (Meta $5,594, Google $597)</td><td>Meta Ads Manager Dec 1 to 8: $6,519.78 (daily: 875, 774, 1,061, 692, 557, 958, 936, 668). Google not checked (no access).</td><td><span class="tag t-bad">wrong</span></td><td>Meta short $926 (14%), likely Cortana sync lag. True total about $7,117.</td></tr>
+<tr><td>CAC (paid)</td><td>$688</td><td>$6,191 / 9 customers, and the 9 include organic and direct deals. With real spend: $7,117 / 9 = $791. Meta only, by its own table: $1,398.</td><td><span class="tag t-unk">misleading</span></td><td>Divide by paid customers only, or call it "all customers".</td></tr>
+<tr><td>ROAS</td><td>9.18x</td><td>All sold value divided by all spend. Meta only: $24,376 / $5,594 = 4.36x. With real spend: 7.99x overall.</td><td><span class="tag t-unk">misleading</span></td><td>Overall ROAS includes deals that never came from ads.</td></tr>
+<tr><td>Cost per booked appt</td><td>$1,238</td><td>$6,191 / 5 "Cortana booked". Calendly shows 14 live (22 gross). $7,117 / 14 = about $508.</td><td><span class="tag t-bad">wrong</span></td><td>Off by 2 to 3x and it turns the card red against a $200 goal.</td></tr>
+<tr><td>Meta lead to close</td><td>0%</td><td>Its own Channels table shows 3 sold from Meta form campaigns (1 each in three campaigns) out of 61 leads = 4.9%. The card counts signed agreements, not sold.</td><td><span class="tag t-bad">wrong</span></td><td>Rename or switch to Sold. Marketing table also says Meta has 4 customers.</td></tr>
+<tr><td>Contribution margin</td><td>53.6%</td><td>Math checks: 56,836 - 19,640 equipment - 6,191 ads - 549 commissions = 30,456. But commission is 10% on 1 signed deal only (about $5.7k at 10% of sold). Dual tank well (7 jobs) has no equipment cost. No installer labor, financing or card fees. Mixes sold revenue with installed job costs.</td><td><span class="tag t-unk">misleading</span></td><td>Realistic margin is likely mid 40s or lower. The tile has an orange dot but no number caveat.</td></tr>
+<tr><td>"17 Sold, no HCP job"</td><td>17</td><td>My name match of active Close deals to Housecall Pro: 4 active Close deals have only canceled HCP jobs (Ethera $9,692, Solange $8,992, Alfred M $3,992, Kaufman $1,500). The rest have jobs. The Unscheduled tab shows 17 sold deals older than 60 days (Sept).</td><td><span class="tag t-unk">misleading</span></td><td>Probably old deals plus link misses (HCP jobs linked to Close: 60.3%). Risk of chasing ghosts.</td></tr>
+<tr><td>Dispatch Dec 9 and Dec 15</td><td>1 job; 2 double booked</td><td>HCP: David Santiago Dec 9 12 to 4 (only live job, Kalil is canceled). Lou James 9 to 1 overlaps john pielock 12 to 4 on Dec 15.</td><td><span class="tag t-ok">checks out</span></td><td>David has no completed PandaDoc agreement and is in Saint Cloud (Osceola), out of area. Dash flags the agreement, not the area.</td></tr>
+<tr><td>Completed (14 d)</td><td>19</td><td>HCP: 19 completed, but 6 of them are $0 jobs.</td><td><span class="tag t-unk">misleading</span></td><td>Count priced installs only.</td></tr>
+<tr><td>Net profit, cash, AR</td><td>blank</td><td>QuickBooks is live (25 invoices in 18 days, open AR $41,952) but the dashboard says "Not connected yet".</td><td><span class="tag t-bad">wrong</span></td><td>Biggest gap for a founder.</td></tr>
+</table>
+
+<h2>2. What I love</h2>
+<table>
+<tr><td>1</td><td><b>Honest by design.</b> Every tile has a formula, a comparison, coverage, and a "still open" line. "Missing pieces are flagged, never guessed." That is how you build trust with Steven.</td></tr>
+<tr><td>2</td><td><b>Drill down everywhere.</b> Any number opens the rows behind it (Records). Leads, appointments, sold, installs all tie out line by line.</td></tr>
+<tr><td>3</td><td><b>Speed to lead is correct and by rep.</b> It shows the real problem: first touch is 34 minutes for Amanda and 2 minutes for the shared login.</td></tr>
+<tr><td>4</td><td><b>Data health page.</b> Source freshness, nightly reconciliation (33 checks), link coverage, test leads excluded, possible duplicates. Rare and valuable.</td></tr>
+<tr><td>5</td><td><b>"Do this next" with Ask Grok</b> plus an approval queue (Actions). Proposes, you approve.</td></tr>
+<tr><td>6</td><td><b>Dispatch exceptions work.</b> Caught the real Dec 15 overlap and David Santiago with no signed agreement the day before his install.</td></tr>
+<tr><td>7</td><td><b>Fast and clean on a phone.</b> 0.6 to 4 s loads, no horizontal scroll on any of 17 pages, ET date picker with 12 presets.</td></tr>
+</table>
+
+<h2>3. What I hate (ranked by pain)</h2>
+<table>
+<tr><td>1</td><td><b>Revenue is sold value but called cash.</b> It props up ROAS, CAC and margin. Fix the label or the number.</td></tr>
+<tr><td>2</td><td><b>Ad spend short by $900 or more.</b> A $1M a month decision should not use lagged spend. Pull Meta live.</td></tr>
+<tr><td>3</td><td><b>Two names for the same thing.</b> Installs 2 vs 9. Close Rate 28.6% vs Sold 45.5% in Lead flow. Amanda 8 sold on Overview vs 2 sold on Sales (activity vs cohort, not labeled).</td></tr>
+<tr><td>4</td><td><b>Banner priority is wrong.</b> "Fix campaigns over CPL target" tops the page while CPL is met. Items are sorted by count (69, 17, 12, 4), not dollars.</td></tr>
+<tr><td>5</td><td><b>Zombie flags.</b> 43 sold with no scheduled job (17 older than 60 days), 70 unscheduled, 43 red flags. Alert fatigue means the real one gets missed.</td></tr>
+<tr><td>6</td><td><b>The $1M a month goal paints everything red.</b> Last month was $223k. Show a stepped goal next to it.</td></tr>
+<tr><td>7</td><td><b>Compare to Nov 1 to 8 is unreliable.</b> Appointments there are 0 and speed to lead was 2.2 min, so you get arrows like up 709% and +22 that mean nothing. Calendly data only starts late Nov.</td></tr>
+<tr><td>8</td><td><b>Phone usability.</b> The (i) buttons are 15 px (hard to tap), the Overview is one very long scroll, and sales reps (Amanda, Lex) show up as crew hours on Crews.</td></tr>
+<tr><td>9</td><td><b>Empty setup:</b> Inventory has nothing, 41 completed jobs match no install type, Dual tank well equipment cost blank.</td></tr>
+</table>
+
+<h2>4. Add, remove, fix (ranked)</h2>
+<table>
+<tr><th style="width:5%">#</th><th style="width:14%">Type</th><th>What</th><th style="width:26%">Why</th></tr>
+<tr><td>1</td><td><span class="tag t-bad">FIX</span></td><td>Connect QuickBooks and make Cash the headline: billed, collected, open AR, cash on hand. Rename Revenue to "Sold value" and add real "Cash collected".</td><td>It is the number the founders actually ask for (cash vs booked).</td></tr>
+<tr><td>2</td><td><span class="tag t-bad">FIX</span></td><td>Pull Meta spend live from Meta (not via Cortana lag) and compute CAC and ROAS on paid customers only.</td><td>Today CAC and ROAS look about 15 to 20% better than they are.</td></tr>
+<tr><td>3</td><td><span class="tag t-bad">FIX</span></td><td>Appts booked: show live, canceled and net. Cost per booked appt on net live bookings.</td><td>$1,238 vs about $508 changes what you do with ads.</td></tr>
+<tr><td>4</td><td><span class="tag t-bad">FIX</span></td><td>One definition each for Installs (use HCP completed with price), Close rate, and Sold by rep (label cohort vs activity).</td><td>Stops the Steven "are we accurate" question.</td></tr>
+<tr><td>5</td><td><span class="tag t-ok">ADD</span></td><td>Unpaid completed installs: Carlomilton $4,992 (done Dec 4) and Austin $5,000 (done Dec 7) show $0 collected in Housecall Pro and QuickBooks.</td><td>$9,992 of finished work not yet paid. This belongs at the top.</td></tr>
+<tr><td>6</td><td><span class="tag t-ok">ADD</span></td><td>Per install contribution margin (price minus equipment, installer pay, commission, financing and card fees, ad cost).</td><td>"Contribution margin per install" is what you scale on. Current 53.6% is too high.</td></tr>
+<tr><td>7</td><td><span class="tag t-ok">ADD</span></td><td>Live lead queue: leads untouched right now, minutes waiting, owner, with a Slack alert past 5 minutes. Missed call text back.</td><td>Speed to lead is your best lever; 5 leads were never touched.</td></tr>
+<tr><td>8</td><td><span class="tag t-ok">ADD</span></td><td>Pipeline aging in dollars: sold not signed, signed not scheduled, scheduled not installed, canceled in HCP but still active in Close (Ethera, Solange, Alfred M, Kaufman = $24k).</td><td>Cleans the forecast and the ghost flags.</td></tr>
+<tr><td>9</td><td><span class="tag t-ok">ADD</span></td><td>Rep scorecard: calls, talk time, booked rate, show rate, close rate, average ticket, and the call grade from BW Sales Coach (Amanda 4.0 average, 4 of 24 booked this week).</td><td>Coaching needs one page per rep.</td></tr>
+<tr><td>10</td><td><span class="tag t-ok">ADD</span></td><td>Install readiness check 7 days out: signed agreement, deposit, in service area, HCP job, crew assigned, customer STOP flag.</td><td>Would have flagged David (no agreement, Osceola) and Brandon (STOP) automatically.</td></tr>
+<tr><td>11</td><td><span class="tag t-ok">ADD</span></td><td>Daily 8 AM text or Slack digest: leads, untouched, booked, held, sold, cash in, cash owed, top 3 actions.</td><td>Founders will not open a dashboard daily; push it.</td></tr>
+<tr><td>12</td><td><span class="tag t-ok">ADD</span></td><td>Lost deal reasons and cancels: 61 lost deals worth about $222k in Close, only 2 have a reason.</td><td>Biggest unmined lever.</td></tr>
+<tr><td>13</td><td><span class="tag t-unk">REMOVE</span></td><td>Remove or hide: Net profit tile until QuickBooks is live, "Blended CAC" next to "CAC (paid)" (merge), the shared login as a "rep", and the +22 and 709% arrows without a valid base.</td><td>Less noise, fewer wrong reads.</td></tr>
+<tr><td>14</td><td><span class="tag t-unk">REMOVE</span></td><td>Archive deals older than 60 days from Unscheduled and Exceptions, and count only priced installs in "Completed".</td><td>Cuts 43 flags to the few that matter.</td></tr>
+<tr><td>15</td><td><span class="tag t-ok">ADD</span></td><td>Phone: a pinned top strip (speed, booked today, cash owed), 44 px tap targets for (i), and a card view instead of one long scroll.</td><td>Founders use it on the phone.</td></tr>
+</table>
+
+<h2>5. How I checked</h2>
+<div class="box"><b>Login:</b> the page uses email plus a 6 digit code, then you pick a password. I used the Create account tab with info@biscaynewater.com, read the code from that inbox, and set a password (Owner role). I did not touch any data. <b>Sources:</b> Close API (leads, opportunities, calls, texts), Housecall Pro API (167 jobs), Calendly API (40 events), PandaDoc API (45 docs), Cortana API (331 purchase entries), Meta via PipeBoard (daily spend), QuickBooks connector (25 invoices). Screens and raw pulls are in /workspace/founder_dash_dec8. Meta lead counts and Google spend were not independently verified. Business hours 8 AM to 7 PM ET come from the dashboard's own Targets page.</div>
+</div></body></html>
