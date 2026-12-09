@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.45}
+.c{max-width:920px;margin:0 auto;padding:8px 10px 18px}
+h1{font-size:21px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11px}
+h2{font-size:16px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:18px 0 8px;page-break-after:avoid}
+p{margin:0 0 6px;color:#cbd5e1}strong,b{color:#fff}li{color:#cbd5e1;margin:0 0 4px}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:10.5px}
+th,td{border:1px solid #1f2a3b;padding:5px 6px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}td.n,th.n{text-align:right;white-space:nowrap}
+.kpi{display:flex;gap:8px;margin:10px 0}.kpi div{flex:1;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:8px 10px}.kpi b{display:block;font-size:20px;color:#78DBFF}.kpi b.r{color:#fda4af}.kpi b.y{color:#FBBF24}.kpi span{font-size:10px;color:#8ea3bb}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:12.6px;line-height:1.5}
+.p{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:700;font-size:10.5px}.ok{background:#0f3d2a;color:#6ee7b7}.bad{background:#4a1520;color:#fda4af}.mid{background:#43320c;color:#fcd34d}
+small{color:#8ea3bb;font-size:10px}
+</style></head><body><div class="c">
+<h1>BW accounting bots: status update</h1>
+<p>Wed Dec 9, 2026, checked 3:25 PM ET. For Doug, HSM V3 #201022. Sources: each bot's own chat history, the 8:27 AM daily audit files, and each bot's output folder on the shared computer. Nothing below was written to QuickBooks or Mercury by any bot.</p>
+
+<div class="rule"><b>Short version.</b> All five bots did their first pass on Tue Dec 8 between 1:30 and 2:05 PM ET. Since then only <b>BW AP and Receipts</b> has run again (its weekday 9:30 AM receipts check, today about 9:54 AM). BW Bookkeeper has done nothing since Dec 8 6:58 PM. It has not picked up the fix list the 8 AM audit wrote for it today. No bot has written anything to QuickBooks.</div>
+
+<h2>1. Each bot since Dec 8</h2>
+<table>
+<tr><th>Bot</th><th>Done (verified)</th><th>Since then</th><th>Waiting on</th></tr>
+<tr><td><b>BW Bookkeeper</b><br><small>6d94b3cd</small></td>
+<td>Dec 8 about 2:04 PM: reviewed all 221 proposed QuickBooks expense entries ($191,870.65).<br>
+approve 172 ($100,992.39)<br>
+skip 10 ($1,418.92, Intuit fees already booked)<br>
+fix 14 ($8,304.84: Sellos to loan payable, Indeed to recruiting, etc.)<br>
+flag 25 ($81,154.50: TechLine $13,000, American Water Warehouse $16,451.25, Leo, Canyon State, Parrottino, no invoices)</td>
+<td><span class="p bad">idle</span> last activity Dec 8 6:58 PM. Today's fix list (<code>bots/bookkeeper/out/fixes_2026-12-09.md</code>, 8:29 AM) is not done: the proposed import file is still the Dec 8 1:45 PM version.</td>
+<td>AG: which booking path (QuickBooks CSV import or Mercury sync), and which extra permissions it should take on. It also said it will not treat the "any owner can approve" rule change as real until AG tells it directly.</td></tr>
+
+<tr><td><b>BW AP and Receipts</b><br><small>f53afb44</small></td>
+<td>Dec 8: checked 220 Mercury outflows since Nov 1 ($192,013.45) for receipts. Nov Gusto payroll tied to the cent. Wrote 12 escalations (TechLine $13,000 with no matching invoice, Edward's card 10 lines $30,582.51 with no invoice, 11 contractors over $600 with no W-9).</td>
+<td><span class="p ok">ran today</span> about 9:54 AM: 5 new outflows of $75 or more ($4,125), none with a receipt. Worked 28 older lines: 5 receipts found ($1,128.20), 23 nothing in info@ ($10,365.60). Unsearched backlog down from 102 to 74 lines ($44,107.91). No new escalations.</td>
+<td>AG: where W-9s live, a Mercury CSV or token, commission plan terms and installer rate sheet. Friday payroll tie out runs Dec 11 about 10 AM.</td></tr>
+
+<tr><td><b>BW Cash Applications</b><br><small>de8bc63b</small></td>
+<td>Dec 8 about 2:04 PM: matched 44 of 53 Mercury deposits since Nov 1 ($174,903.87 of $209,968.28). Nov 10 $27,408.29 = Elavon releasing held funds, only $3,492 tied. Dec 2 $4,447.96 labeled merchant fee by Mercury, not confirmed as a clawback.</td>
+<td><span class="p mid">no new run</span> no output files after Dec 8 2:04 PM.</td>
+<td>AG: Elavon settlement detail for Oct 17 to Nov 9, Affirm funding status for HCP #283. Offered a twice daily check, not set up.</td></tr>
+
+<tr><td><b>BW Collections and Billing</b><br><small>700108c0</small></td>
+<td>Dec 8 about 2:03 PM: QuickBooks open AR $54,616 vs Housecall Pro open $71,551; only 5 invoices ($14,814) open in both. 8 duplicate QuickBooks invoice numbers. 4 customer text drafts (none sent).</td>
+<td><span class="p mid">no new run</span> no output files after Dec 8 2:03 PM.</td>
+<td>AG: Masvidal #1093 (lawyer and lien wording), Guzman #278, 15 stale HCP invoices ($52,767), the 4 drafts. Offered a daily run, not set up.</td></tr>
+
+<tr><td><b>BW Fractional CFO</b><br><small>6e1c42a6</small></td>
+<td>Dec 8 about 1:57 PM: first 13 week cash forecast. Dec 11 payroll covered by about $19,100 if sales keep pace (about $400 if the $3,815 cash gap is real). 13 week low $14,811. Booked jobs cover only 1.8 weeks of cash out. Leo RO unit price up 11.8%.</td>
+<td><span class="p mid">no new run</span> no output files after Dec 8 1:56 PM.</td>
+<td>AG: payroll weekly or every two weeks, today's Mercury and IO card balances, what "Leo tank" means. Weekly forecast runs not scheduled.</td></tr>
+</table>
+
+<h2>2. Today's 8 AM daily audit (ran 8:27 AM ET)</h2>
+<div class="kpi">
+<div><b>294</b><span>Mercury lines reviewed since Nov 1 (224 expenses, 54 deposits, 16 transfers)</span></div>
+<div><b class="y">5 new / 5 changed</b><span>since the Dec 8 baseline</span></div>
+<div><b class="r">9</b><span>lines flagged uncategorized ($8,657.24)</span></div>
+<div><b class="r">4.5%</b><span>of 224 expense lines tie to QuickBooks (10 lines, $1,418.92)</span></div>
+</div>
+<table>
+<tr><th>New line (Dec 8)</th><th class="n">Amount</th><th>Suggested account</th><th>Flags</th></tr>
+<tr><td>xAI, 1:55 PM, IO card 2378</td><td class="n">$100.00</td><td>Software &amp; apps</td><td>missing in QBO, missing receipt, repeat top up</td></tr>
+<tr><td>xAI, 5:45 PM, IO card 2378</td><td class="n">$100.00</td><td>Software &amp; apps</td><td>missing in QBO, missing receipt, repeat top up</td></tr>
+<tr><td>xAI, 9:18 PM, IO card 2378</td><td class="n">$100.00</td><td>Software &amp; apps</td><td>missing in QBO, missing receipt, repeat top up</td></tr>
+<tr><td>Mercury IO autopay, 10:15 PM</td><td class="n">$986.68</td><td>transfer, not an expense</td><td>none</td></tr>
+<tr><td>Anric Hernandez, 10:51 PM, real time payment</td><td class="n">$1,825.00</td><td>Cost of labor (COGS)</td><td>missing in QBO, receipt not checked, unusual amount, needs W-9 / 1099</td></tr>
+</table>
+<p><b>Changed lines:</b> Stripe $4,410 (Dec 6) now matches QBO invoice #1108 Eichenblatt. Lester N Coyle Trust $6,496 (Dec 8) now points to QBO invoice #1136. QBO invoices #1131 and #1132 were deleted in QuickBooks, so QBO income Nov 1 to Dec 9 dropped $3,346 to $224,588.60.</p>
+<table>
+<tr><th>Flag</th><th class="n">Lines</th><th class="n">Dollars</th></tr>
+<tr><td>Missing in QuickBooks</td><td class="n">237</td><td class="n">$270,903.22</td></tr>
+<tr><td>Receipt not verified</td><td class="n">51</td><td class="n">$58,484.24</td></tr>
+<tr><td>Needs W-9 / 1099</td><td class="n">46</td><td class="n">$31,775.34</td></tr>
+<tr><td>Missing receipt</td><td class="n">45</td><td class="n">$28,937.59</td></tr>
+<tr><td>Repeat $100 top ups</td><td class="n">30</td><td class="n">$3,000.00</td></tr>
+<tr><td>Unusual amount</td><td class="n">21</td><td class="n">$90,135.03</td></tr>
+<tr><td>Deposit not matched to an invoice</td><td class="n">17</td><td class="n">$53,755.87</td></tr>
+<tr><td>Owner or personal review</td><td class="n">16</td><td class="n">$33,282.00</td></tr>
+<tr><td>Uncategorized</td><td class="n">9</td><td class="n">$8,657.24</td></tr>
+</table>
+<p><b>The 9 uncategorized lines:</b> Payoneer $1,108.98, U-Haul $166.03, PayPal $245.00, FedEx $251.81, Best Buy $419.59, Amazon $211.03 and $708.84, Merchant Service $4,447.96, Muhammad Mubashir $1,098.00.</p>
+<p><b>Cash proof:</b> QuickBooks shows Mercury Checking at $61,732.30. The estimated bank balance is $19,839.95, so QuickBooks is about $41,892.35 too high. QuickBooks has booked $1,702.35 of expenses since Nov 1 (QuickBooks Payments Fees only).</p>
+
+<h2>3. Blocked or waiting on someone</h2>
+<ol>
+<li><b>Booking path (AG):</b> QuickBooks CSV import or Mercury sync. Until one is picked, every entry stays a proposal.</li>
+<li><b>Mercury data (AG):</b> no Mercury API token or CSV. The ledger is built from Mercury alert emails, which cover 95.3% of November.</li>
+<li><b>Owner answers on 25 flagged entries ($81,154.50),</b> mostly payments with no invoice.</li>
+<li><b>W-9 location (AG):</b> no W-9 found in info@ Gmail or Drive for any contractor.</li>
+<li><b>Bookkeeper fix list from today</b> is waiting on BW Bookkeeper to pick it up.</li>
+</ol>
+<small>Not verified: anything inside the bots' own scheduled runs that did not write a file or appear in their chat history. No other bot output files changed after Dec 9 9:54 AM.</small>
+</div></body></html>
