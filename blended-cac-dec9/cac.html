@@ -16,49 +16,59 @@ td.n{white-space:nowrap;font-weight:700;color:#fff}
 <h1>Biscayne Water: blended CAC, last 14 days</h1>
 <div class="sub">Nov 26 to Dec 9, 2026 ET (Dec 9 partial). Prepared Dec 9, 2026 for Steven (HSM V3 #200750). Blended = ad spend plus sales rep commissions, per new customer booked.</div>
 
-<div class="box"><span class="big">Blended CAC: $1,562 per new booking</span><br>
-Marketing only CAC: <b>$1,068</b>. With Yelp ads added: blended $1,576, marketing only $1,082.<br>
-New customers used: <b>13</b> retained first bookings ($81,804 booked), cancels and rebooks out.</div>
+<div class="box"><span class="big">Blended CAC: $1,549 per new booking</span> (Meta-only override, Steven's rule)<br>
+All-sales override alternative: $1,610. Marketing only: $1,075 (Meta + Google), $1,116 with Yelp and CallRail.<br>
+Label: ads, tools and commissions. Not yet fully loaded (agency fees and sales payroll not allocated).<br>
+New customers: <b>13</b> retained first bookings, $81,804 booked. Booked AOV <b>$6,293</b>. Installed AOV <b>$6,593</b> ($65,925 / 10).</div>
 
-<h2>1. Ad spend, delivered in the window</h2>
+<h2>1. Ad spend and tools, delivered in the window</h2>
 <table><tr><th>Channel</th><th>Amount</th><th>Source</th></tr>
-<tr><td>Meta</td><td class="n">$12,671.33</td><td>Meta account level via Pipeboard, Nov 26 to Dec 9 (ad level sum is $12,669.38, a $2 gap from deleted or archived ads)</td></tr>
-<tr><td>Google Ads</td><td class="n">$1,219</td><td>Viktor's 14-Day Operating sheet (Google Ads GAQL delivery)</td></tr>
-<tr><td>Yelp ads</td><td class="n">$180</td><td>Mercury card charge Dec 1</td></tr>
-<tr><td><b>Meta + Google</b></td><td class="n">$13,890.33</td><td></td></tr>
-<tr><td><b>Meta + Google + Yelp</b></td><td class="n">$14,070.33</td><td></td></tr>
+<tr><td>Meta</td><td class="n">$12,705.49</td><td>Viktor's live Meta account Insights, later snapshot (earlier Pipeboard pull $12,671.33)</td></tr>
+<tr><td>Google Ads</td><td class="n">$1,263.14</td><td>Google Ads GAQL daily cost, Nov 26 to Dec 9 incl. partial Dec 9 (earlier $1,219)</td></tr>
+<tr><td>Yelp ads</td><td class="n">$180</td><td>Mercury charge Dec 1</td></tr>
+<tr><td>CallRail</td><td class="n">$355.06</td><td>Mercury charge Dec 6, treated as an acquisition tool</td></tr>
+<tr><td><b>Total</b></td><td class="n">$14,503.69</td><td></td></tr>
 </table>
-<p class="small">Left out: CallRail $355.06 (call tracking software, not ad spend), Stryker and Parrottino agency fees (marketing services, not media), Amanda's $1,500 weekly base (salary, not commission).</p>
 
-<h2>2. Sales rep commissions on the 13 bookings</h2>
-<table><tr><th>Rep</th><th>Deals</th><th>Booked</th><th>Rate</th><th>Commission</th></tr>
-<tr><td>Amanda (5%) + Eddie override (2%)</td><td>11</td><td class="n">$65,720</td><td>7%</td><td class="n">$4,600.40</td></tr>
-<tr><td>Eddie, own sale (Edward S)</td><td>1</td><td class="n">$5,492</td><td>10%</td><td class="n">$549.20</td></tr>
-<tr><td>Matt (Justin S)</td><td>1</td><td class="n">$10,592</td><td>12%</td><td class="n">$1,271.04</td></tr>
-<tr><td><b>Total commissions</b></td><td>13</td><td class="n">$81,804</td><td></td><td class="n">$6,420.64</td></tr>
+<h2>2. Sales commissions, Eddie's 2% override on Amanda's Meta sales only</h2>
+<div class="box"><b>Steven, HSM V3 #165777, Nov 30, 3:32 PM ET:</b> "Grok it’s meta only for Amanda. all of Indiras sales count for Eddie too. Just make sure he’s not getting double paid anywhere. Paul counts for Amanda as long as he came from Meta"</div>
+<table><tr><th>Component</th><th>Base</th><th>Rate</th><th>Amount</th></tr>
+<tr><td>Amanda base commission</td><td class="n">$65,720 (11 deals)</td><td>5%</td><td class="n">$3,286.00</td></tr>
+<tr><td>Eddie, own sale (Edward S)</td><td class="n">$5,492</td><td>10%</td><td class="n">$549.20</td></tr>
+<tr><td>Matt (Justin S)</td><td class="n">$10,592</td><td>12%</td><td class="n">$1,271.04</td></tr>
+<tr><td>Eddie override, Amanda's Meta sales: Paul, Tim, Carlomilton, Austin, Bob</td><td class="n">$26,268</td><td>2%</td><td class="n">$525.36</td></tr>
+<tr><td><b>Total commissions</b></td><td></td><td></td><td class="n">$5,631.60</td></tr>
+<tr><td>All-sales override alternative (2% on all $65,720)</td><td class="n">$65,720</td><td>2%</td><td class="n">$1,314.40, total $6,420.64</td></tr>
 </table>
-<p class="small">Rates from Doug's Floridian what-if P&amp;L ("Amanda 5% + Eddie's 2% override = 7%; Matt 12% [Chad's rates, Nov 6/8]"), Viktor's contribution workbook assumptions, and the Eddie commission dashboard (Dec 7, 10% own sales). Earned commission on booked value, not cash paid. Mercury shows Amanda paid $3,623.80 in the window, but $3,000 of that is her $1,500 weekly base.</p>
+<p class="small">Not Meta (no override): David S and Ramiro (Cortana Google), John P and Darren (Close Google SEO), Sarah and Lara (Cortana Google). Tim York carries a possible Lex credit question: if he is Lex's deal, the override drops $109.84 and blended CAC is $1,540.</p>
 
-<h2>3. CAC, two ways</h2>
-<table><tr><th>Basis</th><th>Cost</th><th>Customers</th><th>CAC</th><th>LTV:CAC (LTV $4,317)</th></tr>
-<tr><td>Marketing only (Meta + Google)</td><td class="n">$13,890.33</td><td>13 bookings</td><td class="n g">$1,068</td><td class="n">4.0x</td></tr>
-<tr><td><b>Blended (Meta + Google + commissions)</b></td><td class="n">$20,310.97</td><td>13 bookings</td><td class="n g">$1,562</td><td class="n">2.8x</td></tr>
-<tr><td>Marketing only, with Yelp</td><td class="n">$14,070.33</td><td>13 bookings</td><td class="n">$1,082</td><td class="n">4.0x</td></tr>
-<tr><td>Blended, with Yelp</td><td class="n">$20,490.97</td><td>13 bookings</td><td class="n">$1,576</td><td class="n">2.7x</td></tr>
-<tr><td>Blended, if customers = 10 confirmed installs</td><td class="n">$20,310.97</td><td>10 installs</td><td class="n y">$2,031</td><td class="n">2.1x</td></tr>
+<h2>3. CAC and AOV</h2>
+<table><tr><th>Measure</th><th>Numerator</th><th>Divisor</th><th>Result</th><th>LTV:CAC (LTV $4,317)</th></tr>
+<tr><td>Booked AOV</td><td class="n">$81,804 booked</td><td>13 bookings</td><td class="n">$6,293</td><td></td></tr>
+<tr><td>Installed AOV</td><td class="n">$65,925 installed</td><td>10 installs</td><td class="n">$6,593</td><td></td></tr>
+<tr><td>Marketing only CAC (Meta + Google)</td><td class="n">$13,968.63</td><td>13 bookings</td><td class="n">$1,075</td><td class="n">4.0x</td></tr>
+<tr><td><b>Blended CAC, Meta-only override</b> (ads + Yelp + CallRail + commissions)</td><td class="n">$20,135.29</td><td>13 bookings</td><td class="n g">$1,549</td><td class="n">2.8x</td></tr>
+<tr><td>Blended CAC, all-sales override</td><td class="n">$20,924.33</td><td>13 bookings</td><td class="n">$1,610</td><td class="n">2.7x</td></tr>
 </table>
-<p class="small">Why bookings, not installs: CAC measures what it cost to win a new customer in the window. Installs in the window include older bookings (Viktor: $42,449 of installed revenue was booked earlier), so dividing by 10 mixes cohorts. LTV $4,317 = $43,173 modeled gross profit on 10 installed jobs (Slack #admin, Dec 9).</p>
 
 <h2>4. Why the other CAC numbers differ</h2>
 <table><tr><th>Number</th><th>What it is</th><th>Why different</th></tr>
-<tr><td class="n">$656</td><td>Doug's Floridian what-if P&amp;L, Nov 19 to Dec 2: Cortana first click, $13,128 / 20 deals</td><td>Older window, Cortana attribution, 20 deals incl. cancellations, no commissions</td></tr>
-<tr><td class="n">$862</td><td>Viktor 14-Day Operating: Cortana tracked spend $13,790 / 16 Cortana deals</td><td>Cortana deal count, not the verified 13 bookings, no commissions</td></tr>
-<tr><td class="n">$884</td><td>ACQ AI (#200754), from Steven's portal profile, on $3,790 AOV (23% of AOV)</td><td>Saved profile figure, older period and lower ticket. Our blended $1,562 on a $6,293 avg booking is 25% of revenue</td></tr>
-<tr><td class="n">$1,103</td><td>Our earlier scorecard: Meta $12,671 + Google/Yelp/CallRail bank charges $1,664, / 13</td><td>Uses Mercury bank charges for Google (billing timing) and includes CallRail. No commissions</td></tr>
-<tr><td class="n">$1,695</td><td>Our earlier "fully loaded": + Stryker $4,069 + Amanda cash $3,624</td><td>Adds agency fees and Amanda's base pay, mixes cash and accrual</td></tr>
+<tr><td class="n">$656</td><td>Doug's Floridian what-if P&amp;L, Nov 19 to Dec 2: Cortana $13,128 / 20 deals</td><td>Older window, Cortana deal count, no commissions</td></tr>
+<tr><td class="n">$862</td><td>Viktor: Cortana tracked spend $13,790 / 16 Cortana deals</td><td>Cortana deals, not the 13 verified bookings, no commissions</td></tr>
+<tr><td class="n">$884</td><td>ACQ AI (#200754) from Steven's portal profile, $3,790 AOV (23%)</td><td>Saved profile figure. Our $1,549 on a $6,293 booked AOV is 25% of revenue</td></tr>
+<tr><td class="n">$1,103</td><td>Earlier scorecard: Meta + bank charges for Google/Yelp/CallRail, / 13</td><td>Bank timing, no commissions</td></tr>
 </table>
 
-<h2>5. The 13 new bookings</h2>
+<h2>5. Checks done</h2>
+<ul>
+<li>Roster: all 13 match live HCP jobs (prices and status) and Close opportunities. Cancels (Ethera, Kaufman), return (Sergio) and Zion rebook out. Sum $81,804.</li>
+<li>Meta spend: account level Pipeboard $12,671 vs Viktor live $12,705 (Dec 9 kept delivering). Used Viktor's later read.</li>
+<li>Google: daily GAQL rows sum to $1,263.14.</li>
+<li>Reps: Close opportunity owners. Justin = Matt.</li>
+<li>Lead source for override: Close Facebook Lead ID / Marketing Campaign plus Cortana first click.</li>
+</ul>
+
+<h2>6. The 13 new bookings</h2>
 <table><tr><th>Booking date ET</th><th>Customer</th><th>Rep</th><th>Booked</th></tr>
 <tr><td>Nov 27</td><td>Paul</td><td>Amanda</td><td class="n">$6,992</td></tr>
 <tr><td>Nov 27</td><td>David S</td><td>Amanda</td><td class="n">$7,192</td></tr>
