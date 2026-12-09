@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>BW AI UGC playbook</title><style>
+@page{size:8.5in 11in;margin:0.4in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;line-height:1.4}
+h1{font-size:22px;margin:2px 0 4px;color:#fff} h2{font-size:14px;margin:14px 0 6px;color:#60a5fa;border-left:3px solid #3b82f6;padding-left:9px}
+.sub{color:#94a3b8;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:10px}
+th{text-align:left;background:#182233;color:#93c5fd;padding:5px 6px;border:1px solid #243247}
+td{padding:5px 6px;border:1px solid #1f2a3b;color:#cbd5e1;vertical-align:top} tr{page-break-inside:avoid}
+td.n{white-space:nowrap;font-weight:700;color:#fff}
+.box{background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:8px 12px;margin:8px 0;page-break-inside:avoid}
+.big{font-size:18px;color:#fff;font-weight:700}
+.g{color:#4ade80}.y{color:#fbbf24} p{margin:0 0 6px;color:#cbd5e1} li{margin-bottom:4px;color:#cbd5e1} ul{padding-left:18px;margin:4px 0}
+.small{color:#94a3b8;font-size:9.5px}
+a{color:#93c5fd;word-break:break-all} h3{font-size:12.5px;color:#fbbf24;margin:12px 0 4px} code{color:#fde68a}</style></head><body><div class="box"><b>Draft videos (not live, no ads launched):</b><ul>
+<li><a href="https://kotobe20.github.io/bw-reports/ai-ugc-dec9/BW_AIUGC_1_water_hacks.mp4">1. water hacks</a></li>
+<li><a href="https://kotobe20.github.io/bw-reports/ai-ugc-dec9/BW_AIUGC_2_busy_mom.mp4">2. busy mom, 3 reasons</a></li>
+<li><a href="https://kotobe20.github.io/bw-reports/ai-ugc-dec9/BW_AIUGC_3_right_for_you.mp4">3. is it right for you?</a></li></ul></div><h1>AI UGC video playbook for Biscayne Water (researched Dec 9, 2026)</h1>
+<p>Sources: X full-archive search (Aug to Dec 9, 2026) plus our Nov 24 Simone Canciello deep dive (/workspace/ai_ugc/SIMONE_PLAYBOOK_EXACT.md) and Google's Gemini Omni Flash docs. Likes are as of Dec 9.</p>
+<h2>1. Top findings, with sources</h2>
+<ol>
+<li><strong>Clone a proven viral clip, don't invent from scratch.</strong> Top creators take a real viral TikTok/Reel, cut the hook (2 to 3 s) or a 10 s yap clip, and tell the model to "replace the person in {video} with the person in {character sheet}, keep the same movements, camera quality and audio." The real clip gives real handheld motion, timing and gestures, which is the #1 thing that kills the AI look.</li>
+<li>@simonecanciello, 2,344 likes, Oct 30: <a href="https://x.com/simonecanciello/status/2116268465463976312">https://x.com/simonecanciello/status/2116268465463976312</a></li>
+<li>@simonecanciello, 807 likes, Nov 3 (yapper + new script, lip-sync prompt): <a href="https://x.com/simonecanciello/status/2117697567098331419">https://x.com/simonecanciello/status/2117697567098331419</a></li>
+<li>@simonecanciello, Sep 15 (Seedance 2.5 version): <a href="https://x.com/simonecanciello/status/2099864485347381410">https://x.com/simonecanciello/status/2099864485347381410</a></li>
+<li>@sixugc, Sep 7 (same trick on Omni 1.1 Flash plus a Pinterest location): <a href="https://x.com/sixugc/status/2096981179287101539">https://x.com/sixugc/status/2096981179287101539</a></li>
+<li>@EndrewBiz, Nov 10: <a href="https://x.com/EndrewBiz/status/2120230011160457537">https://x.com/EndrewBiz/status/2120230011160457537</a></li>
+<li><strong>Character sheet first, reuse forever.</strong> Make one realistic selfie (GPT-Image / Nano Banana / Seedream), then a 6 to 7 view turnaround sheet ("strictly keep 100% of face, hair, body, clothing"), and feed that sheet as the identity reference on every clip. "if your character sheet is bad, you'll just waste tokens." (@simonecanciello Oct 16 and Nov 3; @vadooai Nov 10 <a href="https://x.com/vadooai/status/2120162063683301595)">https://x.com/vadooai/status/2120162063683301595)</a></li>
+<li><strong>Make the person ordinary.</strong> "Make your character look like an everyday person, not a supermodel": natural window light, visible pores and imperfections, slightly imperfect phone framing, no beauty filter. (@therealnaathan, Dec 7: <a href="https://x.com/therealnaathan/status/2129851657374581055)">https://x.com/therealnaathan/status/2129851657374581055)</a></li>
+<li><strong>Prompt words that sell "real phone footage".</strong> "authentic iPhone footage, natural skin pores, imperfect framing, natural shadows and clothing deformation... No dialogue, music, captions, beauty filters, cinematic effects or artificial skin smoothing. The result must look like genuine smartphone footage." Plus a timed shot list (0:00 to 0:03.7, hard cut, etc.) and a real ambient sound bed. (@simonecanciello, 924 likes, Dec 7, HappyWan/Wan 4.0 at $0.05/s: <a href="https://x.com/simonecanciello/status/2129991220868813283)">https://x.com/simonecanciello/status/2129991220868813283)</a></li>
+<li><strong>Lip sync prompt that works.</strong> "Replace the original speech with this EXACT script, word for word. Pronounce every word clearly with natural pacing and accurate lip sync. Do not skip, change, rush, or cut off any words." And always "Remove ALL on-screen text. NO subtitles" in the gen, then add captions in the edit. (@simonecanciello Nov 3)</li>
+<li><strong>Voice.</strong> Native model audio is good enough now on Omni 1.2 / Wan 3.0 Prime / Seedance 2.5, but pros swap in ElevenLabs or Fish Audio for a consistent brand voice, keep speed 1.0 to 1.05x, and keep phone mic room tone. (@simonecanciello Nov 6, Nov 15, Nov 16; @therealnaathan Dec 7)</li>
+<li><strong>Tools people actually use right now.</strong></li>
+<li>Talking heads: Wan 3.0 Prime / HappyWan (Wan 4.0) on Higgsfield, Seedance 2.5, Gemini Omni 1.2 Flash, Kling 4. Omni is called the cheapest good one: "Gemini Omni Flash is the best one and it costs a fraction of Seedance" (@GopinadhBalam <a href="https://x.com/GopinadhBalam/status/2107477613086437737);">https://x.com/GopinadhBalam/status/2107477613086437737);</a> 37 s and about 3 credits vs Seedance 156 s and 9 credits in a side by side (@adant_ai <a href="https://x.com/adant_ai/status/2124372711220695150);">https://x.com/adant_ai/status/2124372711220695150);</a> $0.07/s at 720p (@Djw_learn <a href="https://x.com/Djw_learn/status/2121680224144302546);">https://x.com/Djw_learn/status/2121680224144302546);</a> "Gemini Omni Flash 1.1 for the talking heads, Kling for the B-roll" (@ERYEYER_Rohan <a href="https://x.com/ERYEYER_Rohan/status/2110091077374099667);">https://x.com/ERYEYER_Rohan/status/2110091077374099667);</a> stain remover demo "exactly the stuff that usually gives AI UGC away. Gemini Omni 1.2 nailed all of it" (@0xZeropAI <a href="https://x.com/0xZeropAI/status/2124374751493689689);">https://x.com/0xZeropAI/status/2124374751493689689);</a> "nano banana pro + gemini omni flash 1.2, ~$0.9" per 10 s (@laurgrowth <a href="https://x.com/laurgrowth/status/2119430321230041167).">https://x.com/laurgrowth/status/2119430321230041167).</a></li>
+<li>All-in-one script-to-avatar: Arcads (@Kyroscales <a href="https://x.com/Kyroscales/status/2128078973955354731;">https://x.com/Kyroscales/status/2128078973955354731;</a> @MattOrlic <a href="https://x.com/MattOrlic/status/2127470295757754723),">https://x.com/MattOrlic/status/2127470295757754723),</a> Infinite UGC (@CEO_Vlad), MakeUGC, HeyGen.</li>
+<li>Edit: CapCut for cuts, word-by-word captions, music at about 10%.</li>
+<li><strong>Structure that sells.</strong> Hook, problem, discovery, experience, result, CTA. 3 s hook stacks a visual hook, a text hook and a spoken hook. Fast 2 to 3 s cuts. Avatar must match the buyer (don't sell to 40-something moms with a Gen Z face). (@MattOrlic, Nov 30)
+   Script about 20 s and under 55 words for yappers; cut pauses over 0.5 s; 2 to 3 real product close-ups. (@therealnaathan, Dec 7)</li>
+<li><strong>Testing math.</strong> Pull 20 competitor ads running 30+ days, rewrite for your product, 20 hooks, 5 reusable avatars, make 45 and keep 30, $20/day each broad, kill under 1% CTR by day 3, then make 20 variants of the 2 winners, one variable at a time. (@CEO_Vlad, Sep 17: <a href="https://x.com/CEO_Vlad/status/2100554361516835091)">https://x.com/CEO_Vlad/status/2100554361516835091)</a>
+   "Most AI UGC ads don't fail because they look AI. They fail because nobody optimised them." Hooks, pacing, testing. (@MouadBoughanim <a href="https://x.com/MouadBoughanim/status/2098010243028390221)">https://x.com/MouadBoughanim/status/2098010243028390221)</a></li>
+<li><strong>Warning: real faces still win on Meta.</strong> Same ad with a real creator partnership got 16 purchases at €30 CPA vs 1 at €54 without; Meta pushed spend to the real one. Use AI UGC to find winning angles fast, then re-shoot winners with real reps or customers. (@ecommilan, Oct 8: <a href="https://x.com/ecommilan/status/2108204015678890023;">https://x.com/ecommilan/status/2108204015678890023;</a> @MattOrlic: "Once you have a winner with AI, you can transition to real UGC.")</li>
+</ol>
+<h2>2. What makes it not look AI (checklist)</h2>
+<ol>
+<li>Real reference motion (cloned clip or self-filmed driver) instead of pure text-to-video.</li>
+<li>Ordinary person matched to the buyer: 35 to 60 South Florida homeowner, not a model.</li>
+<li>Real lived-in room: some clutter, real kitchen/garage, mixed light, window light.</li>
+<li>Phone tells: front camera, arm's-length, small shake, slightly off-center framing, auto exposure shifts.</li>
+<li>Skin: pores, slight shine, no smoothing. Teeth not perfect white.</li>
+<li>Audio: phone mic, room tone, small breaths, "um" or a restart once. No music under the A-roll.</li>
+<li>No generated text on screen (labels, captions). Generated text garbles. Add captions in the edit.</li>
+<li>No branded products the model has to draw (logos melt). Show the real BW system in real install photos/b-roll instead.</li>
+<li>Single continuous shot per clip (Omni defaults to multi-shot unless you say "single continuous shot, no scene cuts").</li>
+<li>Hands: keep hands simple (holding a glass, pointing). Avoid finger counting and small objects in hands.</li>
+</ol>
+<h2>3. Step by step production recipe (BW version)</h2>
+<ol>
+<li><strong>Pick the source ad</strong> from Doug's Foreplay board. Keep the gist and hook structure, note timing per beat.</li>
+<li><strong>Rewrite the script for BW</strong> (Miami-Dade, Broward, Palm Beach; hard water, chlorine smell, spots on glass, dry skin, bottled water cost; free in-home water test). Under 55 words for a 20 s yapper, or 3 to 5 clips for a 30 to 45 s ad. Keep Doug's/Steven's approved claims only.</li>
+<li><strong>Pick or make the avatar:</strong> one selfie still, then a turnaround sheet (Simone sheet prompt). Match the buyer.</li>
+<li><strong>Shot plan:</strong> A-roll talking clips of 8 to 15 s each (Omni max 15 s; 10 s if using a first+last frame), plus b-roll: tap water in glass, white crust on faucet, shower head, Brita/jugs on counter, real BW install photos.</li>
+<li><strong>Generate A-roll:</strong> reference = character sheet (+ the original hook clip trimmed to 3 s for motion when the tool supports video refs). Prompt template:
+   "Vertical 9:16 selfie video on an iPhone front camera held at arm's length, slight natural handheld shake. The person from the reference image, [age, look, outfit], in a real South Florida [room], [light]. Single continuous shot, no scene cuts. They say, word for word, with natural pacing and accurate lip sync: "[line]". Natural skin texture, no beauty filter, no cinematic look. Audio: phone microphone, real room tone, [ambient]. No music. No captions or on-screen text."</li>
+<li><strong>Generate b-roll</strong> with "No dialogue. No text." and the real-room cues.</li>
+<li><strong>Edit:</strong> cut pauses over 0.5 s, 2 to 3 s cuts, word-by-word captions (our font), hook text box in first 3 s, music at about 10% only under b-roll, export 1080x1920.</li>
+<li><strong>QC (zero tolerance):</strong> frame by frame for hands, teeth, eyes, melting logos, garbled text, lip sync drift, voice changes between clips, brand name spelled right ("Biscayne Water"), service area right. Reroll anything that fails.</li>
+<li><strong>Ship as drafts</strong> to owners. Test 3 to 5 hooks per winner; kill under 1% CTR by day 3; re-shoot winners with real people.</li>
+</ol>
+<h2>4. What we can actually use today (checked Dec 9, 2026, ~4:10 PM ET)</h2>
+<p><strong>Used for these drafts: Grok Imagine (built into Grok Bot).</strong> Image to video from one selfie still per avatar, native voice and lip sync, 9:16, up to 15 s per clip. It said every scripted line word for word on the first try (checked by transcription). Max 2 clips at once. Stills from Grok image gen. Edit, captions and loudness in ffmpeg.</p>
+<p>Other tools, for later:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Status</th>
+<th>What unblocks it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini Omni 1.2 Flash (best value: native audio, lip sync, 9:16, up to 15 s, 720p ~$0.07/s, 1080p ~$0.10/s)</td>
+<td>Our Gemini API key works but is on the <strong>free tier</strong>; Omni returns 429 "limit: 0 ... on Free Tier". The env GEMINI_API_KEY is invalid.</td>
+<td>AG turns on billing (Tier 1) for that Google AI Studio project at https://ai.dev/rate-limit, or gives a paid-tier key. About $0.70 per 10 s clip, so ~$15 to $25 for 3 finished ads with rerolls.</td>
+</tr>
+<tr>
+<td>Higgsfield (Wan 3.0 Prime / HappyWan, Veo, Seedance; Ultra plan)</td>
+<td>Box Chrome is <strong>signed out</strong> of higgsfield.ai; Higgsfield connector needs auth.</td>
+<td>AG reconnects the Higgsfield connector (one OAuth click), or signs the box Chrome into higgsfield.ai.</td>
+</tr>
+<tr>
+<td>HeyGen</td>
+<td>Connector needs auth.</td>
+<td>AG connects HeyGen.</td>
+</tr>
+<tr>
+<td>fal (HappyWan etc.)</td>
+<td>No FAL_KEY anywhere on the box (same blocker as the Dec 8 HappyWan test).</td>
+<td>AG adds a FAL_KEY secret.</td>
+</tr>
+<tr>
+<td>xAI video</td>
+<td>Key in secure_keys is a placeholder (rejected).</td>
+<td>Real xAI key.</td>
+</tr>
+<tr>
+<td>Free in-box tools</td>
+<td>Gemini TTS works on our key (voiceover); ffmpeg for edit and captions. Gemini image models (Nano Banana) return 429 quota on the free tier too.</td>
+<td>Same Gemini billing switch unlocks stills and character sheets.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Lessons from the first 3 BW drafts</h2>
+<ol>
+<li>One still per avatar as the first frame of every clip keeps the face the same across clips.</li>
+<li>Put the exact line in quotes with "word for word, accurate lip sync, not skipping or changing any words". All 9 clips passed transcription on take 1.</li>
+<li>Trim 0.15 s before the first word; tighter trims clipped soft starts ("white", "we'll").</li>
+<li>Burn captions from the script text with transcription timing, never raw transcription (it heard "white crust" as "bite crust").</li>
+<li>B-roll cutaways over the voice hide the joins between clips and add proof shots.</li>
+<li>Next upgrade: real BW install photos and a real chlorine test as b-roll, and a real customer or rep re-shoot of any winner.</li>
+</ol><div style="page-break-before:always"></div><h1>Biscayne Water AI UGC scripts from Doug's Foreplay #water board (Dec 9, 2026)</h1>
+<p>Source list: /workspace/foreplay_swipe_dec9/manifest.json (23 active video ads, none already running in act_1290436533217129). Off niche and skipped: Everyday Dose #5 (coffee), Codex Labs #22 and #24 (skincare, no VO). Everyday Dose #6 is kept as a format remake (offer stack). Dupes merged: #11 = #30, #26 = #36 = #42.</p>
+<p>Rules used: keep each original's gist and hook structure; Doug's rule "at no cost" instead of "free"; only claims already in our approved BW copy (water test at no cost, $0 down 0% interest as low as $69/mo, 1000+ customers 5 stars, extended 15 year warranty, built for South Florida water); service area Miami-Dade, Broward, Palm Beach. Captions never show dashes.</p>
+<h2>PRODUCED (drafts)</h2>
+<h3>1. "water hacks" (from Culligan #8, Meta ad 3471792656360487, active)</h3>
+<p>Avatar: 54 yr old Cuban-American woman in glasses, Broward kitchen, selfie cam. 31 s.
+1. A1 (0 to 12 s): "I spent the whole weekend trying the internet's hard water hacks, so you don't have to. Crunchy towels? Two balls of foil in the dryer. Dry, itchy skin? Vaseline all over, every night."
+2. A2 (12 to 23 s): "White crust on the faucet? Rub it with a dryer sheet. And none of it lasts. The fix that actually works is treating the water before it ever hits a tap." B-roll 0 to 3 s: dryer sheet on faucet.
+3. A3 (23 to 31 s): "So we called Biscayne Water. They test your water at no cost, right in your house. If you're in South Florida, tap the link below." Points down.
+Hook box 0 to 3 s: "I tried every hard water hack so you don't have to".</p>
+<h3>2. "busy mom, 3 reasons" (from Complete Home Filtration #10, Meta ad 2265724004285180, active)</h3>
+<p>Avatar: 41 yr old Latina mom, messy bun, gray tee, Miami kitchen. 39 s.
+1. A1: "If you're a busy mom in South Florida with school age kids, this one's for you. Here are three reasons I switched to whole home water filtration. One, peace of mind."
+2. A2: "I couldn't keep letting my kids drink and bathe in chlorine water. Two, better skin and hair. No more dry, itchy skin after the shower, and everybody's hair is softer."
+3. A3: "Three, easier mornings. No more waiting on those filter jugs. I fill the water bottles straight from the tap. If you're on the fence, this is your sign. Book with Biscayne Water." B-roll over "I fill the water bottles": bottle filled at the faucet.
+Hook box: "3 reasons this busy mom switched her water".</p>
+<h3>3. "is it right for you?" (from Complete Home Filtration #14, Meta ad 1736182987410465, active)</h3>
+<p>Avatar: 42 yr old Hispanic man, navy polo (no logo), phone propped on dining table. 38 s.
+1. A1: "Not sure if a whole home water system is right for you? Here's the easiest way to find out. First, do you own your home in Miami-Dade, Broward, or Palm Beach?"
+2. A2: "Do you see white crust on your faucets, or dry skin after a shower? Does your water taste or smell like chlorine? If you said yes to any of these, keep watching." B-roll 0 to 3 s: faucet wipe.
+3. A3: "We'll come out and test your water at no cost, show you exactly what's in it, and what a system would look like in your home. No pressure. Tap below to book."
+Hook box: "Is a whole home water system right for you?".</p>
+<h2>NEXT IN LINE (scripts ready, not generated yet)</h2>
+<h3>4. "expensive hair care" (Culligan #7, 2148895745778205)</h3>
+<p>Woman, bathroom mirror, towel on hair. "I spent a ridiculous amount on salon hair care and my hair still felt like straw. The math wasn't mathing. Then I found out rinsing with hard, chlorinated water leaves a film that keeps those products from doing their job. So we fixed the water, not the shampoo. Biscayne Water treats every tap in the house. If you're in South Florida, book a water test at no cost below." B-roll: hair in towel, crusty shower head.</p>
+<h3>5. "you are the filter" (bianca.wilshin #11 / #30, 1536038541608900)</h3>
+<p>Mom lifestyle VO over b-roll (kids bath, kitchen tap, bottles). "If you don't filter your water, you are the filter. As a mom of two in Miami, whole home filtration was non negotiable. Now every tap in our house gives us filtered water. Better drinking water, gentler showers for our skin, better tasting food, and cleaner water for the baby's bottles. Best upgrade we've made. Biscayne Water, link below."</p>
+<h3>6. "first time I like tap water" (Julia Edwards #13, 3475217879311541)</h3>
+<p>Woman at kitchen sink, sips a glass. "For the first time in my life, I actually like the taste of our tap water, because we just put in a whole home system from Biscayne Water. All our water goes through these tanks in the garage now, so that chlorine smell and taste is gone, and no more white buildup on the shower glass. Best thing we did for this house." B-roll: garage tanks (use a real BW install photo), shower glass.</p>
+<h3>7. "read your water report?" (Complete Home Filtration #21, 1755807939005958)</h3>
+<p>Mom in grocery aisle reading a label, then home. "You read every label at Publix. Have you ever read your water report? We just had a whole home system installed. No more pool smell in the shower, I rinse veggies right from the tap, and less white crust on everything. One system, every tap. Biscayne Water, link below."</p>
+<h3>8. "dishwashers used to be a luxury" (Complete Home Filtration #20, 1377530327694574)</h3>
+<p>Guy at counter, matter of fact. "There was a time a dishwasher was a luxury. Now every home has one. Whole home water filtration is going the same way. Older pipes, chlorine, sediment. One Biscayne Water system covers every tap: kitchen, bathrooms, laundry. Built for South Florida water. Book a water test at no cost below."</p>
+<h3>9. "every tap in the house" (Leaf #26 / #36 / #42, 1112576824768869)</h3>
+<p>Homeowner walks tap to tap, quick cuts. "I got one filtration system, and now every tap in the house is cleaner. Kitchen. Master bath. Kids' bath. The fridge. The shower. Installed by a local South Florida crew. $0 down, 0% interest, as low as $69 a month. Tap below for a water test at no cost."</p>
+<h3>10. "we thought our water was fine" (Goettl #43, 1270581078361756)</h3>
+<p>Couple on couch. "We lived in this house three years thinking our water was fine. It wasn't. Biscayne Water came out, tested it, and the chlorine was way higher than we thought. Now we have a whole home system in the garage and filtered drinking water under the sink. I finally feel good about the water in my own home. Get your test at no cost, link below."</p>
+<h3>11. "baby number three" (Adelaide #12, 2268870153935021)</h3>
+<p>Pregnant mom, kitchen. "Okay, one thing I never thought about until baby number three: how much tap water this family uses every day. Bottles, kids drinking from the tap, baths, laundry. Our fridge filter only covered one spot and kept running out. So we put in a whole home system, and now every tap in the house is filtered. My hair and skin feel cleaner too. Biscayne Water, link below."</p>
+<h3>12. "all these gadgets" (Complete Home Filtration #9, 25226717096966028)</h3>
+<p>Couple, a month after install. "We've had it about a month and a half, and it's the best thing we've done. Before, we had a gadget for everything: a bath filter for the kids, a shower head filter, the pitcher in the fridge. It got exhausting. Now it's all filtered at the main line. I'm kicking myself we didn't do it sooner."</p>
+<h3>13. "mom mental load" (Ready or Not #29, 1113543754532363)</h3>
+<p>Mom VO over kids playing. "There's so much pressure to do everything right as a mom. Whole home filtration took one thing off my list. Every tap, from the kids' bath to the kitchen to the laundry. Less chlorine, less scale, easier cleaning. Peace of mind, so the kids can just be kids." Add real chlorine test b-roll before and after.</p>
+<h3>14. "hair loss in your 20s" (Jolie #0, 1815400073113630), men's angle</h3>
+<p>Guy, 20s, bathroom. "Nobody told me thinning can start in your twenties. A filter won't fix genetics, but I stopped showering in chlorinated water that dries out my hair and scalp. And not just one shower head, every tap in the house. Biscayne Water, South Florida. Link below."</p>
+<h3>15. "my curls weren't the problem" (1taylorrae #1, 1137889362157256)</h3>
+<p>Curly haired woman. "I've been on a long journey to love my curls. Turns out my curls weren't the problem. The water was. I spent so much on products when I should've started with the water. Now the whole house is filtered with Biscayne Water."</p>
+<h3>16. "why we built it for South Florida" (Complete Home Filtration #19, 1361204742761632), owner or rep to camera</h3>
+<p>"South Florida water is its own animal, so one size fits all doesn't work. We build your system for your water and your family, and we stay with you after the install. 1000+ customers, 5 stars, extended 15 year warranty. Book your water test at no cost."</p>
+<h3>17. Format remake: "deal so good you can't say no" (Everyday Dose #6, 1460401589532558)</h3>
+<p>Two people bit, rep vs skeptical homeowner. "What if we tested your water at no cost? No. What if it's $0 down? Nope. 0% interest, as low as $69 a month? Mm, no. Extended 15 year warranty? ...Keep going. Fine." Ends on CTA. Offer items must match whatever offer is live that week.</p></body></html>
