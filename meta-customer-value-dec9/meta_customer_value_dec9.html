@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meta Customer event value, findings and plan, Dec 9 2026</title><style>@page{size:letter;margin:0.42in;background:#0b0f14}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:Poppins,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5}
+.c{max-width:820px;margin:0 auto;padding:10px 12px 20px}
+h1{font-size:22px;color:#fff;margin:0 0 4px;line-height:1.2;background:linear-gradient(135deg,#053659,#0b2238);border:1px solid #1d4a72;border-radius:12px;padding:12px 14px}
+h1+p{color:#b9d7f0;font-size:11.5px}
+h2{font-size:17px;color:#FAB3B4;border-left:3px solid #FBBF24;padding-left:10px;margin:20px 0 8px;page-break-after:avoid}
+h3{font-size:14px;color:#fff;margin:12px 0 5px;page-break-after:avoid}
+a{color:#78DBFF;word-break:break-word}p{margin:0 0 7px;color:#cbd5e1}strong{color:#fff}li{color:#cbd5e1;margin:0 0 5px}
+table{border-collapse:collapse;width:100%;margin:4px 0 10px;font-size:11.5px}
+th,td{border:1px solid #1f2a3b;padding:6px 7px;vertical-align:top;color:#cbd5e1;text-align:left}
+th{background:#16202d;color:#fff}tr{page-break-inside:avoid}
+.rule{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #FBBF24;border-radius:10px;padding:10px 14px;margin:8px 0;color:#e6edf3;font-size:13.5px;line-height:1.55}
+.pc{display:flex;gap:8px;margin:6px 0 10px;page-break-inside:avoid}.pc div{flex:1;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:8px 10px}
+.pc h4{margin:0 0 4px;font-size:12.5px}.pro h4{color:#6ee7b7}.con h4{color:#fda4af}.pc ul{margin:0;padding-left:16px}.pc li{font-size:12px}
+.kpi{display:flex;gap:7px;margin:8px 0;flex-wrap:wrap}.kpi div{flex:1;min-width:140px;background:#121a25;border:1px solid #1f2a3b;border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:15px;color:#FBBF24}.kpi span{font-size:10.5px;color:#9fb0c6}
+small{color:#8ea3bb;font-size:10.5px}.w{color:#6ee7b7;font-weight:700}.l{color:#fda4af;font-weight:700}
+@media (max-width:600px){.pc{flex-direction:column}}
+.vL{color:#6ee7b7;font-weight:700}.vN{color:#fda4af;font-weight:700}.vU{color:#FBBF24;font-weight:700}td.n{white-space:nowrap}
+.card{background:#121a25;border:1px solid #1f2a3b;border-radius:12px;padding:10px 12px;margin:10px 0;page-break-inside:avoid}
+.card h3{margin:0 0 4px;font-size:14.5px}
+.card .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:99px;margin-left:6px;font-weight:700;vertical-align:middle}
+.t-hot{background:#3b1d2a;color:#fda4af}.t-warm{background:#3a2f12;color:#FBBF24}.t-cold{background:#14283a;color:#9fd0f5}.t-no{background:#2a2a2a;color:#bbb}.t-ok{background:#123327;color:#6ee7b7}
+.card dl{margin:0;display:grid;grid-template-columns:92px 1fr;gap:3px 8px}
+.card dt{color:#8ea3bb;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+.card dd{margin:0;color:#cbd5e1;font-size:12px}
+.card dd.next{color:#fff}
+.gap{color:#fda4af}
+.rk{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:99px;background:#FBBF24;color:#0b0f14;font-weight:800;font-size:12px;margin-right:6px}
+.now{background:#1a1420;border:1px solid #3b1d2a;border-left:4px solid #fb7185;border-radius:10px;padding:8px 12px;margin:8px 0}
+
+code{background:#16202d;color:#78DBFF;padding:0 4px;border-radius:4px;font-size:11px}</style></head><body><div class="c">
+<h1>Putting a dollar value on the Meta "Customer" event: findings and plan</h1>
+<p>Asked by Doug in the HSM V3 chat (msg 200542) · Step 1 only: investigate and report · Dec 9, 2026 · ad account act_1290436533217129 (USD) · dataset "Biscayne Water High AOV" (NewPixel) 29342304545402779 · <b>read only, nothing was changed in Meta, Close, Zapier, Cortana or the site</b></p>
+
+<div class="kpi">
+<div><b>Cortana</b><span>sends the Purchase events (proven) and, by every sign, the stage events too</span></div>
+<div><b>37 / 37</b><span>real Cortana Purchases match the Close opportunity value to the dollar</span></div>
+<div><b>30 vs 37</b><span>Customer status changes vs Purchases, last 30 days</span></div>
+<div><b>Don't add a 2nd Purchase</b><span>it would double count</span></div>
+</div>
+
+<div class="rule"><strong>Short answer.</strong> The dollar amount already exists in Close (the opportunity value, in cents, USD). Cortana already sends that exact amount to Meta on Purchase when a deal hits "Install Scheduled / Contract Sent". The Customer event fires later, when the lead flips to Customer (mostly at Job Complete), and carries no value. Best fix: give the existing Customer event the opportunity value from the same sender. Do not add a second CRM Purchase. Use Purchase for "sold" ROAS and Customer for "installed, after cancels" ROAS, and never add the two together.</div>
+
+<h2>1. What sends the events</h2>
+<table>
+<tr><th>Event</th><th>Sender</th><th>Evidence</th></tr>
+<tr><td><b>Purchase</b></td><td><b>Cortana</b> (Close opportunity stage "Install Scheduled / Contract Sent", plus a few Manual Entries)</td><td>Cortana's API lists 226 purchase entries from that Close stage source. Meta's Purchase values (3,492 on Nov 11 and Nov 18, 3,792 on Dec 8) equal Cortana entry values for Alejandro M., Vanessa and Bob on those days. The old pixel 954126314057751 only holds "Text Messages" and "Calls" events, so all purchases land in NewPixel. Meta also credited purchases Cortana labels organic (Alejandro M. Nov 11, Bob Dec 8), so Cortana sends every sale, not only Meta ads.</td></tr>
+<tr><td><b>Customer, Qualified, Booked In-Home, Potential, Not Interested/Not Qualified, Deal Lost, Bad Data</b></td><td><b>Cortana's Close stage sync</b> (confirmed as the sender in our Dec 9 pixel check; the Cortana settings screen is the one thing I could not open from here, see section 6)</td><td>The event names are character for character the 7 Close lead statuses. The only Close webhook that carries lead.updated and opportunity changes to an outside CAPI vendor is the Cortana one (app.usecortana.ai/api/webhook/close-default, healthy). None of our Next Gen Zapier workflows sends events to Meta (checked every name and description). Customer matches on email and phone only (EMQ 4.6), no IP or user agent, which is how a CRM server event looks. Not a browser pixel: /vsl-lander fires no stage events.</td></tr>
+<tr><td><b>Lead, Schedule</b></td><td>Cortana CAPI from our Close lead_created and Calendly Zaps</td><td>Already documented (Dec 7). Not part of this change.</td></tr>
+</table>
+<p><small>Not found: a native Close to Meta integration (none listed in Close), a Zapier Facebook Conversions step, or custom code. Classic Zaps cannot be listed through the Zapier connection, only Next Gen workflows, so a classic Zap sending stage events cannot be 100% ruled out. The Cortana screen settles it.</small></p>
+
+<h2>2. How many fired, last 30 days (Nov 9 to Dec 9)</h2>
+<table>
+<tr><th>Event</th><th>Fired (sent from CRM side)</th><th>Credited to ads in Meta</th><th>Value in Meta</th></tr>
+<tr><td>Purchase</td><td>37 real Cortana entries, $210,536 (2 more are tests: "County Route Test", "Grok Bot Zap Test")</td><td>9</td><td><b>$47,728</b> (ROAS 1.91x on $24,967 spend)</td></tr>
+<tr><td>Customer</td><td>30 Close status changes to Customer (30 different leads)</td><td>6</td><td><b>none</b></td></tr>
+<tr><td>Booked In-Home</td><td>36</td><td>12</td><td>none</td></tr>
+<tr><td>Qualified</td><td>143</td><td>47</td><td>none</td></tr>
+<tr><td>Potential</td><td>new leads (set at creation)</td><td>178</td><td>none</td></tr>
+<tr><td>Not Interested/Not Qualified</td><td>95</td><td>30</td><td>none</td></tr>
+<tr><td>Deal Lost</td><td>15</td><td>1</td><td>none</td></tr>
+<tr><td>Bad Data</td><td>8</td><td>1</td><td>none</td></tr>
+</table>
+<p><small>"Credited to ads" is Meta's own count (get_insights, default attribution), which only counts events matched to someone who saw or clicked a BW ad. Meta shows the sent-event totals only inside Events Manager, which I could not open here, so the "fired" column is built from Close and Cortana records.</small></p>
+<p><b>Same sales?</b> Yes, mostly. 25 of the 30 Customer leads also have a Cortana Purchase on record. The 5 without one are sales that never went through the Sold card path (Vanessa de Zafra, Adrian Roca Linares, Rivka Eichenblatt, Ramiro Valero, Kentara Jones). <b>Event IDs:</b> Pipeboard and the Graph API do not expose event_id on received events, so I cannot see whether Purchase and Customer share one. They do not need to: Meta only dedupes on the same event name plus the same event_id, so a Customer and a Purchase for one sale are two separate events and never merge. (Cortana's own Lead events were confirmed to carry no event_id on Dec 7, so Purchase probably has none either.)</p>
+
+<h2>3. Timing, and why it matters</h2>
+<ul>
+<li><b>Purchase fires at contract sent</b>, usually the same day as the sale. Value = the Close opportunity value, exact. 37 of 37 real entries match the Close opportunity to the dollar.</li>
+<li><b>Customer fires later.</b> In 23 of 30 cases the opportunity is now "Job Complete" (the install is done). Gap between the Purchase and Customer: same day up to about 8 weeks, median about 10 days. 7 of 30 are not a clean installed sale: 4 set Customer while the opportunity was still at Contract Sent, 1 at Contract Signed, 1 with no opportunity at all, and Sergio's was canceled later (Oscar and Rivka were also moved back to Qualified).</li>
+<li>Meta only accepts server events up to 7 days old, and cannot edit or delete an event it already received. So past Customer events cannot get a value later. <b>Value works from the day it is turned on, forward only.</b> History stays in Close.</li>
+</ul>
+
+<h2>4. Close: where the dollar amount lives and how reliable it is</h2>
+<ul>
+<li><b>Field:</b> opportunity <code>value</code> (in cents, so 679200 = $6,792), <code>value_currency</code> = USD, <code>value_period</code> = one_time. It is written automatically from the Sold card by "Close: Sold card creates opportunity", pipeline "Sales" (Install Scheduled / Contract Sent, Install Scheduled / Contract Signed, Job Not Complete Follow Up, Job Complete = won, Deal Lost = lost).</li>
+<li><b>Coverage:</b> 29 of 30 Customer leads have an opportunity with a value above 0. Total value on the 30: $111,708 won (22 at Job Complete). Exceptions: Kentara Jones (Customer, no opportunity), Oscar Rodriguez and Rivka Eichenblatt (flipped back to Qualified).</li>
+<li><b>One opportunity per lead</b> in the last 75 days (73 opportunities, no lead with two), so there is no double counting inside Close.</li>
+<li><b>Cancels are not reliable today.</b> Deal Lost keeps the full value. Sergio Figueroa went Customer on Dec 1, the opportunity was marked Deal Lost on Dec 4 and still shows $5,992. Zachary Orvion ($7,342) is Deal Lost too. Both were sent to Meta as Purchase and nothing took them back: 2 of 37, <b>$13,334 of $210,536 (6.3%)</b> in the Cortana Purchase total. Meta cannot subtract an event.</li>
+<li><b>So the rule for value:</b> take <code>value / 100</code> from the lead's opportunity only when status_type is <b>active or won</b>, never when it is <b>lost</b>. Cortana does not do this check for Purchase today.</li>
+</ul>
+
+<h2>5. Would a value on Customer plus a new Purchase double count?</h2>
+<table>
+<tr><th>Option</th><th>Double counts?</th><th>Why</th></tr>
+<tr><td>Value on Customer only</td><td><b>No</b> in the Purchase column. Yes if someone adds Customer value and Purchase value together (same sale, twice).</td><td>Different event name, so Meta keeps them as separate columns. Report them side by side, never summed.</td></tr>
+<tr><td>New CRM Purchase next to Cortana's Purchase</td><td><b>Yes, every sale twice.</b></td><td>Same event name. Meta only merges when event_id is identical, and Cortana's event_id is invisible to us and, per Dec 7, not set. Purchase ROAS would roughly double and Meta's optimization would learn from inflated numbers.</td></tr>
+<tr><td>Replace Cortana's Purchase with our own</td><td>No, if Cortana's is switched off first</td><td>Gains cancel filtering but needs a Cortana setting change and a new sender to maintain. Not worth it for a 6.3% error.</td></tr>
+</table>
+<p><b>Recommendation: do not add a CRM Purchase.</b> Cortana's Purchase already has the right dollar amount at the right time. Add the value to Customer so you also get an installed, cancel-safe number (Customer at Job Complete has no cancels before install).</p>
+
+<h2>6. Step 2 plan (needs Doug's OK before anything changes)</h2>
+<table>
+<tr><th>#</th><th>What</th><th>Exact detail</th></tr>
+<tr><td>1</td><td><b>Where</b></td><td>Cortana, in the Close stage sync that sends Customer (Control Center, Meta CAPI / CRM events settings). First action: open that screen read only and see if the Customer mapping accepts a value field. I could not open it from here (no API for it, and browser work needs a separate step). If it does: Plan A. If not: Plan B.</td></tr>
+<tr><td>2</td><td><b>Plan A (preferred): value on Cortana's Customer</b></td><td>Map <code>value</code> = Close opportunity value of the lead (<code>opportunity.value / 100</code>), <code>currency</code> = USD. Filter: send value only when the opportunity is not Deal Lost. Nothing else changes, so no new event and no double count.</td></tr>
+<tr><td>3</td><td><b>Plan B (if Cortana cannot): our own Customer sender</b></td><td>New Next Gen Zapier workflow on Close "lead status changed to Customer" (webhook already exists), then Meta CAPI (via Pipeboard upload_conversion_events or Zapier). Payload: event_name <code>Customer</code>, action_source <code>system_generated</code>, event_time = status change time, <code>custom_data.value</code> = opportunity.value/100, <code>currency</code> USD, <code>event_id</code> = <code>customer_</code> + Close lead id (one per lead, retries dedupe), user_data = hashed em, ph, fn, ln, ct, st, zp plus external_id = Close lead id (should lift Customer EMQ above its 4.6). <b>Turn off Cortana's Customer event in the same change</b>, otherwise Meta gets two Customers per sale with different ids.</td></tr>
+<tr><td>4</td><td><b>Field map</b></td><td>Close opportunity.value (cents) / 100 = Meta value. Currency from opportunity.value_currency (always USD here). Opportunity picked: the lead's only non-lost opportunity, won preferred. No opportunity = send no value and flag it (1 in 30 today).</td></tr>
+<tr><td>5</td><td><b>Dedup</b></td><td>Customer vs Cortana Purchase: different names, no merge needed. Customer vs Customer: Plan A single sender, no dedupe needed. Plan B uses <code>customer_&lt;lead id&gt;</code>. Never fire Purchase from our side.</td></tr>
+<tr><td>6</td><td><b>Cancels</b></td><td>Customer at Job Complete cannot be canceled before install, so most cancels never reach it. After-the-fact cancels (Sergio) cannot be pulled back from Meta. Fix on our side: reconcile monthly in Close (lost opportunities with a Customer or Purchase on record) and report a cancel-adjusted ROAS. Optional later: have Cortana skip Purchase for leads whose opportunity is lost, or send the existing "Deal Lost" event when the opportunity is lost, not only the lead status.</td></tr>
+<tr><td>7</td><td><b>Fix first (small)</b></td><td>7 of 30 Customers were not a clean installed sale (4 at Contract Sent, 1 at Contract Signed, 1 with no opportunity, 1 canceled later; 2 of these moved back to Qualified). Ask Steven if Customer should only be set at Job Complete, so a value is never sent for a sale that has not installed.</td></tr>
+<tr><td>8</td><td><b>Reporting</b></td><td>In Ads Manager add custom columns: Customer (count), Customer value (value of Customer events), Purchase value. ROAS "sold" = Purchase value / spend. ROAS "installed" = Customer value / spend. Compare to Close.</td></tr>
+</table>
+
+<h2>7. Step 3 test plan (Test Events)</h2>
+<ol>
+<li><b>Before:</b> in Events Manager, dataset 29342304545402779, note today's Customer and Purchase counts and the Test Events code (starts with TEST). I need Doug to open Events Manager or add Grok Bot to the dataset with full access, since this step needs a signed-in Events Manager page.</li>
+<li><b>Plan B test (no production impact):</b> send 1 Customer for a ZZTEST person with the test_event_code, value 1.11 USD, event_id <code>customer_zztest_1</code>, twice. Expected in Test Events: Customer received once, value 1.11, USD, second send shown as deduplicated or ignored, match keys listed.</li>
+<li><b>Plan A test:</b> Test Events only shows events sent with the test code, which Cortana's sync does not send, so test live. Use an existing ZZTEST lead with a ZZTEST opportunity worth $1.11, with no workflow that posts to Slack or rings reps (ZZTEST leads never post in #new-lead, #new-lead-sp, #in-home-appointments, #partial-submit-leads). Move it to Customer once. Events Manager, Overview, Customer, event details should show value 1.11 and currency USD within a few minutes. One ZZTEST Customer event will stay in the dataset, it matches no ad user so it cannot affect delivery.</li>
+<li><b>Real lead check, next real Customer:</b> compare Close value to the value Meta shows, exact to the dollar.</li>
+<li><b>Cancel check:</b> a ZZTEST opportunity set to Deal Lost must send no value.</li>
+<li><b>Watch for 7 days:</b> Customer count in Meta vs Close status changes (30 a month, so about 7 a week), no Purchase count change, Customer value / Close won value within a few percent. Roll back (remove the value mapping, or turn Plan B off and Cortana's Customer back on) if Purchase moves or Customers double.</li>
+</ol>
+
+<h2>8. What I could not confirm</h2>
+<ul>
+<li>Cortana's CAPI settings screen (sender, whether it sets event_id, whether Customer accepts a value). No API for it. One read-only look settles it.</li>
+<li>Exact "sent" totals per event and event_id values: only visible in Events Manager.</li>
+<li>Classic Zaps (Zapier lists only Next Gen workflows). Nothing in the evidence points to one.</li>
+</ul>
+<p><small>Sources: Meta insights via Pipeboard (account totals, campaign and daily, Nov 9 to Dec 9, plus get_dataset_quality), Cortana API (3,212 conversion entries), Close API (334 lead status changes, 73 opportunities, 30 Customer leads, webhook list), Zapier workflow list. Working files: /workspace/meta_customer_value_dec9/.</small></p>
+</div></body></html>
