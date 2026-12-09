@@ -1,0 +1,170 @@
+Going straight to prescriptions.
+
+1. New VSL script: open + close
+
+Use this structure and record it clean. You can splice into the existing middle.
+
+Opening (0:00–0:40)
+
+0:00–0:07
+“Quick question… how many times have you cleaned your shower glass only to see that crusty white film come right back?”
+
+0:08–0:18
+“I’m Doug from Biscayne Water, and if you live in Miami‑Dade, Broward or Palm Beach, that white buildup is only part of the story.”
+
+0:19–0:30
+“One of the ‘forever chemicals’ in Miami’s tap water was found at over 2,500 times what health scientists recommend. Two thousand, five hundred times. And that’s coming through every faucet in your home.”
+
+0:31–0:40
+“So in the next few minutes, I’m going to show you what’s actually hiding in your tap water, why most systems sold down here don’t fix it, and how our Floridian system is built specifically for South Florida water.”
+
+Then continue into your current “invisible stuff / PFAS, arsenic, lead” section.
+
+Closing (last 30–40 seconds)
+
+Cut your current soft “someone will reach out” and drop this in:
+
+4:05–4:15
+“So if you’ve got crusty glass, chlorine smell, or you’re just wondering what’s in your family’s water, here’s what to do next.”
+
+4:16–4:28
+“Tap the button right below this video and book your free Floridian Home Water Checkup. You pick a day and time that works for you.”
+
+4:29–4:40
+“We’ll come to your home, test your hardness and chlorine right at the tap, pull your local water report, and walk you through the exact options that fit South Florida water.”
+
+4:41–4:50
+“Every other company will happily sell you the exact same system they would sell in Bentonville, Arkansas. We won’t. We design around your home and your water. Tap the button, book your free checkup, and we’ll see you soon.”
+
+Mid‑roll CTA
+
+Yes, add one mid‑roll CTA right after you finish explaining the Floridian mechanism (around where you talk through carbon, softener, Metals Guard, PFAS Guard):
+
+Quick 8–10 seconds:
+
+“By the way, if you already know you want answers for your home, you don’t have to wait. Tap the button below, book your free Floridian Home Water Checkup, and we’ll come test your water this week.”
+
+This keeps it from being a single CTA at the end. 
+$100M Playbook GOATed Ads, Page 24
+
+On‑screen text / captions for muted autoplay
+
+Right now 1–3 word captions are too thin. For muted viewers:
+
+Add a static top overlay (first 5–7 seconds):
+“South Florida water tested 2,500x health guidelines for some ‘forever chemicals’.”
+
+Then rotate big, clear captions (3–5 words each), timed to lines:
+
+“Sick of crusty glass?”
+“Chlorine smell in your shower?”
+“PFAS, arsenic, metals?”
+“Most systems aren’t certified”
+“Built for Miami water”
+“Free home water checkup”
+“Tap to book your visit”
+
+Each should sit on screen long enough to be read, not flashing.
+
+2. Front‑end offer alternatives (ranked)
+
+You keep “Free Floridian Home Water Checkup” as control. Test these against it.
+
+Alt 1 – “Book this week” install credit (test this first)
+
+Offer: “Book by Sunday and get $250 toward any Floridian system.”
+
+Line:
+“Book your free Floridian Home Water Checkup by Sunday and get a $250 credit toward any Floridian system if you decide to move forward.”
+
+This keeps the visit free, adds urgency, and only costs you if they buy. Good for juicing near‑term bookings. 
+$100M Money Models, Page 49
+
+Alt 2 – Small, fully refundable deposit
+
+Use this only if no‑shows become painful.
+
+Offer: “$49 fully‑refundable checkup deposit.”
+
+Line:
+“Lock in your Floridian Home Water Checkup with a $49 fully‑refundable deposit. We credit it toward any system you choose or hand it back at the visit if you decide not to move forward.”
+
+This trades some volume for higher show rates. Discount vs free dynamic. 
+$100M Money Models, Page 49
+
+Alt 3 – PFAS & metals ZIP report + visit
+
+Offer: “PFAS & metals risk report by ZIP + in‑home test.”
+
+Line:
+“Get a free PFAS & metals risk report for your ZIP code plus an in‑home Floridian Home Water Checkup so you can see exactly what your family is drinking.”
+
+This is more “info‑product style” for colder traffic; I’d test it last.
+
+Order of testing:
+
+Control: Free Floridian Home Water Checkup
+Alt 1: “Book by Sunday, get $250 credit”
+Alt 2: $49 refundable deposit (if show rates are weak)
+Alt 3: ZIP report combo
+3. Scale plan with numbers
+
+Assume you’re roughly at $100/day now.
+
+Targets & guardrails
+
+Track this funnel separately:
+
+Cost per booked in‑home (CPB)
+Show rate (shown / booked)
+Close rate (sold / shown)
+CAC = ad spend / sales
+
+Guardrails to keep scaling:
+
+7‑day CPB ≤ $200
+Show rate ≥ 40%
+Close rate ≥ 40%
+CAC from this funnel ≤ $700 (still much better than your $900–1,000 blended)
+
+If any metric breaks those for a full 7‑day window, hold or cut and fix instead of scaling.
+
+How much data before you “trust” it
+Minimum: 30 booked in‑home visits from this funnel
+Better: 50+ booked (gives you real show/close data)
+
+You can ramp while you’re collecting, but don’t make huge jumps until you’ve got ~30+.
+
+Week‑by‑week budget ramp
+
+Week 1 (stabilize):
+
+Days 1–7: $100/day
+Goal: get at least 10–15 booked visits and verify CPB under $200 and show rate not awful.
+
+If CPB < $150 by end of week and you have ≥10 bookings, move to Week 2 plan.
+
+Week 2 (first step up):
+
+Days 8–10: $150/day
+Days 11–14: If 7‑day CPB ≤ $200 and CAC estimate ≤ $700, increase to $200/day. Otherwise stay at $150/day and fix creative/page before scaling again.
+
+You should add another 10–15 bookings this week.
+
+Week 3 (aggressive but controlled):
+
+Only if:
+
+Last 14 days CPB ≤ $200
+Show ≥ 40%
+Close ≥ 40%
+You’re not blowing past install capacity
+
+Then:
+
+Days 15–17: $250/day
+Days 18–21: If CPB still ≤ $200 and CAC ≤ $700, push to $300/day. If CPB floats into $200–250, hold at $250/day and work on creatives and follow‑up instead of spending more.
+
+Once you have 40–50+ bookings and the 14‑day rolling CAC still < blended ($900–$1,000), you’ve earned the right to keep walking budget up in 25–50% jumps while watching those same four numbers daily.
+
+This is the boring part most people skip. It’s also how you go from “one fluke great day” to “I can buy customers on command.”

@@ -1,0 +1,113 @@
+I’ll give it to you straight: this funnel is already a winner, but it’s not “go all in” yet. It’s “lock in the fundamentals, then slam the gas.”
+
+I’ll go question by question.
+
+Verdict / score
+For cold paid, sub‑$100 per booked in‑home on day one is absurdly good. At a 50% show and 50% close, ~$400 CAC vs your $5–7k ticket and 38% gross margin is fantastic. I’d score the page an 8/10 now with a clear path to 9/10 once we fix CTA clarity, offer framing, and mobile. 
+$100M Money Models, Page 27
+
+Offer strength
+“Free in-home water test” is table stakes; everyone in Florida is screaming that. (usawatercompany.com) You need to turn it into a named, outcome‑driven attraction offer. 
+$100M Money Models, Page 27
+
+Use this as the front-end offer (one offer, stacked value):
+
+Name: “Floridian Home Water Checkup”
+Promise line: “Free in‑home Floridian Home Water Checkup: PFAS & metals risk report, hardness & chlorine tests, and a custom South Florida filtration plan built around your tap water.”
+Subline under CTAs: “We bring the tests, you get the results, options, and prices in one visit. No obligation.”
+
+That upgrades the dream outcome and perceived likelihood without changing your ops. 
+$100M Offers, Page 97
+
+Headline & hero – 3 exact rewrites
+
+Use your eyebrow and then test these:
+
+Eyebrow: “For South Florida homeowners”
+Headline: “South Florida water tested over 2,500x health guidelines. What’s coming out of your taps?”
+
+Eyebrow: “Miami‑Dade, Broward & Palm Beach”
+Headline: “Tired of white spots, chlorine smell, and ‘forever chemicals’ in your shower?”
+
+Eyebrow: “Free in‑home Floridian Home Water Checkup”
+Headline: “See exactly what’s hiding in your tap water before you spend thousands on a system.”
+
+CTA right under the hero on both desktop and mobile: “Book my free Floridian Checkup →”.
+
+VSL structure – hook, placement, close
+
+Length 4:50 is fine. Muted autoplay with captions is fine. The problem is the hook and the soft “someone will reach out” close. Good CTAs tell what to do, how, when, what they get, and what happens next. 
+$100M Playbook GOATed Ads, Page 24
+,[ $100M Playbook GOATed Ads, Page 25]
+
+New opening line (first 5 seconds):
+“Miami’s tap water tested at over 2,500 times what health scientists recommend for some ‘forever chemicals.’ I’m going to show you what that means for your shower glass, your kids’ skin, and what to do about it.”
+
+Move the 2,500x stat into that first sentence with the visual card.
+
+New closing block (last 20–25 seconds):
+“Here’s what to do next: tap the button right below this video and book your free Floridian Home Water Checkup. Pick a day and time that works for you. A licensed water tech will come to your home this week, run the hardness and chlorine tests in front of you, pull your South Florida water report, and lay out your options with exact prices. If it makes sense, you can move forward. If it doesn’t, you keep the report and the results and pay nothing.”
+
+No “someone will reach out.” It’s “you pick a time, we show up, here’s what happens.”
+
+Proof
+
+You have: Google stars, carousels, raw “unscripted” clips, plus your comparison chart. That’s a very good base and hits “lots of proof,” “raw,” and “third‑party verification.” 
+$100M Playbook Proof Checklist, Page 31
+
+What’s missing on the page (but you already have in the business):
+
+Explicit clean‑water guarantee and warranties summarized in one block. 
+$100M Offers, Page 124
+Hard numbers: “Over X South Florida homes treated,” “PFAS Guard independently certified to NSF/ANSI 53…” (you already mention this, pull it out big).
+One “from/to” mini case study: e.g. “Before: 18 grains hardness, strong chlorine smell. After Floridian Pro: 0 grains, chlorine below detection.”
+CTA & booking friction
+
+Two‑step with qualification is correct for in‑home high‑ticket; you need good friction, not no friction. 
+$100M Playbook Lead Nurture, Page 27
+,[searchNotes a2514c2041ad4c5bed534dce9ccefd3095ec0234c3671316f67713021a96372e, Page 5]
+
+Keep:
+
+Step 1: name, mobile, email, SMS consent.
+Step 2: owner status, ZIP, timing, what bugs them, decision‑makers, city vs well.
+
+Fix:
+
+Make sure contact info auto‑carries to Calendly; never ask them to retype anything. 
+$100M Playbook Lead Nurture, Page 17
+Change step‑2 headline to “60‑second quiz to see if your home qualifies for a Floridian system.”
+On “just researching,” don’t fully dead‑end; give them a lighter path (PDF + nurture) but keep the main scheduler for “this week / 30 days / 1‑3 months.”
+Mobile
+
+Right now the video pushes the hero CTA below the fold and the sticky bar clips the bottom of the video. That’s stealing money.
+
+Fixes:
+
+On mobile, crop the hero video shorter and force the primary CTA button to be visible without scrolling.
+Move the sticky bar so it starts just below the video frame, not over it.
+Make sure the “3 steps” section shows at least step 1 above the fold on first scroll.
+What to fix before scaling, in order
+VSL close and page CTAs: crystal‑clear “book your time now,” not “someone will reach out.”
+Reframe front‑end as “Floridian Home Water Checkup” and integrate that language across hero, steps, VSL, and booking.
+Mobile layout: above‑the‑fold CTA and no overlap.
+Booking UX: no duplicated fields, clear “qualify in 60 seconds,” keep BANT‑style questions only. 
+$100M Playbook Lead Nurture, Page 45
+Add one tight proof/guarantee block summarizing warranties and the clean‑water guarantee. 
+$100M Offers, Page 135
+Do the numbers justify “all in”? How to scale
+
+Economically, yes. A ~$400 CAC on a $5–7k ticket with ~38% gross margin is phenomenal. Even if CAC triples as you scale, you’re still printing money. 
+$100M Money Models, Page 49
+
+But one day of data is not “all in.” Here’s how to go hard safely:
+
+Step 1: Keep this as your primary test funnel and ramp spend by 30–50% every 3–4 days, not 5x overnight.
+Step 2: Track 7‑day rolling: cost per booked in‑home, show rate, close rate, and CAC from this funnel specifically.
+Guardrails to pause/adjust:
+If 7‑day CAC on this funnel > $800, troubleshoot before scaling further.
+If show rate < 40%, tighten qualification or switch “free” to a low‑deposit, refunded‑on‑arrival checkup (tested later if no‑shows become a real cost). 
+$100M Money Models, Page 49
+Capacity: you can handle ~15 installs/week; throttle ads when scheduled visits would consistently exceed that with your current crew.
+
+Next move for tomorrow: rewrite the VSL close + hero copy, fix the mobile hero so the CTA is above the fold, and relaunch with “Floridian Home Water Checkup” language unified across ads, VSL, and page. Then start walking the budget up while watching the 7‑day CAC line like a hawk.

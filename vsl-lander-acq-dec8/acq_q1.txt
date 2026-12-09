@@ -1,0 +1,71 @@
+Context: Biscayne Water, residential water treatment in Miami-Dade, Broward and Palm Beach, Florida. Setter + in-home closer model. Packages about $5k to $7k with financing. Our owner wants you (ACQ AI) to analyze our VSL landing page: www.biscaynewater.com/vsl-lander (read live tonight, Tue Dec 8 2026).
+
+OUR NUMBERS: today we got a booked in-home appointment from this VSL funnel for just under $100 in ad spend. Assuming a 50% show rate that is about $200 per shown appointment, and assuming a 50% close rate about $400 CAC per sale. Our blended CAC across funnels is about $900 to $1,000. The owner wants to go all in on this funnel. Our team asked whether the "free water test" is a strong enough front-end offer.
+
+PAGE COPY, TOP TO BOTTOM
+Top strip: "Free in-home water tests" | (305) 846-7352
+Eyebrow: "For South Florida homeowners"
+HEADLINE: "What's hiding in your tap water?"
+3 checkmarked pain lines:
+
+Tired of hard water and white buildup on every faucet?
+Does your tap smell like a swimming pool?
+Worried about forever chemicals in Florida water?
+Kicker above video: "WATCH BEFORE YOU BUY A WATER SYSTEM"
+[HERO VSL: founder Doug, 4:50 long, autoplays MUTED and loops, big green "Tap for sound" button over it, burned-in captions are 1 to 3 small words at a time. Desktop plays 16:9, phones play a 9:16 tall edit.]
+CTA button: "BOOK MY FREE WATER TEST →"
+Under CTA: "We come to you. Free visit. No obligation to buy."
+Google rating: 5.0 stars, 88 Google reviews
+
+SECTION "3 simple steps": "Better water starts with three simple steps."
+01 Book your free water test. Choose a time that works for you. We'll come to your home.
+02 Find out what your water needs. We'll test your hardness and chlorine, review your local water report, and explain your filtration options in plain English.
+03 Enjoy better water throughout your home. Choose the system that fits your needs. Our licensed plumbers handle the installation.
+[CTA: Book my free water test →]
+
+SECTION "Us versus the others": "Meet the Floridian™. The first whole-home filtration designed for South Florida's water chemistry." Product photo: "Floridian Pro: carbon, softener, PFAS Guard and Metals Guard". [CTA]
+Comparison chart Floridian Pro vs "Most competitors": Chlorine, Hard water & scale, Chloramine = both yes. PFOA, PFOS, PFHxS, PFNA, PFHpA (forever chemicals), Arsenic, Lead, Mercury, Cadmium, Copper, Zinc (heavy metals), Tankless 7-stage RO = Floridian yes, competitors no.
+Fine print: PFAS Guard independently certified by IAPMO R&T to NSF/ANSI 53 for PFOA, PFOS, PFHxS, PFNA and PFHpA reduction. Metals Guard (arsenic, lead, mercury, cadmium, copper, zinc). "Most competitors" = a typical one-tank softener or carbon system. "Your water test decides which system fits your home."
+
+SECTION "Real Google reviews": "They had the same questions you do." 5.0, 88 Google reviews. 3 swipe carousels of 4 reviews each:
+
+"The difference at home" (taste, showers, buildup): e.g. "Our goal was to eliminate hard water, improve our drinking water, and stop buying bottled water... the results have been incredible."
+"The visit" (clear answers, no pressure): e.g. "Most of them were extremely pushy, wouldn't take no for an answer... I especially appreciated that they never pressured me into making a decision."
+"The installation" (pro work, communication, cleanup): e.g. "Albert did an excellent job installing our system. He worked cleanly, even in the rain..."
+Link: "Read all 88 reviews on Google →"
+
+SECTION "Unscripted": "We called to ask: 'How's the water?' Hear directly from customers after installation." 8 customer call videos (vertical clips of a founder on a phone call with customers), titles: "My two kids have eczema", "They quoted me $8k for a basic softener", "Not a luxury", "I could have gone cheaper", "I finally feel clean", "After they had my money", "Had not even moved in", "The water down here really sucks".
+
+FINAL SECTION: "Ready to see what's in your water?" [CTA: Book my free water test →] "We come to you. Free visit. No obligation to buy."
+Mobile only: a sticky bottom "Book my free water test →" bar. On a 390x844 phone screen at the top of the page, the hero CTA sits below the fold (the tall video pushes it down), and the sticky bar overlaps the bottom part of the video.
+
+BOOKING FLOW (popup sheet after any CTA):
+Headline "See if your home qualifies". Step 1 of 2: first name, mobile phone, email. Button "Next: 6 quick questions →". SMS consent checkbox.
+Step 2: 6 questions: own a single-family home in South Florida? ZIP code; when do you want it installed (this week / within 30 days / 1 to 3 months / just researching); what bugs you about your water (PFAS, arsenic, hard water, taste, skin, bottled water); can everyone who decides be at the visit; city water or well. Button "Check my home →".
+If qualified: "You're a fit. Pick your visit time." embedded in-home Calendly, or call us. Booked screen is text only, no video.
+If not qualified: "Thanks. We'll be in touch. Based on your answers, an in-home visit may not be the right fit yet. We'll text you the water report for your area."
+
+VSL TRANSCRIPT SUMMARY (Doug, 4:50)
+0:00 hook: "Quick question, how many times have you cleaned your shower glass only to see that crusty white film come right back?" pool smell in shower, label-reading parents, "when was the last time you checked what contaminants are coming through every faucet?"
+0:20 to 1:00 agitation lite: homeowners tired of scrubbing, bottled water from Publix (microplastics), fridge filters and shower filters that don't fix it.
+1:04 to 2:05 the invisible stuff: PFAS, arsenic, lead; "you need to know what the testing actually says"; different areas have different problems; you can spend thousands on tanks not certified to remove what you fear.
+2:07 Doug introduces himself as founder.
+2:35 to 3:20 the Floridian mechanism: dedicated stages: catalytic carbon (chlorine/chloramine), softener (buildup), Metals Guard (arsenic, lead...), PFAS Guard (NSF-53, up to 99.82% reduction).
+3:20 to 3:29 "One of those types of PFAS was found at over 2,500 times the health scientists' recommendation in Miami's water supply. Can you believe that? 2,500 times." (on-screen card 2,575x)
+3:30 to 3:43 every other company sells a basic system, "the exact same system they would sell in Bentonville, Arkansas".
+3:44 7-stage RO with remineralization for drinking water.
+3:49 to 4:07 imagine: no more buildup, no chlorine taste, confidence.
+4:07 to 4:48 CTA: "Someone from our team is going to reach out. We'll ask you a few questions... Then, if an in-home visit is the right next step, we'll arrange to test your water..." ... "if you're ready to move straight to an in-home consultation right now, click the button just below this video" ... "when you see our call, please pick up or just use the link below to schedule your own visit."
+The VSL never mentions price, financing, warranty, guarantee, reviews, or a customer.
+
+QUESTIONS (full teardown please):
+
+Verdict: is this page good enough to scale? Score it.
+Offer strength: is "free in-home water test" a strong enough front-end offer? If not, what is a better front-end offer or how do we reframe / stack it (value equation: dream outcome, likelihood, time delay, effort)? Give exact offer names and lines.
+Headline and hero: exact rewrite options (3).
+VSL structure: hook, length (4:50), muted autoplay, where the 2,500x line sits, the ending CTA that says "someone will reach out". Exact rewrite lines for the open and the close.
+Proof: reviews, comparison chart, customer call clips. What's missing?
+CTA and booking friction: 2 steps, 9 fields/questions before the calendar. Keep or cut?
+Mobile.
+What to fix before scaling spend, ranked by impact.
+Do these numbers (under $100 per booked appointment, ~$400 CAC) justify going all in? How do we scale the budget safely (steps, what to watch, when to stop)?

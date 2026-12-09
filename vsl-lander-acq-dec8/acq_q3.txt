@@ -1,0 +1,7 @@
+Follow-up 2, last one. Three things:
+
+Exact VSL script rewrites. Write the new VSL opening word for word (first 30 to 45 seconds, with timestamps) and the new VSL closing word for word (last 30 to 40 seconds). Keep our lines that work: "how many times have you cleaned your shower glass only to see that crusty white film come right back?", the 2,500x PFAS line, and the Bentonville, Arkansas line. Tell us whether to add a mid-roll CTA and where. Also: the video autoplays muted with tiny 1 to 3 word captions. What on-screen text or caption fix do you want for muted viewers?
+
+Front-end offer alternatives. Besides renaming it "Floridian Home Water Checkup", list 2 or 3 other front-end offers we could test for this funnel (for example a water report by ZIP, a bonus for booking this week, a deposit credited to the install), ranked, with the exact offer line for each, and say which one you'd test first against the free checkup.
+
+Scale plan with numbers. Give a week by week budget ramp for the next 2 to 3 weeks, starting from today's spend (we got 1 booked appointment for just under $100 today, so spend is still small). Give the exact daily budget steps, the KPIs and thresholds to scale, hold or cut (cost per booked appointment, show rate, close rate, CAC), and how many booked appointments we need before we trust the numbers.

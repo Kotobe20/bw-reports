@@ -1,0 +1,62 @@
+/vsl-lander hero VSL: Doug (cofounder), 4:50 long. Same audio on desktop (16:9 wide) and mobile (9:16 tall edit). Downloaded live Dec 8 2026 ~7:30 PM ET from /assets/video/lander-vsl/doug1/. Autoplay, MUTED, looped, "Tap for sound" button. Burned-in captions are 1 to 3 small words at a time.
+Transcript: faster-whisper small.en, gaps 0:20-0:30 and 3:03-3:32 re-run with medium.en and checked against burned-in captions.
+
+[0:00] Quick question, how many times have you cleaned your shower glass only to see that crusty white film come right back?
+[0:04] Or you spent money on expensive shampoo and skincare and stepped into a shower that smells like a swimming pool?
+[0:10] And if you have kids, maybe you've become that health-conscious person that reads every single ingredient label. I get it because I'm the same way.
+[0:15] But when was the last time you checked exactly what contaminants are coming through every faucet in your house?
+[0:20] If you live in South Florida, I want to show you something important about your water, because you may be spending a lot of time and money attempting to solve a problem without ever addressing what's coming [out of your tap].
+[~0:28] [We talk to South Florida] homeowners all the time. They're tired of scrubbing their bathrooms every week.
+[0:33] They're tired of buying bottled water from Publix, which we all know is filled with micro plastics.
+[0:36] They're tired of wondering if it's their water that's making their hair feel dry or leaving their skin uncomfortable.
+[0:42] They try to put a filter on their refrigerator. Maybe a shower filter. Maybe they even start looking into water softeners. And yet, some of those problems keep coming back.
+[0:49] Now, hardness can of course cause mineral buildup and chlorine can certainly affect the smell and taste of your water. But not every skin or hair problem is caused by water.
+[0:58] Filters solve different problems. That's the part most people are missing.
+[1:04] Here's where things get more serious.
+[1:06] The white spots on your shower glass, you can see those. The chlorine smell, yeah, you notice that every time you take a shower.
+[1:10] But what about the things you can't smell, see, or taste? Things like forever chemicals, also known as PFAS. Or what about contaminants like arsenic and lead?
+[1:18] These have been detected in your drinking water supplies. And they're associated with serious health concerns.
+[1:22] And unlike hard water, [you] can't look at a glass of water and know that they're there.
+[1:24] That's why I want homeowners to know what's actually been measured, not just whether the water looks clear and not just whether it tastes okay. You need to know what the testing actually says.
+[1:33] We started looking closely at South Florida water quality reports. We found something shocking, but one thing we noticed is that different areas face different challenges.
+[1:40] Some homeowners are dealing primarily with hardness and chlorine. Others may have also reported detections of PFAS or heavy metals in their water,
+[1:47] and this is important for you to know because a treatment system that handles things like chlorine and hardness doesn't necessarily address everything else.
+[1:52] And this is what most people won't tell you. You could spend thousands of dollars on a water treatment system, have a beautiful set of tanks installed in your garage, and still have no idea whether those tanks are actually certified to remove the contaminants that you're afraid of.
+[2:05] That's exactly the kind of confusion that we wanted to solve.
+[2:07] I'm Doug, one of the founders of Biscayne Water, and when we started developing our unique approach, we asked a very simple question.
+[2:13] Why is every homeowner being shown the same basic solution when their water reports and concerns can be drastically different?
+[2:17] A lot of conventional systems focus on two things: carbon filtration to address the chlorine smell and taste and softening resin to address the hardness and mineral buildup. Those are useful technologies and we use them too.
+[2:27] But what if you're concerned about PFAS? What if your water report detects arsenic? What if you wanted a more complete drinking water solution?
+[2:35] That's why we developed the Floridian, a multi-stage water treatment system developed around the exact contaminants that we see across South Florida.
+[2:42] Here's what makes our approach different. Instead of expecting one tank to do everything, we use dedicated treatment stages for every different job.
+[2:48] First, catalytic carbon for the chlorine and chloramine. This helps the taste and odor of your water.
+[2:53] Then a water softener that targets the minerals responsible for that white buildup.
+[2:56] And for homes where heavy metals are a concern, we offer a dedicated Metals Guard stage. It's a unique media that we use, which reduces arsenic, lead, copper, mercury, and cadmium.
+[3:06] And for the homeowners concerned about forever chemicals, we use a dedicated PFAS Guard, which is built around a filter that is NSF-53 certified, and it reduces five specific PFAS compounds.
+[3:16] And in the manufacturer's testing, they reached up to 99.82% reduction.
+[3:20] But here's what you should be focused on. One of those types of PFAS was found at over 2,500 times [the] health scientists' recommendation in Miami's water supply.
+[3:28] Can you believe that? 2,500 times.   [on-screen graphic: PFHxS in Miami-Dade water, 2,575x]
+[3:30] And yet, every other company is selling you a basic system that doesn't even address this.
+[3:34] And it's the exact same system they would sell in somewhere like Bentonville, Arkansas and they're attempting to sell it to you.
+[3:39] But your water chemistry is drastically unique, and it takes a local company like us to understand that.
+[3:44] And for the water your family cooks and drinks with, we include a seven-stage reverse osmosis with remineralization.
+[3:49] Now, imagine what that could mean for your home.
+[3:50] Instead of constantly fighting white mineral buildup, you've addressed the hardness that's causing it.
+[3:55] Instead of trying to cover up that chlorine taste and odor, you have filtration designed to reduce them.
+[3:59] And when someone asks you about the water in your home, you actually have an answer.
+[4:02] That's what I want for homeowners. [Less] frustration, less guessing, and more confidence in the decisions they're making for their home and family.
+[4:07] So here's what happens next. Someone from our team is going to reach out. We'll ask you a few questions about your home, what you've noticed with your water, and what concerns you the most.
+[4:13] Then, if an in-home visit is the right next step, we'll arrange to test your water, review the available water reports for your area, and show you the best treatment options.
+[4:22] And if you're ready to move straight to an in-home consultation right now, feel free to go ahead and click the button just below this video and we'll get you all set up.
+[4:29] Either way, we will thoroughly explain the equipment, the installation, the maintenance, and what each tank is designed to remove.
+[4:36] You don't have to figure this out all by yourself and you don't have to buy a system just to understand your options.
+[4:38] So when you see our call, please pick up or just use the link below to schedule your own visit.
+[4:42] I'm Doug with Biscayne Water and I look forward to helping you understand what's coming out of every single tap in your house.
+
+OBSERVATIONS
+- Doug introduces himself at 2:07.
+- The founder intro + mechanism (Floridian stages) starts ~2:07. 2,500x PFAS line at 3:20-3:29 (on-screen EWG-style card 2,575x).
+- No price, no financing, no warranty, no guarantee, no review count, no customer in the video.
+- End CTA is split: "someone from our team is going to reach out... when you see our call, please pick up" AND "click the button just below". The page has no setter step; the visitor books themselves on Calendly after a qualifier.
+- Muted autoplay + tiny 1-3 word captions = most cold mobile viewers get little of the message.
+- No mid-roll CTA in the video.

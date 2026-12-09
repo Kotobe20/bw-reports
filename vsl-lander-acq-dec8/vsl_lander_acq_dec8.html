@@ -1,0 +1,752 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ACQ AI teardown of /vsl-lander, Dec 8</title><style>
+@page { size: 11in 8.5in; margin:0.4in; background:#0b0f14; }
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11.5px;line-height:1.4}
+.c{padding:6px 4px 20px}
+h1{font-size:24px;margin:2px 0 4px;color:#fff} h2{font-size:15px;margin:16px 0 6px;color:#60a5fa;border-left:3px solid #3b82f6;padding-left:9px;page-break-after:avoid}
+.sub{color:#94a3b8;font-size:11.5px;margin-bottom:10px}
+.badge{display:inline-block;background:#1e293b;color:#93c5fd;border:1px solid #334155;border-radius:999px;padding:2px 9px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:5px}
+.cards{display:flex;gap:8px;margin:10px 0} .card{flex:1;background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:10px;page-break-inside:avoid}
+.num{font-size:21px;font-weight:800;color:#fff} .r{color:#f87171} .y{color:#fbbf24} .g{color:#4ade80}
+.lbl{color:#94a3b8;font-size:10px;margin-top:3px}
+.box{background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:9px 12px;margin:8px 0;page-break-inside:avoid} .box.red{border-color:#7f1d1d;background:#1a1114}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:10px}
+th{text-align:left;background:#182233;color:#93c5fd;padding:5px 6px;border:1px solid #243247} td{padding:5px 6px;border:1px solid #1f2a3b;color:#cbd5e1;vertical-align:top} tr{page-break-inside:avoid}
+.tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:700;white-space:nowrap}
+.t-ok{background:#0f2a1a;color:#4ade80} .t-bad{background:#3f1d1d;color:#fca5a5} .t-unk{background:#2a2410;color:#fbbf24} .t-info{background:#16233a;color:#93c5fd}
+.small{color:#94a3b8;font-size:9px} ol,ul{margin:4px 0 8px;padding-left:20px;color:#cbd5e1} li{margin-bottom:5px} p{margin:0 0 6px;color:#cbd5e1}
+
+.pb{page-break-before:always}
+pre.raw{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.4px;line-height:1.35;color:#cbd5e1;background:#0f1520;border:1px solid #1f2a3b;border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+.copy{background:#0f1f17;border:1px solid #1f5a3a;border-radius:10px;padding:9px 12px;margin:6px 0}
+.copy .lab{color:#4ade80;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.copy .now{color:#94a3b8;font-size:10px;margin-top:2px}
+.copy .new{color:#fff;font-size:11.5px;margin-top:3px}
+.warn{border:1px solid #7f1d1d;background:#1a1114;border-radius:10px;padding:9px 12px;margin:8px 0;page-break-inside:avoid}
+.warn b{color:#fca5a5}
+.note{border:1px solid #6b5316;background:#1d1a10;border-radius:10px;padding:9px 12px;margin:8px 0;page-break-inside:avoid}
+.note b{color:#fde68a}
+td b, li b{color:#fff}
+h3{font-size:12.5px;color:#fff;margin:10px 0 4px;page-break-after:avoid}
+.imgrow{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+table.lay{width:100%;border-collapse:separate;border-spacing:8px 0;margin:4px 0} table.lay>tbody>tr>td, table.lay>tr>td{width:50%;border:none;padding:0;vertical-align:top}
+table.heros>tbody>tr>td, table.heros>tr>td{width:25%;font-size:9.6px}
+table.shots img{width:100%;border:1px solid #1f2a3b;border-radius:8px} table.shots td{vertical-align:top}
+.imgrow figure{margin:0;flex:1}
+.imgrow img{width:100%;border:1px solid #1f2a3b;border-radius:8px}
+figcaption{color:#94a3b8;font-size:9px;margin-top:3px}
+.k{color:#fde68a}
+</style></head><body><div class="c">
+<span class="badge">Biscayne Water</span><span class="badge">ACQ AI · Tue Dec 8, 2026</span><span class="badge">For AG (HSM V3 #197916)</span>
+<h1>ACQ AI teardown of www.biscaynewater.com/vsl-lander</h1>
+<div class="sub">AG asked: "Grok have ACQ analyze our www.biscaynewater.com/vsl-lander". Page rendered live in headless Chrome (desktop 1440x900, iPhone 390x844) and rechecked at 7:40 PM ET, no change. Hero VSL (Doug, 4:50) downloaded from the live page and transcribed. 3 ACQ AI messages in one chat: 1 teardown + 2 follow-ups for exact copy. Copy and structure only. Viktor owns the design. Nothing on the live page was changed.</div>
+
+<div class="cards">
+<div class="card"><div class="num g">8/10</div><div class="lbl">ACQ's page score. "This funnel is already a winner, but it's not 'go all in' yet. It's 'lock in the fundamentals, then slam the gas.'"</div></div>
+<div class="card"><div class="num">&lt;$100</div><div class="lbl">per booked in-home today from this funnel. ~$400 CAC at 50% show and 50% close, vs ~$900 to $1,000 blended CAC</div></div>
+<div class="card"><div class="num y">3 offers</div><div class="lbl">to test against the free water test: $250 "book by Sunday" credit first, then a $49 refundable deposit, then a ZIP risk report</div></div>
+<div class="card"><div class="num r">3:20</div><div class="lbl">where the 2,500x PFAS line sits in the VSL. ACQ: move it into the first 30 seconds</div></div>
+<div class="card"><div class="num r">30+</div><div class="lbl">booked visits ACQ wants before we trust the numbers (1 booking so far today)</div></div>
+</div>
+
+<h2>1. TL;DR</h2>
+<ol>
+<li><b>ACQ's verdict:</b> winner, 8/10, clear path to 9/10 once we fix CTA clarity, offer framing and mobile. The numbers justify scaling hard, but one day of data is not "all in". Ramp in steps and watch the 7 day cost per booked visit and CAC.</li>
+<li><b>Offer:</b> "Free in-home water test" is "table stakes; everyone in Florida is screaming that." Rename and stack it as the <b>"Floridian Home Water Checkup"</b>: PFAS and metals risk report, hardness and chlorine tests, and a custom South Florida filtration plan, in one visit. Same visit, stronger name.</li>
+<li><b>Biggest copy fix:</b> the VSL ends with "Someone from our team is going to reach out... when you see our call, please pick up." The page lets them book themselves. ACQ: cut it and say "tap the button right below this video and book your free Floridian Home Water Checkup. You pick a day and time."</li>
+<li><b>Mobile:</b> on an iPhone sized screen the tall video pushes the hero button below the fold, and the sticky bottom bar sits over the bottom of the video.</li>
+<li><b>Keep:</b> the 2 step qualifier (ACQ: "good friction, not no friction"), the headline "What's hiding in your tap water?", the line "We come to you. Free visit. No obligation to buy.", the comparison chart, reviews and the 8 customer call clips.</li>
+</ol>
+
+<h2>2. What the page is today (captured live, top to bottom)</h2>
+<table>
+<tr><th style="width:16%">Block</th><th>What's there</th><th style="width:24%">Notes</th></tr>
+<tr><td>Top strip</td><td>"Free in-home water tests" · (305) 846-7352</td><td></td></tr>
+<tr><td>Hero</td><td>Eyebrow "For South Florida homeowners". <b>Headline: "What's hiding in your tap water?"</b> 3 checkmarked pains: hard water and white buildup · tap smells like a swimming pool · forever chemicals in Florida water. Kicker "Watch before you buy a water system". Hero VSL. CTA <b>"Book my free water test →"</b>. Under: "We come to you. Free visit. No obligation to buy." 5.0 ★, 88 Google reviews.</td><td>Desktop: CTA under the video is above the fold. Mobile: it is not (see sections 4 and 8).</td></tr>
+<tr><td>Hero VSL</td><td>Doug, cofounder. <b>4:50 long.</b> Autoplay, <b>muted</b>, loops, "Tap for sound" button. Desktop plays the 16:9 wide edit, phones the 9:16 tall edit (same audio). Burned-in captions are 1 to 3 small words.</td><td>Transcript in the appendix.</td></tr>
+<tr><td>3 simple steps</td><td>01 Book your free water test. 02 Find out what your water needs (hardness and chlorine test, local water report, options in plain English). 03 Enjoy better water throughout your home. + CTA</td><td></td></tr>
+<tr><td>Us vs the others</td><td>"Meet the Floridian™. The first whole-home filtration designed for South Florida's water chemistry." Product photo + chart: Floridian Pro vs most competitors across chlorine, hardness, chloramine, 5 PFAS, 6 heavy metals, 7-stage RO. Fine print: PFAS Guard certified by IAPMO R&amp;T to NSF/ANSI 53. + CTA</td><td></td></tr>
+<tr><td>Real Google reviews</td><td>"They had the same questions you do." 3 swipe rows of 4 reviews: the difference at home · the visit · the installation. "Read all 88 reviews on Google →"</td><td></td></tr>
+<tr><td>Unscripted</td><td>"We called to ask: 'How's the water?'" 8 customer call video clips (eczema, $8k quote, not a luxury, could have gone cheaper, finally feel clean, etc.)</td><td></td></tr>
+<tr><td>Final CTA</td><td>"Ready to see what's in your water?" + CTA + "We come to you. Free visit. No obligation to buy."</td><td></td></tr>
+<tr><td>Booking popup</td><td>"See if your home qualifies". <b>Step 1 of 2:</b> first name, mobile phone, email, SMS consent. <b>Step 2:</b> 6 questions (own a single-family home, ZIP, when to install, what bugs you, all decision makers at the visit, city or well). Then "You're a fit. Pick your visit time." with the in-home Calendly embedded (name and email are prefilled into Calendly). Not qualified: "We'll text you the water report for your area."</td><td>Booked screen is text only: "You're booked... Check your email for the confirmation."</td></tr>
+</table>
+
+<h3>Hero VSL, minute by minute</h3>
+<table>
+<tr><th style="width:12%">Time</th><th>What Doug says</th><th style="width:30%">ACQ view</th></tr>
+<tr><td>0:00 to 0:20</td><td>Hook: "Quick question, how many times have you cleaned your shower glass only to see that crusty white film come right back?" Pool smell, label reading parents, "when was the last time you checked what contaminants are coming through every faucet?"</td><td>Keep the shower glass line as the opener.</td></tr>
+<tr><td>0:20 to 1:00</td><td>Homeowners tired of scrubbing, bottled water from Publix, fridge and shower filters that don't fix it.</td><td>ACQ's new open replaces most of this with the founder intro and the 2,500x line.</td></tr>
+<tr><td>1:04 to 2:05</td><td>The invisible stuff: PFAS, arsenic, lead. "You need to know what the testing actually says." Thousands spent on tanks not certified for what you fear.</td><td></td></tr>
+<tr><td>2:07</td><td>Doug introduces himself as founder.</td><td>ACQ moves the founder intro to 0:08.</td></tr>
+<tr><td>2:35 to 3:20</td><td>Floridian mechanism: catalytic carbon, softener, Metals Guard, PFAS Guard (NSF 53, up to 99.82% reduction).</td><td>Mid roll CTA goes right after this.</td></tr>
+<tr><td>3:20 to 3:29</td><td><b>"One of those types of PFAS was found at over 2,500 times what health scientists recommend in Miami's water supply."</b> On screen card: PFHxS, 2,575x.</td><td>Move to the first 30 seconds.</td></tr>
+<tr><td>3:30 to 3:48</td><td>Other companies sell a basic system, "the exact same system they would sell in somewhere like Bentonville, Arkansas." 7 stage RO with remineralization.</td><td>Keep the Bentonville line; ACQ reuses it in the new close.</td></tr>
+<tr><td>4:07 to 4:48</td><td><b>Close: "Someone from our team is going to reach out..." "if an in-home visit is the right next step..." "when you see our call, please pick up or just use the link below to schedule your own visit."</b></td><td>Cut. Replace with "you pick a time, we show up."</td></tr>
+</table>
+<div class="small">The VSL never says price, financing, warranty, guarantee, reviews, or shows a customer.</div>
+
+
+<h2>3. ACQ's verdict, by area</h2>
+<table>
+<tr><th style="width:16%">Area</th><th>ACQ AI says</th></tr>
+<tr><td>Overall</td><td>"This funnel is already a winner, but it's not 'go all in' yet. It's 'lock in the fundamentals, then slam the gas.'" Page 8/10, path to 9/10.</td></tr>
+<tr><td>Offer strength</td><td>"'Free in-home water test' is table stakes; everyone in Florida is screaming that." Name it <b>"Floridian Home Water Checkup"</b>. Promise line: "Free in-home Floridian Home Water Checkup: PFAS &amp; metals risk report, hardness &amp; chlorine tests, and a custom South Florida filtration plan built around your tap water." Subline: "We bring the tests, you get the results, options, and prices in one visit. No obligation."</td></tr>
+<tr><td>Headline</td><td>Kept "What's hiding in your tap water?" in the hero it wants tested first (Hero A), and added a specific local subheadline.</td></tr>
+<tr><td>VSL</td><td>"Length 4:50 is fine. Muted autoplay with captions is fine. The problem is the hook and the soft 'someone will reach out' close." Move 2,500x into the first sentence, add a mid roll CTA.</td></tr>
+<tr><td>Proof</td><td>"Very good base": Google stars, review carousels, raw unscripted clips, comparison chart. Missing: a guarantee and warranty block, hard numbers (homes treated), one before/after case.</td></tr>
+<tr><td>Booking friction</td><td>"Two step with qualification is correct for in home high ticket; you need good friction, not no friction." Keep both steps. Make sure contact info carries to Calendly (it does: name and email are prefilled).</td></tr>
+<tr><td>Mobile</td><td>"The video pushes the hero CTA below the fold and the sticky bar clips the bottom of the video. That's stealing money."</td></tr>
+<tr><td>Scale</td><td>"Economically, yes... But one day of data is not 'all in.'" Ramp 30 to 50% every 3 to 4 days.</td></tr>
+</table>
+
+<h2>4. Top fixes, ranked by impact (ACQ's order, checked against the live page)</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:24%">Fix</th><th>Why (ACQ)</th><th style="width:22%">Who / effort</th></tr>
+<tr><td>1</td><td><b>Rewrite the VSL close</b> and make every CTA say "book your time now."</td><td>The video tells people to wait for a call on a page where they book themselves. ACQ: good CTAs say what to do, how, when, what they get, what happens next.</td><td>Doug pickup, ~40 sec. Edit only.</td></tr>
+<tr><td>2</td><td><b>Rename the front end offer "Floridian Home Water Checkup"</b> and use it on the hero, steps, VSL and booking popup.</td><td>"Free water test" is what every competitor says. A named, outcome driven offer raises the dream outcome and the perceived likelihood.</td><td>Copy only.</td></tr>
+<tr><td>3</td><td><b>Move the 2,500x PFAS line into the first 30 seconds</b> of the VSL, with the on screen card, and add a static top overlay for muted viewers.</td><td>The strongest fact sits at 3:20. Most muted cold viewers never get there.</td><td>Doug pickup for the open.</td></tr>
+<tr><td>4</td><td><b>Mobile hero:</b> get the CTA above the fold and stop the sticky bar covering the video.</td><td>The button is the only action on the page and it is off screen on a phone.</td><td>Layout. Viktor.</td></tr>
+<tr><td>5</td><td><b>Add one proof + guarantee block</b> (5.0 / 88 reviews, NSF/ANSI 53 certification, warranty, licensed plumbers).</td><td>Lots of proof, raw proof and third party proof, in one tight block near a CTA.</td><td>Copy. Guarantee is a draft for owner approval.</td></tr>
+<tr><td>6</td><td><b>Booking popup:</b> rename steps around the checkup ("Start your free Floridian Home Water Checkup"), button "See my visit times →". Give "just researching" a lighter path (report + nurture) instead of a dead end.</td><td>Clearer next step; keeps leads that aren't ready.</td><td>Copy only.</td></tr>
+<tr><td>7</td><td><b>Muted captions:</b> 3 to 5 word captions, bigger, held long enough to read.</td><td>Today 1 to 3 small words.</td><td>Edit only.</td></tr>
+</table>
+<div class="small">ACQ listed 5 items in its "before scaling" order: VSL close and CTAs, offer rename, mobile, booking UX, proof/guarantee block. Items 3 and 7 come from its VSL section and follow up 2.</div>
+
+<h2>5. Exact copy rewrites (ACQ follow up 1 and 2, word for word)</h2>
+<h3>Hero: ACQ says test Hero A first ("strongest combination of local fear + clear next step"), then B and C</h3>
+<table class="lay heros"><tr><td><div class="copy"><div class="lab">Now (live page)</div><div class="new"><b>Eyebrow:</b> For South Florida homeowners<br><br><b><b>Headline</b>:</b> What's hiding in your tap water?<br><br><b>Subheadline:</b> (none; 3 pain bullets)<br><br><b>Bullets:</b> Tired of hard water and white buildup on every faucet? / Does your tap smell like a swimming pool? / Worried about forever chemicals in Florida water?<br><br><b>Kicker over video:</b> Watch before you buy a water system<br><br><b><b>CTA button</b>:</b> Book my free water test →<br><br><b>Under CTA:</b> We come to you. Free visit. No obligation to buy.<br><br></div></div></td><td><div class="copy"><div class="lab">Hero A (ACQ: test first)</div><div class="new"><b>Eyebrow:</b> For South Florida homeowners<br><br><b><b>Headline</b>:</b> <b>What's hiding in your tap water?</b><br><br><b>Subheadline:</b> Miami Dade, Broward and Palm Beach water has tested for "forever chemicals," metals and hard water. See exactly what's coming out of your taps before you spend thousands on a system.<br><br><b>Bullets:</b> Tired of hard water and white buildup on every faucet and shower door? / Does your tap or shower smell like a swimming pool? / Worried about forever chemicals and metals in Florida water?<br><br><b>Kicker over video:</b> Watch this before you buy a water system<br><br><b><b>CTA button</b>:</b> <b>Book my free Floridian Home Water&nbsp;Checkup&nbsp;→</b><br><br><b>Under CTA:</b> We come to you. Free visit. No obligation to buy.<br><br></div></div></td><td><div class="copy"><div class="lab">Hero B</div><div class="new"><b>Eyebrow:</b> Free Floridian Home Water Checkup<br><br><b><b>Headline</b>:</b> <b>What's hiding in your tap water?</b><br><br><b>Subheadline:</b> We test your home's hardness and chlorine, pull your local water report, and show you exactly which filtration options fit South Florida water chemistry.<br><br><b>Bullets:</b> See your real hardness and chlorine levels tested at your kitchen sink / Find out if PFAS and metals are a concern where you live / Get clear options and prices in plain English, in one visit<br><br><b>Kicker over video:</b> Watch before you buy a water system<br><br><b><b>CTA button</b>:</b> <b>Book my free water checkup →</b><br><br><b>Under CTA:</b> We come to you. Free visit. No obligation to buy.<br><br></div></div></td><td><div class="copy"><div class="lab">Hero C</div><div class="new"><b>Eyebrow:</b> Miami Dade • Broward • Palm Beach<br><br><b><b>Headline</b>:</b> <b>Is South Florida water ruining your skin, fixtures and peace of mind?</b><br><br><b>Subheadline:</b> Get a free Floridian Home Water Checkup: in home tests, your local water report, and a custom whole home plan built around your tap water.<br><br><b>Bullets:</b> Cut scrubbing: reduce white spots, scale and crusty glass / Stop guessing: understand what's actually in your water report / Feel the difference: softer water for skin, hair and better tasting drinking water<br><br><b>Kicker over video:</b> Watch before you buy a water system<br><br><b><b>CTA button</b>:</b> <b>Book my free Floridian checkup →</b><br><br><b>Under CTA:</b> We come to you. Free visit. No obligation to buy.<br><br></div></div></td></tr></table>
+<div class="note"><b>Button length:</b> "Book my free Floridian Home Water Checkup →" is long for a phone button. ACQ's own answer 1 used the shorter "Book my free Floridian Checkup →". Viktor should check it fits on one line on mobile. ACQ also wrote the bottom CTA button as "BOOK MY FREE WATER TEST →" while the hero says checkup; pick one name for every button.</div>
+
+<table class="lay"><tr><td>
+
+<div class="copy"><div class="lab">3 simple steps, reframed</div>
+<div class="new"><b>Better water starts with a free Floridian Home Water Checkup</b><br>
+1. <b>Book your free home water checkup.</b> Pick a day and time that works for you and we'll come to your home in Miami Dade, Broward or Palm Beach.<br>
+2. <b>See exactly what your water needs.</b> We test your hardness and chlorine at the tap, review your local water report, and explain your options in plain English.<br>
+3. <b>Choose your plan and let us handle the install.</b> If it makes sense, you pick the system that fits your home and budget. Our licensed plumbers install it and you start enjoying better water throughout your home.<br>
+CTA: <b>Book my free Floridian checkup →</b></div></div></td><td>
+<div class="copy"><div class="lab">Bottom CTA section</div>
+<div class="new"><b>Ready to see what's hiding in your tap water?</b><br>Get your free Floridian Home Water Checkup this week.<br>Button: Book my free water test →<br>We come to you. Free visit. No obligation to buy.</div></div>
+</td></tr></table>
+<table class="lay"><tr><td>
+
+<div class="copy"><div class="lab">Proof + guarantee block</div>
+<div class="new"><b>Why South Florida homeowners trust Biscayne Water</b><br>
+• 5.0 stars with 88 Google reviews from local South Florida homeowners<br>
+• PFAS Guard independently certified by IAPMO R&amp;T to NSF/ANSI 53 for key "forever chemical" reduction<br>
+• Up to 15 year warranty on tanks and control valves for long term peace of mind<br>
+• Licensed master plumbers handle your installation from start to finish<br>
+• <i>Draft guarantee for owner approval:</i> "Clean water guarantee: if your hardness and chlorine levels don't drop after we install and test your system, we'll remove it and refund you."</div></div></td><td>
+
+<div class="copy"><div class="lab">Booking popup</div>
+<div class="new">Top headline (same): <b>See if your home qualifies</b><br>
+Step 1 sub headline: <b>Start your free Floridian Home Water Checkup</b><br>
+Step 1 button: <b>Next: 6 quick questions →</b><br>
+Step 2 sub headline: <b>Answer 6 quick questions about your home</b><br>
+Step 2 button (to Calendly): <b>See my visit times →</b><br>
+Calendly header: <b>Pick your Floridian Home Water Checkup time.</b></div></div>
+</td></tr></table>
+
+<h2>6. VSL script rewrites (ACQ follow up 2, word for word)</h2>
+<table class="lay"><tr><td>
+<div class="copy"><div class="lab">New opening, 0:00 to 0:40</div>
+<div class="new"><b>0:00 to 0:07</b> "Quick question… how many times have you cleaned your shower glass only to see that crusty white film come right back?"<br><br>
+<b>0:08 to 0:18</b> "I'm Doug from Biscayne Water, and if you live in Miami Dade, Broward or Palm Beach, that white buildup is only part of the story."<br><br>
+<b>0:19 to 0:30</b> "One of the 'forever chemicals' in Miami's tap water was found at over 2,500 times what health scientists recommend. Two thousand, five hundred times. And that's coming through every faucet in your home."<br><br>
+<b>0:31 to 0:40</b> "So in the next few minutes, I'm going to show you what's actually hiding in your tap water, why most systems sold down here don't fix it, and how our Floridian system is built specifically for South Florida water."<br><br>
+<span class="small">Then continue into the current "invisible stuff / PFAS, arsenic, lead" section.</span></div></div></td><td>
+<div class="copy"><div class="lab">New close, last 30 to 40 seconds (replaces "someone will reach out")</div>
+<div class="new"><b>4:05 to 4:15</b> "So if you've got crusty glass, chlorine smell, or you're just wondering what's in your family's water, here's what to do next."<br><br>
+<b>4:16 to 4:28</b> "Tap the button right below this video and book your free Floridian Home Water Checkup. You pick a day and time that works for you."<br><br>
+<b>4:29 to 4:40</b> "We'll come to your home, test your hardness and chlorine right at the tap, pull your local water report, and walk you through the exact options that fit South Florida water."<br><br>
+<b>4:41 to 4:50</b> "Every other company will happily sell you the exact same system they would sell in Bentonville, Arkansas. We won't. We design around your home and your water. Tap the button, book your free checkup, and we'll see you soon."</div></div>
+</td></tr></table>
+<table class="lay"><tr><td>
+<div class="copy"><div class="lab">Mid roll CTA (after the Floridian stages, ~3:20)</div>
+<div class="new">"By the way, if you already know you want answers for your home, you don't have to wait. Tap the button below, book your free Floridian Home Water Checkup, and we'll come test your water this week."</div></div></td><td>
+<div class="copy"><div class="lab">Muted viewers: on screen text</div>
+<div class="new">Static top overlay, first 5 to 7 seconds: <b>"South Florida water tested 2,500x health guidelines for some 'forever chemicals'."</b><br>
+Then big captions, 3 to 5 words each: "Sick of crusty glass?" · "Chlorine smell in your shower?" · "PFAS, arsenic, metals?" · "Most systems aren't certified" · "Built for Miami water" · "Free home water checkup" · "Tap to book your visit"</div></div>
+</td></tr></table>
+<div class="note"><b>Check before recording:</b> in the new close ACQ writes "Every other company will happily sell you the exact same system they would sell in Bentonville, Arkansas." The live VSL says "every other company is selling you a basic system... the exact same system they would sell in somewhere like Bentonville, Arkansas." Keep the meaning, don't name any brand. The 2,500x line should stay tied to one PFAS in Miami's supply (the on screen card shows PFHxS, 2,575x), not "South Florida water" in general.</div>
+
+<h2>7. Front end offer: is the free water test enough?</h2>
+<p>ACQ: no, not as a name. It is table stakes. Keep the visit free, rename it, and test stacked versions against it.</p>
+<table>
+<tr><th style="width:6%">Order</th><th style="width:26%">Offer</th><th>Exact line (ACQ)</th><th style="width:24%">ACQ note</th></tr>
+<tr><td><b>Control</b></td><td>Free Floridian Home Water Checkup</td><td>"Free in-home Floridian Home Water Checkup: PFAS &amp; metals risk report, hardness &amp; chlorine tests, and a custom South Florida filtration plan built around your tap water."</td><td>Rename of the current free test. No ops change.</td></tr>
+<tr><td><b>Test 1st</b></td><td>"Book this week" $250 install credit</td><td>"Book your free Floridian Home Water Checkup by Sunday and get a $250 credit toward any Floridian system if you decide to move forward."</td><td>Keeps the visit free, adds urgency, only costs us if they buy. <b>Owner approval needed: new price concession.</b></td></tr>
+<tr><td>Test 2nd</td><td>$49 fully refundable deposit</td><td>"Lock in your Floridian Home Water Checkup with a $49 fully refundable deposit. We credit it toward any system you choose or hand it back at the visit if you decide not to move forward."</td><td>Only if no shows become painful. Trades volume for show rate.</td></tr>
+<tr><td>Test last</td><td>PFAS &amp; metals ZIP report + visit</td><td>"Get a free PFAS &amp; metals risk report for your ZIP code plus an in home Floridian Home Water Checkup so you can see exactly what your family is drinking."</td><td>More info product style, for colder traffic.</td></tr>
+</table>
+
+
+<h2>8. Screenshots (live, Dec 8 ~7:30 PM ET)</h2>
+<table class="lay shots"><tr>
+<td style="width:50%"><img src="desktop_fold.jpg"><figcaption>Desktop 1440x900, first screen. Hero CTA is above the fold.</figcaption></td>
+<td style="width:25%"><img src="mobile_fold.jpg" style="max-height:4.3in;width:auto;max-width:100%"><figcaption>iPhone 390x844, first screen. Sticky bar covers the bottom of the video; hero CTA is below the fold.</figcaption></td>
+<td style="width:25%"><img src="mobile_form.jpg" style="max-height:4.3in;width:auto;max-width:100%"><figcaption>Booking popup, step 1 of 2 (mobile).</figcaption></td>
+</tr></table>
+<figure style="margin:8px 0"><img src="desktop_full_slices.jpg" style="width:100%;border:1px solid #1f2a3b;border-radius:8px"><figcaption>Desktop full page, top to bottom, cut into 4 columns.</figcaption></figure>
+<figure style="margin:8px 0"><img src="mobile_full_slices.jpg" style="width:100%;border:1px solid #1f2a3b;border-radius:8px"><figcaption>Mobile full page, top to bottom, cut into 6 columns. The pink bar repeated across the slices is the fixed sticky CTA drawn at each capture point.</figcaption></figure>
+
+
+<h2>9. Do the numbers justify going all in? ACQ's scale plan</h2>
+<div class="box"><b>ACQ:</b> "Economically, yes. A ~$400 CAC on a $5–7k ticket with ~38% gross margin is phenomenal. Even if CAC triples as you scale, you're still printing money. But one day of data is not 'all in.'" Ramp spend 30 to 50% every 3 to 4 days, not 5x overnight.</div>
+<table>
+<tr><th>Week</th><th>Daily budget (ACQ)</th><th>Goal</th><th>Move up only if</th></tr>
+<tr><td><b>Week 1</b> stabilize</td><td>Days 1 to 7: <b>$100/day</b></td><td>10 to 15 booked visits; cost per booked under $200</td><td>End of week: cost per booked &lt; $150 and ≥ 10 bookings → week 2</td></tr>
+<tr><td><b>Week 2</b> first step up</td><td>Days 8 to 10: <b>$150/day</b><br>Days 11 to 14: <b>$200/day</b></td><td>Another 10 to 15 bookings</td><td>7 day cost per booked ≤ $200 and CAC estimate ≤ $700; otherwise stay at $150 and fix creative/page</td></tr>
+<tr><td><b>Week 3</b> controlled push</td><td>Days 15 to 17: <b>$250/day</b><br>Days 18 to 21: <b>$300/day</b></td><td>Reach 40 to 50+ bookings</td><td>Last 14 days cost per booked ≤ $200, show ≥ 40%, close ≥ 40%, install capacity OK. If cost per booked is $200 to $250, hold at $250 and work creative and follow up</td></tr>
+<tr><td>After</td><td>+25 to 50% steps</td><td></td><td>40 to 50+ bookings and 14 day CAC still below blended ($900 to $1,000)</td></tr>
+</table>
+<table>
+<tr><th>Guardrail (7 day rolling, this funnel only)</th><th>Keep scaling if</th><th>If broken for a full 7 days</th></tr>
+<tr><td>Cost per booked in home</td><td>≤ $200</td><td>Hold or cut, fix</td></tr>
+<tr><td>Show rate (shown / booked)</td><td>≥ 40%</td><td>Tighten qualification, or test the $49 refundable deposit</td></tr>
+<tr><td>Close rate (sold / shown)</td><td>≥ 40%</td><td>Hold</td></tr>
+<tr><td>CAC (spend / sales)</td><td>≤ $700</td><td>Hold or cut, fix</td></tr>
+<tr><td>Install capacity</td><td>ACQ assumed ~15 installs/week</td><td>Throttle ads when scheduled visits would pass crew capacity</td></tr>
+</table>
+<div class="small">Data needed to trust it: minimum 30 booked in home visits from this funnel, better 50+. ACQ assumed we spend about $100/day now; we only know today produced 1 booking for just under $100.</div>
+
+<h2>10. What we checked that ACQ didn't see, and claims to verify</h2>
+<table>
+<tr><th style="width:30%">Point</th><th>Check</th></tr>
+<tr><td>Mobile sticky bar</td><td>Confirmed on a 390x844 viewport: at the top of the page the sticky "Book my free water test" bar is on and covers the bottom of the tall video, and the hero button is below the fold. (In the full page capture the sticky bar is repeated mid page; that is a screenshot artifact.)</td></tr>
+<tr><td>Calendly prefill</td><td>The page code passes name and email into the Calendly embed, so ACQ's "never ask them to retype" is already handled for those two. Phone is not passed.</td></tr>
+<tr><td>"38% gross margin" and "~15 installs/week"</td><td>ACQ brought these up; we did not give them in the question. They likely come from Steven's ACQ portal profile. Check against the Dec 8 margins report before using them.</td></tr>
+<tr><td>Warranty wording</td><td>ACQ wrote "Up to 15 year warranty on tanks and control valves." Steven's rule is to say "extended 15 year warranty", never "lifetime". Use Steven's wording.</td></tr>
+<tr><td>Guarantee draft</td><td>ACQ's "Clean water guarantee" is new copy. Owners approve before anything goes live.</td></tr>
+<tr><td>$250 credit / $49 deposit</td><td>New offers that change price or add a payment step. Owner approval needed.</td></tr>
+<tr><td>Earlier Hormozi VSL notes (/workspace/bw-reports/hormozi-vsl-dec8)</td><td>Same direction: rescript the first 60 to 180 seconds, move 2,500x up, change the end CTA from "someone will reach out" to "book your free water test below", add a mid roll CTA, keep the qualifier. ACQ adds the offer rename and the budget ramp.</td></tr>
+<tr><td>Page changes</td><td>AG posted in HSM tonight that he is "making a big change" going live around 8:20 PM ET. It is not clear if that touches this page. This teardown covers the page as captured at 7:30 PM ET, rechecked unchanged at 7:40 PM ET. AG also asked whether to put a real photo of the Floridian on the funnel (#197926); the page already shows a Floridian Pro product photo in the "Meet the Floridian" section.</td></tr>
+</table>
+
+<h2>11. Where ACQ lines up with Halbert and Ogilvy (our ad copy standard)</h2>
+<table>
+<tr><th style="width:30%">ACQ idea</th><th>Halbert / Ogilvy principle</th><th style="width:14%">Match</th></tr>
+<tr><td>Keep "What's hiding in your tap water?", add a local specific subheadline (Miami Dade, Broward, Palm Beach)</td><td>Ogilvy: headlines carry the ad; localize, use news, keep it simple (HCATS #25 to 31). Halbert: specifics make it believable.</td><td><span class="tag t-ok">Match</span></td></tr>
+<tr><td>Move the 2,500x PFAS fact to the first 30 seconds</td><td>Halbert: interest comes from facts; exact details build believability (BL Ch. 16, 23). Ogilvy: give facts, not adjectives.</td><td><span class="tag t-ok">Match</span></td></tr>
+<tr><td>Cut "someone will reach out"; "you pick a time, we show up"</td><td>Halbert: close hard and clear, say exactly what to do, how, and why now (BL Ch. 16).</td><td><span class="tag t-ok">Match</span></td></tr>
+<tr><td>Named offer "Floridian Home Water Checkup" that stacks report + tests + plan</td><td>Halbert: the proposition is "the heart and soul" (BL Ch. 21). Ogilvy: one large, unique promise (HCATS #2).</td><td><span class="tag t-ok">Match</span></td></tr>
+<tr><td>"Book by Sunday, $250 credit"</td><td>Halbert: every deal needs a believable reason why. The line has a deadline but no reason why. Add a true reason if used.</td><td><span class="tag t-unk">Partial</span></td></tr>
+<tr><td>One proof + guarantee block near a CTA</td><td>Ogilvy: credible testimonials (Conf ch. 6). Risk reversal is checklist item 9.</td><td><span class="tag t-ok">Match</span></td></tr>
+<tr><td>Static top overlay + bigger captions for muted viewers</td><td>Ogilvy: pictures and captions sell; every caption is a mini ad (HCATS #33 to 37). Video: promise in first 5 seconds, captions.</td><td><span class="tag t-ok">Match</span></td></tr>
+<tr><td>Hero C: "Is South Florida water ruining your skin, fixtures and peace of mind?"</td><td>Ogilvy warns against negatives in headlines (HCATS #25 to 31). Skin claims need care. ACQ ranked it last.</td><td><span class="tag t-unk">Weak</span></td></tr>
+<tr><td>"Bentonville, Arkansas" contrast</td><td>Ogilvy: don't name competitors; category contrast is fine. This names a place, not a brand, so it is OK. Never strip it (owner rule).</td><td><span class="tag t-ok">Match</span></td></tr>
+<tr><td>Test A, then B, C; ramp budget in steps</td><td>Halbert: test small, then roll out (BL Ch. 22). Ogilvy: split run headlines, repeat winners.</td><td><span class="tag t-ok">Match</span></td></tr>
+</table>
+
+<h2 class="pb">Appendix A. ACQ AI raw answer 1 (full teardown)</h2>
+<pre class="raw">I’ll give it to you straight: this funnel is already a winner, but it’s not “go all in” yet. It’s “lock in the fundamentals, then slam the gas.”
+
+I’ll go question by question.
+
+Verdict / score
+For cold paid, sub‑$100 per booked in‑home on day one is absurdly good. At a 50% show and 50% close, ~$400 CAC vs your $5–7k ticket and 38% gross margin is fantastic. I’d score the page an 8/10 now with a clear path to 9/10 once we fix CTA clarity, offer framing, and mobile. 
+$100M Money Models, Page 27
+
+Offer strength
+“Free in-home water test” is table stakes; everyone in Florida is screaming that. (usawatercompany.com) You need to turn it into a named, outcome‑driven attraction offer. 
+$100M Money Models, Page 27
+
+Use this as the front-end offer (one offer, stacked value):
+
+Name: “Floridian Home Water Checkup”
+Promise line: “Free in‑home Floridian Home Water Checkup: PFAS &amp; metals risk report, hardness &amp; chlorine tests, and a custom South Florida filtration plan built around your tap water.”
+Subline under CTAs: “We bring the tests, you get the results, options, and prices in one visit. No obligation.”
+
+That upgrades the dream outcome and perceived likelihood without changing your ops. 
+$100M Offers, Page 97
+
+Headline &amp; hero – 3 exact rewrites
+
+Use your eyebrow and then test these:
+
+Eyebrow: “For South Florida homeowners”
+Headline: “South Florida water tested over 2,500x health guidelines. What’s coming out of your taps?”
+
+Eyebrow: “Miami‑Dade, Broward &amp; Palm Beach”
+Headline: “Tired of white spots, chlorine smell, and ‘forever chemicals’ in your shower?”
+
+Eyebrow: “Free in‑home Floridian Home Water Checkup”
+Headline: “See exactly what’s hiding in your tap water before you spend thousands on a system.”
+
+CTA right under the hero on both desktop and mobile: “Book my free Floridian Checkup →”.
+
+VSL structure – hook, placement, close
+
+Length 4:50 is fine. Muted autoplay with captions is fine. The problem is the hook and the soft “someone will reach out” close. Good CTAs tell what to do, how, when, what they get, and what happens next. 
+$100M Playbook GOATed Ads, Page 24
+,[ $100M Playbook GOATed Ads, Page 25]
+
+New opening line (first 5 seconds):
+“Miami’s tap water tested at over 2,500 times what health scientists recommend for some ‘forever chemicals.’ I’m going to show you what that means for your shower glass, your kids’ skin, and what to do about it.”
+
+Move the 2,500x stat into that first sentence with the visual card.
+
+New closing block (last 20–25 seconds):
+“Here’s what to do next: tap the button right below this video and book your free Floridian Home Water Checkup. Pick a day and time that works for you. A licensed water tech will come to your home this week, run the hardness and chlorine tests in front of you, pull your South Florida water report, and lay out your options with exact prices. If it makes sense, you can move forward. If it doesn’t, you keep the report and the results and pay nothing.”
+
+No “someone will reach out.” It’s “you pick a time, we show up, here’s what happens.”
+
+Proof
+
+You have: Google stars, carousels, raw “unscripted” clips, plus your comparison chart. That’s a very good base and hits “lots of proof,” “raw,” and “third‑party verification.” 
+$100M Playbook Proof Checklist, Page 31
+
+What’s missing on the page (but you already have in the business):
+
+Explicit clean‑water guarantee and warranties summarized in one block. 
+$100M Offers, Page 124
+Hard numbers: “Over X South Florida homes treated,” “PFAS Guard independently certified to NSF/ANSI 53…” (you already mention this, pull it out big).
+One “from/to” mini case study: e.g. “Before: 18 grains hardness, strong chlorine smell. After Floridian Pro: 0 grains, chlorine below detection.”
+CTA &amp; booking friction
+
+Two‑step with qualification is correct for in‑home high‑ticket; you need good friction, not no friction. 
+$100M Playbook Lead Nurture, Page 27
+,[searchNotes a2514c2041ad4c5bed534dce9ccefd3095ec0234c3671316f67713021a96372e, Page 5]
+
+Keep:
+
+Step 1: name, mobile, email, SMS consent.
+Step 2: owner status, ZIP, timing, what bugs them, decision‑makers, city vs well.
+
+Fix:
+
+Make sure contact info auto‑carries to Calendly; never ask them to retype anything. 
+$100M Playbook Lead Nurture, Page 17
+Change step‑2 headline to “60‑second quiz to see if your home qualifies for a Floridian system.”
+On “just researching,” don’t fully dead‑end; give them a lighter path (PDF + nurture) but keep the main scheduler for “this week / 30 days / 1‑3 months.”
+Mobile
+
+Right now the video pushes the hero CTA below the fold and the sticky bar clips the bottom of the video. That’s stealing money.
+
+Fixes:
+
+On mobile, crop the hero video shorter and force the primary CTA button to be visible without scrolling.
+Move the sticky bar so it starts just below the video frame, not over it.
+Make sure the “3 steps” section shows at least step 1 above the fold on first scroll.
+What to fix before scaling, in order
+VSL close and page CTAs: crystal‑clear “book your time now,” not “someone will reach out.”
+Reframe front‑end as “Floridian Home Water Checkup” and integrate that language across hero, steps, VSL, and booking.
+Mobile layout: above‑the‑fold CTA and no overlap.
+Booking UX: no duplicated fields, clear “qualify in 60 seconds,” keep BANT‑style questions only. 
+$100M Playbook Lead Nurture, Page 45
+Add one tight proof/guarantee block summarizing warranties and the clean‑water guarantee. 
+$100M Offers, Page 135
+Do the numbers justify “all in”? How to scale
+
+Economically, yes. A ~$400 CAC on a $5–7k ticket with ~38% gross margin is phenomenal. Even if CAC triples as you scale, you’re still printing money. 
+$100M Money Models, Page 49
+
+But one day of data is not “all in.” Here’s how to go hard safely:
+
+Step 1: Keep this as your primary test funnel and ramp spend by 30–50% every 3–4 days, not 5x overnight.
+Step 2: Track 7‑day rolling: cost per booked in‑home, show rate, close rate, and CAC from this funnel specifically.
+Guardrails to pause/adjust:
+If 7‑day CAC on this funnel &gt; $800, troubleshoot before scaling further.
+If show rate &lt; 40%, tighten qualification or switch “free” to a low‑deposit, refunded‑on‑arrival checkup (tested later if no‑shows become a real cost). 
+$100M Money Models, Page 49
+Capacity: you can handle ~15 installs/week; throttle ads when scheduled visits would consistently exceed that with your current crew.
+
+Next move for tomorrow: rewrite the VSL close + hero copy, fix the mobile hero so the CTA is above the fold, and relaunch with “Floridian Home Water Checkup” language unified across ads, VSL, and page. Then start walking the budget up while watching the 7‑day CAC line like a hawk.</pre>
+<h2 class="pb">Appendix B. ACQ AI raw answer 2 (follow up 1: exact page copy)</h2>
+<pre class="raw">Here’s the exact copy. Make Hero A your first test (strongest combination of local fear + clear next step), B and C as follow-up variants. 
+$100M Offers, Page 137
+,
+$100M Money Models, Page 48
+
+1. Hero sections
+HERO A (launch this first)
+
+Eyebrow:
+For South Florida homeowners
+
+Headline:
+What’s hiding in your tap water?
+
+Subheadline:
+Miami‑Dade, Broward and Palm Beach water has tested for “forever chemicals,” metals and hard water. See exactly what’s coming out of your taps before you spend thousands on a system.
+
+Bullets (checkmarked):
+
+Tired of hard water and white buildup on every faucet and shower door?
+Does your tap or shower smell like a swimming pool?
+Worried about forever chemicals and metals in Florida water?
+
+Kicker above video (all caps or small):
+WATCH THIS BEFORE YOU BUY A WATER SYSTEM
+
+Primary CTA button text:
+BOOK MY FREE FLORIDIAN HOME WATER CHECKUP →
+
+Line under CTA:
+We come to you. Free visit. No obligation to buy.
+
+HERO B
+
+Eyebrow:
+Free Floridian Home Water Checkup
+
+Headline:
+What’s hiding in your tap water?
+
+Subheadline:
+We test your home’s hardness and chlorine, pull your local water report, and show you exactly which filtration options fit South Florida water chemistry.
+
+Bullets:
+
+See your real hardness and chlorine levels tested at your kitchen sink
+Find out if PFAS and metals are a concern where you live
+Get clear options and prices in plain English, in one visit
+
+Kicker above video:
+WATCH BEFORE YOU BUY A WATER SYSTEM
+
+Primary CTA button text:
+BOOK MY FREE WATER CHECKUP →
+
+Line under CTA:
+We come to you. Free visit. No obligation to buy.
+
+HERO C
+
+Eyebrow:
+Miami‑Dade • Broward • Palm Beach
+
+Headline:
+Is South Florida water ruining your skin, fixtures and peace of mind?
+
+Subheadline:
+Get a free Floridian Home Water Checkup: in‑home tests, your local water report, and a custom whole‑home plan built around your tap water.
+
+Bullets:
+
+Cut scrubbing: reduce white spots, scale and crusty glass
+Stop guessing: understand what’s actually in your water report
+Feel the difference: softer water for skin, hair and better‑tasting drinking water
+
+Kicker above video:
+WATCH BEFORE YOU BUY A WATER SYSTEM
+
+Primary CTA button text:
+BOOK MY FREE FLORIDIAN CHECKUP →
+
+Line under CTA:
+We come to you. Free visit. No obligation to buy.
+
+2. “3 simple steps” section (reframed)
+
+Section headline:
+Better water starts with a free Floridian Home Water Checkup
+
+Step 1 title + line:
+
+Book your free home water checkup
+Pick a day and time that works for you and we’ll come to your home in Miami‑Dade, Broward or Palm Beach.
+
+Step 2 title + line:
+2. See exactly what your water needs
+We test your hardness and chlorine at the tap, review your local water report, and explain your options in plain English.
+
+Step 3 title + line:
+3. Choose your plan and let us handle the install
+If it makes sense, you pick the system that fits your home and budget. Our licensed plumbers install it and you start enjoying better water throughout your home.
+
+CTA under steps:
+BOOK MY FREE FLORIDIAN CHECKUP →
+
+3. Final CTA section (bottom of page)
+
+Headline:
+Ready to see what’s hiding in your tap water?
+
+Subheadline (optional line above button):
+Get your free Floridian Home Water Checkup this week.
+
+Button text:
+BOOK MY FREE WATER TEST →
+
+Line under button:
+We come to you. Free visit. No obligation to buy.
+
+4. Proof + guarantee block
+
+Section headline:
+Why South Florida homeowners trust Biscayne Water
+
+Bullets (3–5):
+
+5.0 stars with 88 Google reviews from local South Florida homeowners
+PFAS Guard independently certified by IAPMO R&amp;T to NSF/ANSI 53 for key “forever chemical” reduction
+Up to 15‑year warranty on tanks and control valves for long‑term peace of mind
+Licensed master plumbers handle your installation from start to finish
+Draft guarantee for owner approval: “Clean water guarantee: if your hardness and chlorine levels don’t drop after we install and test your system, we’ll remove it and refund you.”
+
+(You can label the last bullet in smaller text as “Guarantee draft for owner approval” if you want legal asterisk space. 
+$100M Offers, Page 135
+,
+$100M Playbook Proof Checklist, Page 21
+)
+
+5. Booking popup copy
+
+Modal top headline (stays the same):
+See if your home qualifies
+
+Step 1 sub‑headline (above fields):
+Start your free Floridian Home Water Checkup
+
+Step 1 button label:
+NEXT: 6 QUICK QUESTIONS →
+
+Step 2 sub‑headline (above questions):
+Answer 6 quick questions about your home
+
+Step 2 button label (to Calendly):
+SEE MY VISIT TIMES →
+
+(Then your Calendly header can say: “Pick your Floridian Home Water Checkup time.” 
+$100M Playbook Lead Nurture, Page 17
+,
+$100M Playbook GOATed Ads, Page 24
+)</pre>
+<h2 class="pb">Appendix C. ACQ AI raw answer 3 (follow up 2: VSL script, offer alternatives, scale plan)</h2>
+<pre class="raw">Going straight to prescriptions.
+
+1. New VSL script: open + close
+
+Use this structure and record it clean. You can splice into the existing middle.
+
+Opening (0:00–0:40)
+
+0:00–0:07
+“Quick question… how many times have you cleaned your shower glass only to see that crusty white film come right back?”
+
+0:08–0:18
+“I’m Doug from Biscayne Water, and if you live in Miami‑Dade, Broward or Palm Beach, that white buildup is only part of the story.”
+
+0:19–0:30
+“One of the ‘forever chemicals’ in Miami’s tap water was found at over 2,500 times what health scientists recommend. Two thousand, five hundred times. And that’s coming through every faucet in your home.”
+
+0:31–0:40
+“So in the next few minutes, I’m going to show you what’s actually hiding in your tap water, why most systems sold down here don’t fix it, and how our Floridian system is built specifically for South Florida water.”
+
+Then continue into your current “invisible stuff / PFAS, arsenic, lead” section.
+
+Closing (last 30–40 seconds)
+
+Cut your current soft “someone will reach out” and drop this in:
+
+4:05–4:15
+“So if you’ve got crusty glass, chlorine smell, or you’re just wondering what’s in your family’s water, here’s what to do next.”
+
+4:16–4:28
+“Tap the button right below this video and book your free Floridian Home Water Checkup. You pick a day and time that works for you.”
+
+4:29–4:40
+“We’ll come to your home, test your hardness and chlorine right at the tap, pull your local water report, and walk you through the exact options that fit South Florida water.”
+
+4:41–4:50
+“Every other company will happily sell you the exact same system they would sell in Bentonville, Arkansas. We won’t. We design around your home and your water. Tap the button, book your free checkup, and we’ll see you soon.”
+
+Mid‑roll CTA
+
+Yes, add one mid‑roll CTA right after you finish explaining the Floridian mechanism (around where you talk through carbon, softener, Metals Guard, PFAS Guard):
+
+Quick 8–10 seconds:
+
+“By the way, if you already know you want answers for your home, you don’t have to wait. Tap the button below, book your free Floridian Home Water Checkup, and we’ll come test your water this week.”
+
+This keeps it from being a single CTA at the end. 
+$100M Playbook GOATed Ads, Page 24
+
+On‑screen text / captions for muted autoplay
+
+Right now 1–3 word captions are too thin. For muted viewers:
+
+Add a static top overlay (first 5–7 seconds):
+“South Florida water tested 2,500x health guidelines for some ‘forever chemicals’.”
+
+Then rotate big, clear captions (3–5 words each), timed to lines:
+
+“Sick of crusty glass?”
+“Chlorine smell in your shower?”
+“PFAS, arsenic, metals?”
+“Most systems aren’t certified”
+“Built for Miami water”
+“Free home water checkup”
+“Tap to book your visit”
+
+Each should sit on screen long enough to be read, not flashing.
+
+2. Front‑end offer alternatives (ranked)
+
+You keep “Free Floridian Home Water Checkup” as control. Test these against it.
+
+Alt 1 – “Book this week” install credit (test this first)
+
+Offer: “Book by Sunday and get $250 toward any Floridian system.”
+
+Line:
+“Book your free Floridian Home Water Checkup by Sunday and get a $250 credit toward any Floridian system if you decide to move forward.”
+
+This keeps the visit free, adds urgency, and only costs you if they buy. Good for juicing near‑term bookings. 
+$100M Money Models, Page 49
+
+Alt 2 – Small, fully refundable deposit
+
+Use this only if no‑shows become painful.
+
+Offer: “$49 fully‑refundable checkup deposit.”
+
+Line:
+“Lock in your Floridian Home Water Checkup with a $49 fully‑refundable deposit. We credit it toward any system you choose or hand it back at the visit if you decide not to move forward.”
+
+This trades some volume for higher show rates. Discount vs free dynamic. 
+$100M Money Models, Page 49
+
+Alt 3 – PFAS &amp; metals ZIP report + visit
+
+Offer: “PFAS &amp; metals risk report by ZIP + in‑home test.”
+
+Line:
+“Get a free PFAS &amp; metals risk report for your ZIP code plus an in‑home Floridian Home Water Checkup so you can see exactly what your family is drinking.”
+
+This is more “info‑product style” for colder traffic; I’d test it last.
+
+Order of testing:
+
+Control: Free Floridian Home Water Checkup
+Alt 1: “Book by Sunday, get $250 credit”
+Alt 2: $49 refundable deposit (if show rates are weak)
+Alt 3: ZIP report combo
+3. Scale plan with numbers
+
+Assume you’re roughly at $100/day now.
+
+Targets &amp; guardrails
+
+Track this funnel separately:
+
+Cost per booked in‑home (CPB)
+Show rate (shown / booked)
+Close rate (sold / shown)
+CAC = ad spend / sales
+
+Guardrails to keep scaling:
+
+7‑day CPB ≤ $200
+Show rate ≥ 40%
+Close rate ≥ 40%
+CAC from this funnel ≤ $700 (still much better than your $900–1,000 blended)
+
+If any metric breaks those for a full 7‑day window, hold or cut and fix instead of scaling.
+
+How much data before you “trust” it
+Minimum: 30 booked in‑home visits from this funnel
+Better: 50+ booked (gives you real show/close data)
+
+You can ramp while you’re collecting, but don’t make huge jumps until you’ve got ~30+.
+
+Week‑by‑week budget ramp
+
+Week 1 (stabilize):
+
+Days 1–7: $100/day
+Goal: get at least 10–15 booked visits and verify CPB under $200 and show rate not awful.
+
+If CPB &lt; $150 by end of week and you have ≥10 bookings, move to Week 2 plan.
+
+Week 2 (first step up):
+
+Days 8–10: $150/day
+Days 11–14: If 7‑day CPB ≤ $200 and CAC estimate ≤ $700, increase to $200/day. Otherwise stay at $150/day and fix creative/page before scaling again.
+
+You should add another 10–15 bookings this week.
+
+Week 3 (aggressive but controlled):
+
+Only if:
+
+Last 14 days CPB ≤ $200
+Show ≥ 40%
+Close ≥ 40%
+You’re not blowing past install capacity
+
+Then:
+
+Days 15–17: $250/day
+Days 18–21: If CPB still ≤ $200 and CAC ≤ $700, push to $300/day. If CPB floats into $200–250, hold at $250/day and work on creatives and follow‑up instead of spending more.
+
+Once you have 40–50+ bookings and the 14‑day rolling CAC still &lt; blended ($900–$1,000), you’ve earned the right to keep walking budget up in 25–50% jumps while watching those same four numbers daily.
+
+This is the boring part most people skip. It’s also how you go from “one fluke great day” to “I can buy customers on command.”</pre>
+<h2 class="pb">Appendix D. Hero VSL transcript (live /vsl-lander, 4:50)</h2>
+<pre class="raw">/vsl-lander hero VSL: Doug (cofounder), 4:50 long. Same audio on desktop (16:9 wide) and mobile (9:16 tall edit). Downloaded live Dec 8 2026 ~7:30 PM ET from /assets/video/lander-vsl/doug1/. Autoplay, MUTED, looped, &quot;Tap for sound&quot; button. Burned-in captions are 1 to 3 small words at a time.
+Transcript: faster-whisper small.en, gaps 0:20-0:30 and 3:03-3:32 re-run with medium.en and checked against burned-in captions.
+
+[0:00] Quick question, how many times have you cleaned your shower glass only to see that crusty white film come right back?
+[0:04] Or you spent money on expensive shampoo and skincare and stepped into a shower that smells like a swimming pool?
+[0:10] And if you have kids, maybe you&#x27;ve become that health-conscious person that reads every single ingredient label. I get it because I&#x27;m the same way.
+[0:15] But when was the last time you checked exactly what contaminants are coming through every faucet in your house?
+[0:20] If you live in South Florida, I want to show you something important about your water, because you may be spending a lot of time and money attempting to solve a problem without ever addressing what&#x27;s coming [out of your tap].
+[~0:28] [We talk to South Florida] homeowners all the time. They&#x27;re tired of scrubbing their bathrooms every week.
+[0:33] They&#x27;re tired of buying bottled water from Publix, which we all know is filled with micro plastics.
+[0:36] They&#x27;re tired of wondering if it&#x27;s their water that&#x27;s making their hair feel dry or leaving their skin uncomfortable.
+[0:42] They try to put a filter on their refrigerator. Maybe a shower filter. Maybe they even start looking into water softeners. And yet, some of those problems keep coming back.
+[0:49] Now, hardness can of course cause mineral buildup and chlorine can certainly affect the smell and taste of your water. But not every skin or hair problem is caused by water.
+[0:58] Filters solve different problems. That&#x27;s the part most people are missing.
+[1:04] Here&#x27;s where things get more serious.
+[1:06] The white spots on your shower glass, you can see those. The chlorine smell, yeah, you notice that every time you take a shower.
+[1:10] But what about the things you can&#x27;t smell, see, or taste? Things like forever chemicals, also known as PFAS. Or what about contaminants like arsenic and lead?
+[1:18] These have been detected in your drinking water supplies. And they&#x27;re associated with serious health concerns.
+[1:22] And unlike hard water, [you] can&#x27;t look at a glass of water and know that they&#x27;re there.
+[1:24] That&#x27;s why I want homeowners to know what&#x27;s actually been measured, not just whether the water looks clear and not just whether it tastes okay. You need to know what the testing actually says.
+[1:33] We started looking closely at South Florida water quality reports. We found something shocking, but one thing we noticed is that different areas face different challenges.
+[1:40] Some homeowners are dealing primarily with hardness and chlorine. Others may have also reported detections of PFAS or heavy metals in their water,
+[1:47] and this is important for you to know because a treatment system that handles things like chlorine and hardness doesn&#x27;t necessarily address everything else.
+[1:52] And this is what most people won&#x27;t tell you. You could spend thousands of dollars on a water treatment system, have a beautiful set of tanks installed in your garage, and still have no idea whether those tanks are actually certified to remove the contaminants that you&#x27;re afraid of.
+[2:05] That&#x27;s exactly the kind of confusion that we wanted to solve.
+[2:07] I&#x27;m Doug, one of the founders of Biscayne Water, and when we started developing our unique approach, we asked a very simple question.
+[2:13] Why is every homeowner being shown the same basic solution when their water reports and concerns can be drastically different?
+[2:17] A lot of conventional systems focus on two things: carbon filtration to address the chlorine smell and taste and softening resin to address the hardness and mineral buildup. Those are useful technologies and we use them too.
+[2:27] But what if you&#x27;re concerned about PFAS? What if your water report detects arsenic? What if you wanted a more complete drinking water solution?
+[2:35] That&#x27;s why we developed the Floridian, a multi-stage water treatment system developed around the exact contaminants that we see across South Florida.
+[2:42] Here&#x27;s what makes our approach different. Instead of expecting one tank to do everything, we use dedicated treatment stages for every different job.
+[2:48] First, catalytic carbon for the chlorine and chloramine. This helps the taste and odor of your water.
+[2:53] Then a water softener that targets the minerals responsible for that white buildup.
+[2:56] And for homes where heavy metals are a concern, we offer a dedicated Metals Guard stage. It&#x27;s a unique media that we use, which reduces arsenic, lead, copper, mercury, and cadmium.
+[3:06] And for the homeowners concerned about forever chemicals, we use a dedicated PFAS Guard, which is built around a filter that is NSF-53 certified, and it reduces five specific PFAS compounds.
+[3:16] And in the manufacturer&#x27;s testing, they reached up to 99.82% reduction.
+[3:20] But here&#x27;s what you should be focused on. One of those types of PFAS was found at over 2,500 times [the] health scientists&#x27; recommendation in Miami&#x27;s water supply.
+[3:28] Can you believe that? 2,500 times.   [on-screen graphic: PFHxS in Miami-Dade water, 2,575x]
+[3:30] And yet, every other company is selling you a basic system that doesn&#x27;t even address this.
+[3:34] And it&#x27;s the exact same system they would sell in somewhere like Bentonville, Arkansas and they&#x27;re attempting to sell it to you.
+[3:39] But your water chemistry is drastically unique, and it takes a local company like us to understand that.
+[3:44] And for the water your family cooks and drinks with, we include a seven-stage reverse osmosis with remineralization.
+[3:49] Now, imagine what that could mean for your home.
+[3:50] Instead of constantly fighting white mineral buildup, you&#x27;ve addressed the hardness that&#x27;s causing it.
+[3:55] Instead of trying to cover up that chlorine taste and odor, you have filtration designed to reduce them.
+[3:59] And when someone asks you about the water in your home, you actually have an answer.
+[4:02] That&#x27;s what I want for homeowners. [Less] frustration, less guessing, and more confidence in the decisions they&#x27;re making for their home and family.
+[4:07] So here&#x27;s what happens next. Someone from our team is going to reach out. We&#x27;ll ask you a few questions about your home, what you&#x27;ve noticed with your water, and what concerns you the most.
+[4:13] Then, if an in-home visit is the right next step, we&#x27;ll arrange to test your water, review the available water reports for your area, and show you the best treatment options.
+[4:22] And if you&#x27;re ready to move straight to an in-home consultation right now, feel free to go ahead and click the button just below this video and we&#x27;ll get you all set up.
+[4:29] Either way, we will thoroughly explain the equipment, the installation, the maintenance, and what each tank is designed to remove.
+[4:36] You don&#x27;t have to figure this out all by yourself and you don&#x27;t have to buy a system just to understand your options.
+[4:38] So when you see our call, please pick up or just use the link below to schedule your own visit.
+[4:42] I&#x27;m Doug with Biscayne Water and I look forward to helping you understand what&#x27;s coming out of every single tap in your house.
+
+OBSERVATIONS
+- Doug introduces himself at 2:07.
+- The founder intro + mechanism (Floridian stages) starts ~2:07. 2,500x PFAS line at 3:20-3:29 (on-screen EWG-style card 2,575x).
+- No price, no financing, no warranty, no guarantee, no review count, no customer in the video.
+- End CTA is split: &quot;someone from our team is going to reach out... when you see our call, please pick up&quot; AND &quot;click the button just below&quot;. The page has no setter step; the visitor books themselves on Calendly after a qualifier.
+- Muted autoplay + tiny 1-3 word captions = most cold mobile viewers get little of the message.
+- No mid-roll CTA in the video.</pre>
+<div class="small">ACQ chat: portal.acquisition.com advisor, chatId cb41fe57. Answers were re-read from the advisor page with a read only script and match the saved files exactly. Working files: /workspace/vsl-lander-acq-dec8/.</div>
+</div></body></html>
