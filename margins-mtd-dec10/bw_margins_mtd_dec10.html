@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Biscayne Water margins: Nov and Dec month to date</title><style>
+@page { size: 11in 8.5in; margin:0.4in; background:#0b0f14; }
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;background:#0b0f14;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11.5px;line-height:1.4}
+.c{padding:6px 4px 20px}
+h1{font-size:24px;margin:2px 0 4px;color:#fff} h2{font-size:15px;margin:16px 0 6px;color:#60a5fa;border-left:3px solid #3b82f6;padding-left:9px;page-break-after:avoid}
+.sub{color:#94a3b8;font-size:11.5px;margin-bottom:10px}
+.badge{display:inline-block;background:#1e293b;color:#93c5fd;border:1px solid #334155;border-radius:999px;padding:2px 9px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:5px}
+.cards{display:flex;gap:8px;margin:10px 0} .card{flex:1;background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:10px;page-break-inside:avoid}
+.big{font-size:24px;font-weight:900;color:#fff} .r{color:#f87171} .y{color:#fbbf24} .g{color:#4ade80}
+.lbl{color:#94a3b8;font-size:10px;margin-top:3px}
+.box{background:#131a26;border:1px solid #1f2a3b;border-radius:10px;padding:9px 12px;margin:8px 0;page-break-inside:avoid} .box.red{border-color:#7f1d1d;background:#1a1114}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:10px}
+th{text-align:left;background:#182233;color:#93c5fd;padding:5px 6px;border:1px solid #243247} td{padding:5px 6px;border:1px solid #1f2a3b;color:#cbd5e1;vertical-align:top} tr{page-break-inside:avoid}
+td.n{text-align:right;white-space:nowrap} th.n{text-align:right}
+.tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:700}
+.t-ok{background:#0f2a1a;color:#4ade80} .t-bad{background:#3f1d1d;color:#fca5a5} .t-unk{background:#2a2410;color:#fbbf24}
+.small{color:#94a3b8;font-size:9.5px} ol,ul{margin:4px 0 8px;padding-left:20px;color:#cbd5e1} li{margin-bottom:5px} p{margin:0 0 6px;color:#cbd5e1}
+.pb{page-break-before:always}
+.sc{display:inline-block;min-width:44px;text-align:center;font-weight:800;border-radius:6px;padding:2px 5px;font-size:10.5px}
+.s-g{background:#0f2a1a;color:#4ade80}.s-y{background:#2a2410;color:#fbbf24}.s-r{background:#3f1d1d;color:#fca5a5}
+code{background:#182233;padding:1px 5px;border-radius:4px;color:#e2e8f0;font-size:10px}
+</style></head><body><div class="c">
+<span class="badge">Biscayne Water</span><span class="badge">Margins · Nov + Dec month to date</span><span class="badge">For Steven · read only</span>
+<h1>BW margins: what we actually keep, against 40% contribution and 20% net</h1>
+<div class="sub">Prepared Thu Dec 10, 2026 4:00 PM ET. Data through Dec 10 (Mercury through 5:56 AM). Sources: Housecall Pro API (jobs, line items, invoices), Meta Ads API (act_1290436533217129), Mercury ledger rebuilt from alert emails (95.3% coverage), QuickBooks P&amp;L, Close opportunities, BW MARGINS 2.0 sheet. Nothing was changed in QuickBooks, HCP, Meta or Close.</div>
+<div class="cards">
+<div class="card"><div class="big y">58.6%</div><div class="lbl">Gross margin, Nov 1 to Dec 10 ($106,537 on $181,805). Nov 56.3%, Dec 61.7%</div></div>
+<div class="card"><div class="big r">25.8%</div><div class="lbl">Contribution margin, window ($46,830). Target 40%. Nov 21.6%, Dec 32.0%</div></div>
+<div class="card"><div class="big r">-18.2%</div><div class="lbl">Net margin, window (-$33,019). Target +20%. Nov -21.4%, Dec -13.6%</div></div>
+<div class="card"><div class="big y">1.2%</div><div class="lbl">Net on the generous "booked sales" view ($2,947 on $251,970). Still nowhere near 20%</div></div>
+</div>
+<div class="box"><b>TL;DR</b><ol>
+<li><b>Gross is fine, everything under it is not.</b> Gross margin is 58.6%, close to the 60% goal. Contribution is 25.8% vs 40%, and net is -18.2% vs +20%.</li>
+<li><b>Overhead is the biggest hole.</b> $79,849 in 40 days is 43.9% of revenue vs the 20% rule. That is about $43,488 too much.</li>
+<li><b>The entry packages are priced under their floor.</b> 8 of 12 sales since Dec 1 landed under 40% contribution. Standard needs $4,736 and sold at $3,792 to $3,992.</li>
+<li><b>Real ad cost is much higher than Mercury shows.</b> Meta billed $24,514 in Nov but only $7,012 hit Mercury. The earlier 18% Nov net used Mercury ads and QuickBooks revenue, and it does not hold up (bridge in section 6).</li>
+<li><b>Two ways to measure, same answer.</b> Earned view (jobs installed) says -18.2% net. Booked view (sales signed) says 1.2%. Mercury cash in minus cash out for the same 40 days is $3,577. None of them are near 20%.</li>
+</ol></div>
+
+<h2>1. What Steven was reacting to</h2>
+<div class="box"><p>Right before "Grok look at BW margins" (#207201) Steven was talking pricing: bump prices so a 10% pre pay discount still works (#207126), and said the in home close rate should start near 50% because a dialed in team can run 35 to 40% blended and "we are priced too low" (#207152 to #207161). AG added Miami Water and Air charged $13k for a dual tank (#207172). Right after, Steven dropped BW MARGINS 2.0 (#207202) and asked for a pricing run (#207203, new prices, 10% discount, prices for 60% gross profit, blended CAC with 10% commission, LTV:CAC). AG then asked for a contribution margin model of +10% price with 5% lower conversion, +15%/10%, +20%/15% (#207206, with a photo of the current CM, which I could not open).</p>
+<p>This report is the actual margin read for Nov and Dec so far. Section 7 (price floors and a preview of his proposed prices) sets up #207203. The conversion sensitivity (#207206) and the LTV:CAC table are separate runs.</p></div>
+
+<h2 class="pb">2. Margin layers vs targets (Steven's framework)</h2>
+<table><tr><th style="width:30%">Layer</th><th class="n">November (full)</th><th class="n">Dec 1 to 10</th><th class="n">Nov 1 to Dec 10</th><th>Notes / target</th></tr>
+<tr><td>Revenue (HCP jobs completed)</td><td class="n">$113,144</td><td class="n">$68,661</td><td class="n">$181,805</td><td class="small">32 / 10 / 42 jobs</td></tr>
+<tr><td>COGS equipment (BOM, estimate)</td><td class="n">-$32,190 <span class="small">(28.5%)</span></td><td class="n">-$19,868 <span class="small">(28.9%)</span></td><td class="n">-$52,058 <span class="small">(28.6%)</span></td><td class="small">Steven BOM x jobs; purchases $68.1k</td></tr>
+<tr><td>Install labor + materials</td><td class="n">-$17,218 <span class="small">(15.2%)</span></td><td class="n">-$6,447 <span class="small">(9.4%)</span></td><td class="n">-$23,209 <span class="small">(12.8%)</span></td><td class="small">Nov+window actual paid; Dec estimated</td></tr>
+<tr><td><b>GROSS PROFIT</b></td><td class="n"><b>$63,736 <span class="small">(56.3%)</span></b></td><td class="n"><b>$42,345 <span class="small">(61.7%)</span></b></td><td class="n"><b>$106,537 <span class="small">(58.6%)</span></b></td><td class="small">60% (per #207203)</td></tr>
+<tr><td>CAC: ad spend (Meta API + Google + Yelp)</td><td class="n">-$26,876 <span class="small">(23.8%)</span></td><td class="n">-$8,784 <span class="small">(12.8%)</span></td><td class="n">-$35,660 <span class="small">(19.6%)</span></td><td class="small">per sale: $768* / $732* / $759</td></tr>
+<tr><td>Rep commission (10% rule)</td><td class="n">-$11,314 <span class="small">(10.0%)</span></td><td class="n">-$6,866 <span class="small">(10.0%)</span></td><td class="n">-$18,180 <span class="small">(10.0%)</span></td><td class="small">cash paid (variable): $5.5k / $0.7k</td></tr>
+<tr><td>Card + financing fees</td><td class="n">-$1,150 <span class="small">(1.0%)</span></td><td class="n">-$4,717 <span class="small">(6.9%)</span></td><td class="n">-$5,867 <span class="small">(3.2%)</span></td><td class="small">Dec incl. $4,448 Avvance debit</td></tr>
+<tr><td><b>CONTRIBUTION</b></td><td class="n"><b>$24,396 <span class="small">(21.6%)</span></b></td><td class="n"><b>$21,978 <span class="small">(32.0%)</span></b></td><td class="n"><b>$46,830 <span class="small">(25.8%)</span></b></td><td class="small">TARGET 40%</td></tr>
+<tr><td>Overhead (payroll, agency, software, rent, etc.)</td><td class="n">-$48,552 <span class="small">(42.9%)</span></td><td class="n">-$31,297 <span class="small">(45.6%)</span></td><td class="n">-$79,849 <span class="small">(43.9%)</span></td><td class="small">TARGET 20% of revenue</td></tr>
+<tr><td><b>NET (EBITDA)</b></td><td class="n"><b>-$24,157 <span class="small">(-21.4%)</span></b></td><td class="n"><b>-$9,318 <span class="small">(-13.6%)</span></b></td><td class="n"><b>-$33,019 <span class="small">(-18.2%)</span></b></td><td class="small">TARGET 20%</td></tr></table>
+<div class="small">Targets: 20% net (EBITDA), overhead 20% of revenue, so contribution must be 40%. Gross = revenue - COGS (inventory) - install labor incl. materials. Contribution = gross - CAC (ad spend) - rep commission. Net = contribution - overhead. Dec labor is an estimate ($645 per install x 10 installs) because installer payouts lag. *CAC per sale uses sales booked in that window. Dec net shown as paid: the Dec 11 payroll (about $4,423 per the CFO bot) has not left Mercury yet, which would take 2.4% more off the window net. Loan payments to Sellos Capital ($6,121) are left out as financing, not EBITDA.</div>
+<div class="box"><b>Cross-check: booked sales view</b> (HCP jobs created in the window, cancels out, rebooks put in the original sale month; costs use the same unit costs: BOM at 28.6% of price, $645 labor per sale, 10% commission).
+<table><tr><th>Window</th><th class="n">Sales</th><th class="n">Booked revenue</th><th class="n">Gross</th><th class="n">Contribution</th><th class="n">Net</th><th class="n">CAC per sale</th></tr><tr><td>Nov</td><td class='n'>35</td><td class='n'>$180,755</td><td class='n'>$106,432 (58.9%)</td><td class='n'>$60,331 (33.4%)</td><td class='n'>$11,779 (6.5%)</td><td class='n'>$768</td></tr>
+<tr><td>Dec 1-10</td><td class='n'>12</td><td class='n'>$71,215</td><td class='n'>$43,087 (60.5%)</td><td class='n'>$22,464 (31.5%)</td><td class='n'>-$8,832 (-12.4%)</td><td class='n'>$732</td></tr>
+<tr><td>Nov 1-Dec 10</td><td class='n'>47</td><td class='n'>$251,970</td><td class='n'>$149,519 (59.3%)</td><td class='n'>$82,795 (32.9%)</td><td class='n'>$2,947 (1.2%)</td><td class='n'>$759</td></tr></table>
+<div class="small">The booked view is more generous because Dec 1 to 10 has 12 sales but only 10 installs, so about $70,165 of signed work is waiting to be installed. Its ad cost, commission and overhead are already spent. Cash cross-check, Mercury Nov 1 to Dec 10: in $210,111, out $206,534, net $3,577, before the $18,473 of Meta spend that did not go through Mercury. The cash out includes $16,015 of equipment bought ahead of installs and $6,121 of loan payments.</div></div>
+
+<h2>3. The 3 biggest leaks</h2>
+<div class="box red"><ol>
+<li><b>Overhead at 43.9% of revenue vs 20% (about $43,488 over in 40 days).</b> Biggest lines: agency (Stryker + Parrottino) $18,403, consulting incl. TechLine $13,000 $14,788, software and AI $13,645, payroll + Amanda base $16,975. The books audit found no receipt for the $10,000 TechLine payment on Dec 7.</li>
+<li><b>Entry packages priced under their floor.</b> Standard at $3,792 to $3,992 earns 27.6 to 30.7% contribution. Dual 10x54 at $4,992 to $5,492 earns 29.7 to 35.2%. Total shortfall vs 40% on the 12 Dec sales is $3,239. At today's costs, 40% contribution needs Standard $4,736 and Dual 10x54 $6,024.</li>
+<li><b>Variable costs running above the sheet, about $14,686 in the window (estimate).</b> CAC $759 vs $652 in the sheet ($5,029), install labor + materials $645 vs about $500 ($5,209), and the Avvance financing debit $4,448 (about 11% of financed loans). Also $18,473 of Meta spend never touched Mercury, so it is in nobody's books.</li></ol></div>
+
+<h2>4. The 3 fixes</h2>
+<div class="box"><ol>
+<li><b>Set price floors at 40% contribution and sell above them.</b> Standard $4,736, Dual 10x54 $6,024, Dual 14x65 1.25" $7,389, 14x65 1.5" $8,855, Lite $6,682, Pro $9,998. Lite and Pro already clear their floor. Stop the $3,492 to $3,992 Standard quotes first. Raise the prepay discount only after prices move (see section 7).</li>
+<li><b>Hold overhead to 20% of revenue, about $36,361 per 40 days.</b> Pause the next TechLine payment until there is an invoice that says what the $13,000 covers. Move Stryker + Parrottino (about $13.8k a month) to pay for performance or cut it in half. Run a software and AI audit on the $13,645 line. That alone closes most of the $43,488 gap.</li>
+<li><b>Close the variable cost leaks and make them visible.</b> Put the Avvance fee into financed prices or push cash and ACH, which is also what the pre pay discount does. Cap install labor + materials at $550 per job and log reworks per job. Move Meta billing to the Mercury card and book it. Load the BOM cost into HCP: every line item has unit cost $0, so per job margin cannot be seen in HCP today.</li></ol></div>
+
+<h2 class="pb">5. Per job: the 12 sales signed Dec 1 to 10</h2>
+<table><tr><th>Customer</th><th>Package</th><th class="n">Price (HCP)</th><th class="n">COGS (BOM)</th><th class="n">Labor + mat.</th><th class="n">Gross %</th><th class="n">CAC (blended)</th><th class="n">Commission 10%</th><th class="n">Contribution %</th><th>Flag</th></tr>
+<tr><td>Ramiro J Valero</td><td>Standard</td><td class='n'>$3,992</td><td class='n'>$964</td><td class='n'>$645</td><td class='n'>59.7%</td><td class='n'>$759</td><td class='n'>$399</td><td class='n'><span class='sc s-r'>30.7%</span></td><td class='small'>Close $5,492 vs HCP $3,992</td></tr>
+<tr><td>john pielock</td><td>Floridian Lite</td><td class='n'>$6,992</td><td class='n'>$1,937</td><td class='n'>$645</td><td class='n'>63.1%</td><td class='n'>$759</td><td class='n'>$699</td><td class='n'><span class='sc s-g'>42.2%</span></td><td class='small'></td></tr>
+<tr><td>Edward Sepulveda</td><td>Dual 10x54</td><td class='n'>$5,492</td><td class='n'>$1,608</td><td class='n'>$645</td><td class='n'>59.0%</td><td class='n'>$759</td><td class='n'>$549</td><td class='n'><span class='sc s-y'>35.2%</span></td><td class='small'></td></tr>
+<tr><td>Darren Guccione</td><td>Dual 14x65 1.5"</td><td class='n'>$8,992</td><td class='n'>$3,024</td><td class='n'>$645</td><td class='n'>59.2%</td><td class='n'>$759</td><td class='n'>$899</td><td class='n'><span class='sc s-g'>40.8%</span></td><td class='small'></td></tr>
+<tr><td>Carlomilton Aguilera</td><td>Dual 10x54</td><td class='n'>$4,992</td><td class='n'>$1,608</td><td class='n'>$645</td><td class='n'>54.9%</td><td class='n'>$759</td><td class='n'>$499</td><td class='n'><span class='sc s-r'>29.7%</span></td><td class='small'>well water: Dual 10x54 BOM used as PROXY</td></tr>
+<tr><td>Austin Price</td><td>Dual 10x54</td><td class='n'>$5,000</td><td class='n'>$1,608</td><td class='n'>$645</td><td class='n'>54.9%</td><td class='n'>$759</td><td class='n'>$500</td><td class='n'><span class='sc s-r'>29.8%</span></td><td class='small'></td></tr>
+<tr><td>Sarah Borcher</td><td>Dual 10x54</td><td class='n'>$5,492</td><td class='n'>$1,608</td><td class='n'>$645</td><td class='n'>59.0%</td><td class='n'>$759</td><td class='n'>$549</td><td class='n'><span class='sc s-y'>35.2%</span></td><td class='small'></td></tr>
+<tr><td>Justin Scott</td><td>Floridian Pro</td><td class='n'>$10,592</td><td class='n'>$3,595</td><td class='n'>$645</td><td class='n'>60.0%</td><td class='n'>$759</td><td class='n'>$1,059</td><td class='n'><span class='sc s-g'>42.8%</span></td><td class='small'></td></tr>
+<tr><td>Bob</td><td>Standard</td><td class='n'>$3,792</td><td class='n'>$964</td><td class='n'>$645</td><td class='n'>57.6%</td><td class='n'>$759</td><td class='n'>$379</td><td class='n'><span class='sc s-r'>27.6%</span></td><td class='small'></td></tr>
+<tr><td>Lara Bruno</td><td>Floridian Lite</td><td class='n'>$6,792</td><td class='n'>$1,937</td><td class='n'>$645</td><td class='n'>62.0%</td><td class='n'>$759</td><td class='n'>$679</td><td class='n'><span class='sc s-g'>40.8%</span></td><td class='small'></td></tr>
+<tr><td>Sonesh Chainani</td><td>Dual 10x54</td><td class='n'>$5,292</td><td class='n'>$1,608</td><td class='n'>$645</td><td class='n'>57.4%</td><td class='n'>$759</td><td class='n'>$529</td><td class='n'><span class='sc s-y'>33.1%</span></td><td class='small'></td></tr>
+<tr><td>Laura D Norat</td><td>Standard</td><td class='n'>$3,795</td><td class='n'>$964</td><td class='n'>$645</td><td class='n'>57.6%</td><td class='n'>$759</td><td class='n'>$380</td><td class='n'><span class='sc s-r'>27.6%</span></td><td class='small'></td></tr></table>
+<div class="small">COGS is Steven's BW MARGINS 2.0 BOM at the Dec 2 Leo prices where known (Standard $964, Dual 10x54 $1,608, 14x65 1.5" $3,024, Lite $1,937, Pro $3,595). Labor + materials is the actual Nov 1 to Dec 10 average of $645 per install (sheet assumes $400 to $550). CAC is the window blended $759 per sale (sheet assumes $652). Red under 33%, yellow 33 to 40%, green 40%+. 8 of 12 are under 40%. Total contribution shortfall vs 40% on these 12: $3,239. Carlomilton is well water and uses the Dual 10x54 BOM as a proxy, because no well water BOM exists in the sheet. Ramiro: Close says $5,492, HCP and the paid invoice say $3,992.</div>
+
+<h2>6. Reconciliation with earlier numbers (why Nov was 18% before)</h2>
+<div class="box"><p>My Dec 8 model (BW margins vs framework) showed Nov net 18.0%, built on QuickBooks revenue $148,244 and Mercury costs. Bridge from that Nov net ($26,689) to today's Nov net (-$24,157):</p>
+<table><tr><th>Change</th><th class="n">Effect on Nov net</th></tr><tr><td>Revenue: HCP installed in Nov instead of QuickBooks invoices</td><td class='n r'>-$35,100</td></tr>
+<tr><td>COGS: BOM for jobs installed instead of Mercury purchases</td><td class='n g'>$7,540</td></tr>
+<tr><td>Install labor: 3 rep commissions taken out of "installer labor"</td><td class='n g'>$2,360</td></tr>
+<tr><td>Ads: Meta API spend instead of Mercury Facebook charges</td><td class='n r'>-$17,150</td></tr>
+<tr><td>Commission: 10% rule instead of cash paid</td><td class='n r'>-$2,144</td></tr>
+<tr><td>Processing fees now their own line</td><td class='n r'>-$1,150</td></tr>
+<tr><td>Overhead: Amanda base moved in, QB fees moved out, others</td><td class='n r'>-$5,202</td></tr><tr><td><b>Net change</b></td><td class="n"><b>-$50,846</b></td></tr></table>
+<ul>
+<li><b>QuickBooks cannot be used for margins right now.</b> It books $148,244 of Nov income, $1,434 of expenses, and shows a 99.2% net margin. Dec 1 to 10 is $80,839 income, $269 expenses. The bookkeeper bot says the same: expenses are not categorized, and about $27k of one week's revenue has no matching HCP invoice.</li>
+<li><b>Teammate bots have no margin figures to reuse.</b> BW Fractional CFO has a 13 week cash forecast only (Dec 11 payroll covered, booked jobs $63,163). BW Bookkeeper's weekly review is QuickBooks based and flagged as unreliable. The Contribution Margin bot has not run since Nov 11. The only prior margin model is mine (Dec 8), and it is now superseded.</li>
+<li><b>Revenue basis matters most.</b> QuickBooks Nov invoices ($148,244) likely include sales that installed in Dec, duplicates and voided HCP jobs (the bookkeeper bot found $27k of one week's QuickBooks revenue with no active HCP invoice). HCP shows $113,144 installed in Nov, and $180,755 signed in Nov.</li></ul></div>
+
+<h2 class="pb">7. Price floors and a preview of Steven's proposed prices (#207203)</h2>
+<table style="width:62%"><tr><th>Package</th><th class="n">COGS (BOM)</th><th class="n">Price for 40% contribution</th><th class="n">Price for 60% gross</th></tr><tr><td>Standard</td><td class='n'>$964</td><td class='n'><b>$4,736</b></td><td class='n'>$4,022</td></tr>
+<tr><td>Dual 10x54</td><td class='n'>$1,608</td><td class='n'><b>$6,024</b></td><td class='n'>$5,632</td></tr>
+<tr><td>Dual 14x65 1.25"</td><td class='n'>$2,291</td><td class='n'><b>$7,389</b></td><td class='n'>$7,339</td></tr>
+<tr><td>Dual 14x65 1.5"</td><td class='n'>$3,024</td><td class='n'><b>$8,855</b></td><td class='n'>$9,172</td></tr>
+<tr><td>Floridian Lite</td><td class='n'>$1,937</td><td class='n'><b>$6,682</b></td><td class='n'>$6,455</td></tr>
+<tr><td>Floridian Pro</td><td class='n'>$3,595</td><td class='n'><b>$9,998</b></td><td class='n'>$10,600</td></tr></table>
+<div class="small">Floor 40% contribution = (COGS + labor $645 + CAC $759) / (1 - 10% commission - 40%). Floor 60% gross = (COGS + labor) / 0.40. Labor includes materials, not yet any rework allowance, so real floors are a bit higher.</div>
+<p><b>Preview only:</b> Steven's proposed prices at today's unit costs, with and without the 10% prepay discount (commission and CAC held the same; the discounted column assumes the rep is still paid 10% of the lower price).</p>
+<table><tr><th>Package</th><th class="n">Proposed price</th><th class="n">Gross %</th><th class="n">Contribution %</th><th class="n">With 10% prepay</th><th class="n">Gross %</th><th class="n">Contribution %</th></tr><tr><td>Standard</td><td class='n'>$4,492</td><td class='n'>64.2%</td><td class='n'>37.3%</td><td class='n'>$4,043</td><td class='n'>60.2%</td><td class='n'>31.4%</td></tr>
+<tr><td>Dual (10x54)</td><td class='n'>$5,992</td><td class='n'>62.4%</td><td class='n'>39.7%</td><td class='n'>$5,393</td><td class='n'>58.2%</td><td class='n'>34.2%</td></tr>
+<tr><td>Floridian Lite</td><td class='n'>$7,492</td><td class='n'>65.5%</td><td class='n'>45.4%</td><td class='n'>$6,743</td><td class='n'>61.7%</td><td class='n'>40.5%</td></tr>
+<tr><td>Floridian Pro</td><td class='n'>$10,992</td><td class='n'>61.4%</td><td class='n'>44.5%</td><td class='n'>$9,893</td><td class='n'>57.1%</td><td class='n'>39.5%</td></tr></table>
+<div class="small">Whole home RO ($34,992) is left out: the sheet has no COGS for it. The full #207203 run (all four scenarios, blended CAC with 10% commission, LTV:CAC) and AG's #207206 conversion sensitivity are still to do.</div>
+
+<h2>8. Overhead detail, Nov 1 to Dec 10</h2>
+<table style="width:62%"><tr><th>Line</th><th class="n">Amount</th><th class="n">% of revenue</th></tr><tr><td>Marketing agency (Stryker Digital / Parrottino)</td><td class='n'>$18,403</td><td class='n'>10.1%</td></tr>
+<tr><td>Consulting / coaching</td><td class='n'>$14,788</td><td class='n'>8.1%</td></tr>
+<tr><td>Software and AI tools</td><td class='n'>$13,645</td><td class='n'>7.5%</td></tr>
+<tr><td>Payroll funding (wages + taxes)</td><td class='n'>$9,475</td><td class='n'>5.2%</td></tr>
+<tr><td>Amanda base salary ($1,500/wk)</td><td class='n'>$7,500</td><td class='n'>4.1%</td></tr>
+<tr><td>Rent or property payment</td><td class='n'>$4,778</td><td class='n'>2.6%</td></tr>
+<tr><td>Recruiting job ads</td><td class='n'>$2,202</td><td class='n'>1.2%</td></tr>
+<tr><td>Contract staff</td><td class='n'>$2,100</td><td class='n'>1.2%</td></tr>
+<tr><td>Insurance</td><td class='n'>$1,927</td><td class='n'>1.1%</td></tr>
+<tr><td>General purchases</td><td class='n'>$1,339</td><td class='n'>0.7%</td></tr>
+<tr><td>Unknown payee</td><td class='n'>$1,211</td><td class='n'>0.7%</td></tr>
+<tr><td>Contractor payout platform</td><td class='n'>$1,109</td><td class='n'>0.6%</td></tr>
+<tr><td>Lead gen / call tracking</td><td class='n'>$707</td><td class='n'>0.4%</td></tr>
+<tr><td>Shipping / vehicle</td><td class='n'>$418</td><td class='n'>0.2%</td></tr>
+<tr><td>PayPal out</td><td class='n'>$245</td><td class='n'>0.1%</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>$79,849</b></td><td class="n"><b>43.9%</b></td></tr></table>
+
+<h2>9. Confidence and gaps</h2>
+<table><tr><th style="width:22%">Item</th><th style="width:10%">Confidence</th><th>Basis and what is missing</th></tr>
+<tr><td>Revenue (installed)</td><td><span class="tag t-ok">High</span></td><td>HCP job totals, checked against HCP invoices. $23,988 of installed jobs is not collected: Austin Price $5,000 open, Isaac Guzman $3,492, Nicole Joyce $3,492, Sergio $4,992 and Carlomilton $4,992 (voided HCP invoices, no live invoice), and small balances. Installed revenue includes Sergio, Carlomilton and Nicole ($13,476) with no live HCP invoice; without them window revenue is $168,329.</td></tr>
+<tr><td>Ad spend</td><td><span class="tag t-ok">High</span></td><td>Meta API, account and campaign level agree to the cent ($24,514 Nov, $7,976 Dec 1 to 10). Google and Yelp from Mercury. Not in the CAC: agency fee, CallRail.</td></tr>
+<tr><td>COGS</td><td><span class="tag t-unk">Medium</span></td><td>Estimated from the BW MARGINS 2.0 BOM, not actual job cost. HCP has $0 unit cost on every line item and there are no inventory counts. Mercury equipment purchases were $68,073 vs $52,058 used, so $16,015 is stock or pipeline, or extra waste and rework that no one is tracking. Terry Terry ($3,200) has no line item and uses the Standard BOM. Well water has no BOM.</td></tr>
+<tr><td>Install labor</td><td><span class="tag t-unk">Medium</span></td><td>Actual Mercury payouts to installers plus Home Depot and Lowe's, Nov 1 to Dec 10. Dec is an estimate because payouts lag. Matt Maloney, Mike Zappa and Indira ($2,359.68 in Nov, $698.40 in Dec) look like rep commissions booked as installer labor (amounts equal 8 to 12% of known deals), so I moved them out. No separate rework data exists.</td></tr>
+<tr><td>Commission</td><td><span class="tag t-unk">Medium</span></td><td>10% of revenue is Steven's rule. Cash paid as variable commission was only $6,228. Amanda's $1,500 a week ($7,500) is treated as base salary, in overhead. Sales manager override and David's split are not included.</td></tr>
+<tr><td>Overhead</td><td><span class="tag t-unk">Medium</span></td><td>Mercury alert emails cover 95.3% of money in and out. Not verified: TechLine $13,000, Payoneer $1,109, a $1,098 wire to Muhammad Mubashir, and whether payments to Sellos Capital ($6,121, treated as a loan) are really a loan or commission to Eddie Sellos. If it is commission, net drops another 3.4%. Warehouse pay was not visible in Mercury in Nov. Dec 11 payroll is not paid yet.</td></tr>
+<tr><td>Not available</td><td><span class="tag t-bad">Gap</span></td><td>Mercury API or CSV (alerts only), QuickBooks bank feed and chart of accounts (381 uncategorized in Nov per Mercury), per job rework, unbilled install labor, and the $18,473 of Meta spend that did not clear Mercury: another card, still owed to Meta, or Meta credits. Someone needs to say which.</td></tr></table>
+<div class="small">Definitions: revenue and installs use HCP completed jobs by completion date in ET. Booked view uses HCP jobs by created date, canceled jobs removed, Radka, Zion and Recino moved to their Nov sale month. Window is Nov 1 to Dec 10, 2026 (40 days). All dollar figures were checked three ways: raw API sums, a second recomputation from the raw files, and a bridge back to the Dec 8 model that ties to the cent.</div>
+</div></body></html>
