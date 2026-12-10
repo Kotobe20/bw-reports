@@ -12,7 +12,7 @@ img.s{max-height:300px;border:1px solid #243247;border-radius:8px}
 def e(x): return html.escape(x)
 H=[]
 H.append(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>VSL lander funnel: what Steven asked for and the step by step change plan</title><style>{CSS}</style></head><body><div class="c">
-<span class="badge">Biscayne Water</span><span class="badge">Wed Dec 9, 2026 · updated 9:50 PM ET</span><span class="badge">For Steven (HSM V3 #203025)</span><span class="badge">PLAN ONLY · nothing changed</span>
+<span class="badge">Biscayne Water</span><span class="badge">Thu Dec 10, 2026 · updated 2:35 AM ET</span><span class="badge">For Steven (HSM V3 #203025)</span><span class="badge">PLAN ONLY · nothing changed</span>
 <h1>VSL landing page funnel: everything Steven asked for, and the step by step change plan</h1>
 <div class="sub">Built from every text from Steven in HSM V3 and the Steven/AG/Grok chat, Nov 24 to Dec 9, plus the live pages fetched at 8:55 PM ET tonight. Steven's words are quoted exactly. Nothing was changed, deployed, published or submitted. Waiting for the go ✅.</div>
 
@@ -20,8 +20,8 @@ H.append(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>V
 <div class="card"><div class="num">20</div><div class="lbl">numbered changes, grouped by page</div></div>
 <div class="card"><div class="num g">1</div><div class="lbl">already done: mobile fit (video + button on one screen, Dec 8)</div></div>
 <div class="card"><div class="num y">4</div><div class="lbl">decided tonight, ready on go (fold, form order, phone ask, thank you gate)</div></div>
-<div class="card"><div class="num g">2</div><div class="lbl">conflicts settled by Steven at 9:43 PM (IG number, phone on page 1)</div></div>
-<div class="card"><div class="num r">10</div><div class="lbl">open questions / conflicts still for Steven (section 4)</div></div>
+<div class="card"><div class="num g">4</div><div class="lbl">conflicts settled so far by Steven (9:43 PM and 2:24 AM)</div></div>
+<div class="card"><div class="num r">5</div><div class="lbl">open questions still for Steven, incl. book button placement and setter VSL (section 4)</div></div>
 </div>
 
 <div class="lock"><b>LOCKED decisions so far</b>
@@ -30,6 +30,14 @@ H.append(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>V
 <tr><td>Steven #203191, 9:43 PM ET</td><td><b>Top banner off on every funnel page.</b> "get rid of those banners at the top of each page that are taking prime real estate." Pages that have the top strip ("Free in-home water tests" + (305) 846-7352) live tonight: <b>/vsl-lander</b> (the popup form step 1 and step 2 sit on top of this same page) and <b>/vsl-thank-you</b>. Checked and no strip: /quiz, /thank-you, /waterreport, go.biscaynewater.com.</td></tr>
 <tr><td>Steven #203191, 9:43 PM ET</td><td><b>No phone number on the first page.</b> "Also do not include our phone number on that first page right after a lead clicks our ad link." So the lander shows no (305) 846-7352 at all: not in the strip, and not the "Rather talk? Call (305) 846-7352" line on the calendar screen inside the lander's popup.</td></tr>
 <tr><td>Steven #203191, 9:43 PM ET</td><td><b>Instagram proof: "12,000 followers on Instagram"</b>, under the video next to the Google review bar.</td></tr>
+<tr><td>Steven #204155, 2:24 AM ET</td><td><b>Keep the "do you own a single-family home in South Florida?" question.</b> "2 - keep that". Step 2 is now 5 questions: single-family home (kept as it is), then 1. zip code · 2. city or well · 3. what bugs you most · 4. when would you want it installed.</td></tr>
+<tr><td>Steven #204155, 2:24 AM ET</td><td><b>Reminder texts, by how far out they booked (all by text):</b><br>
+booked <b>3 days (72h) out:</b> 72h, 24h, 3h and 3 min before<br>
+booked <b>48h out:</b> 48h, 24h, 3h and 3 min before<br>
+booked <b>24h out:</b> 24h, 3h and 3 min before<br>
+His words: "lets say they book 3 days out. 72h, 24h, 3hr, 3 min before (text). let’s say they book 24h out - 24h , 3hr, 3 min before (text) let’s say they book 48 hour out - 48hr , 24hr, 3hr, 3min before"</td></tr>
+<tr><td>Steven #204155, 2:24 AM ET</td><td><b>Keep the phone number on the thank you page</b> (after booking). "6. Yes". The lander (page 1) still has no phone number.</td></tr>
+<tr><td>Steven #204155, 2:24 AM ET</td><td><b>Setter VSL: Steven picked the pre sales VSL, and asked us to check with ACQ AI.</b> "5. great question - pre sales VSL but ask ACQ AI which VSL setter sends and what purpose it serves". ACQ AI answered the opposite (thank you page VSL). See section 5. <b>Needs Steven's final call.</b></td></tr>
 </table>
 
 <h2>1. TL;DR: the 5 biggest changes</h2>
@@ -37,7 +45,7 @@ H.append(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>V
 <li><b>Above the fold becomes HEADLINE / VIDEO / PROOF.</b> Remove the top "Free in-home water tests" strip, keep the headline, put a much bigger video right under it (no bullets), then the Google review bar plus Instagram follower stats.</li>
 <li><b>Cut friction in the form.</b> Final order: zip, city or well, what bugs you most, when would you want it installed. Drop "can everyone who decides be at the visit" (setter asks it). Reword the install timing question.</li>
 <li><b>Stop asking for the phone number twice.</b> The lander collects it in step 1, then Calendly asks again. Carry it over.</li>
-<li><b>Thank you page: kill the "booked but NOT confirmed, watch to confirm" gate.</b> Plain thank you page with the VSL optional. The setter sends the thank you page VSL after they qualify.</li>
+<li><b>Thank you page: kill the "booked but NOT confirmed, watch to confirm" gate.</b> Plain thank you page with the VSL optional. The setter then sends a VSL after they qualify (Steven: pre sales VSL; ACQ AI: thank you page VSL, see section 5).</li>
 <li><b>Measure it.</b> Land to booked rate has to be 30% or more. If it is lower, "too much friction likely." Nobody has answered Steven's "What's our CTR?" yet.</li>
 </ol>
 
@@ -109,15 +117,15 @@ r(3,'/vsl-lander · hero','Make the video much bigger, full width of the phone, 
 r(4,'/vsl-lander · hero','Put proof right under the video: the Google review bar (5.0 stars, 92 Google reviews) plus the Instagram proof, worded <b>"12,000 followers on Instagram"</b> (Steven #203191). Order on the fold: HEADLINE / VIDEO / PROOF.','"Then we need the proof Google review bar above the fold" #202214 / "And maybe add some insta follower stats there to flex even more" #202216 / "HEADLINE / VIDEO / PROOF" #202217','Grok builds. Number decided by Steven: 12,000. Viktor only if a new branded badge is wanted.','NOT STARTED. Live: the review bar is under the button, below the fold. No Instagram stats exist on the page.')
 r(5,'/vsl-lander · hero','Decide where the book button goes (see question 4) and re-test the fold at 360, 375, 390, 414 and desktop so video + proof (+ button) fit.','The team (#198544): "the button needs to be under the VSL but just have the VSL and button all able to be seen without scrolling"','Grok','PARTLY DONE. Dec 8 fix put the video and button on one screen (#198558). Needs a redo with the bigger video and the proof row.','pt')
 # form
-r(6,'/vsl-lander · popup step 2','Rebuild step 2 to exactly 4 questions in this order: 1 zip code, 2 city or well, 3 what bugs you most (still multi-select), 4 when would you want it installed.','"I like this order for the questions" #203044 / "Also make sure you can select multiple things / On what bugs you most" #166994-166996','Grok','NOT STARTED, decided. Live order: own a single-family home, ZIP, when installed, what bugs you, can everyone who decides be there, city or well.')
+r(6,'/vsl-lander · popup step 2','Rebuild step 2 with the single-family home question KEPT (Steven #204155: "2 - keep that"), then the locked 4 in this order: 1 zip code, 2 city or well, 3 what bugs you most (still multi-select), 4 when would you want it installed. So 5 questions.','"I like this order for the questions" #203044 / "Also make sure you can select multiple things / On what bugs you most" #166994-166996','Grok','NOT STARTED, decided. Live order: own a single-family home, ZIP, when installed, what bugs you, can everyone who decides be there, city or well.')
 r(7,'/vsl-lander · popup step 2','Remove "Can everyone who decides be at the visit?" from the form and add it to the setter call script and confirmation text instead. Also stop sending the decision_makers field to Close and Slack.','"let\'s remove the question \'can everyone who decides be at the visit\'. Our setter can ask that." #203044','Grok (form, Close mapping) + Grok drafts the script line for Steven to approve; Amanda uses it','NOT STARTED, decided.')
-r(8,'/vsl-lander · popup step 2','Reword the install timing question and its answers so it does not assume they are ready to install now. Keep the question (it is in the locked list). I will propose 2 or 3 wordings for Steven to pick.','"He said remove these questions because they assume the person is ready for an install right then and there" #202472 then "We can leave it for now just switch the words up" #202910','Grok drafts words, Steven picks','NOT STARTED. Live wording: "When do you want it installed?" with This week / Within 30 days / 1 to 3 months / Just researching.')
+r(8,'/vsl-lander · popup step 2','Reword the install timing question and its answers so it does not assume they are ready to install now. Keep the question (it is in the locked list). Steven #204155: "3 - what did you have in mind ask ACQ AI". ACQ AI gave 3 options and would launch option 1 first (section 5). Steven picks one.','"He said remove these questions because they assume the person is ready for an install right then and there" #202472 then "We can leave it for now just switch the words up" #202910','Grok asked ACQ AI; Steven picks','NOT STARTED. Live wording: "When do you want it installed?" with This week / Within 30 days / 1 to 3 months / Just researching.')
 r(9,'/vsl-lander · popup','Remove the redundant phone ask. Step 1 already takes the mobile number, then Calendly asks again. Pass the phone into the Calendly screen (prefill) or drop that Calendly question, and default the country to US. Check the Close lead still gets the phone.','"Remove this part where we ask for the number again. It\'s redundant and we can assume these people are from US" #202924. Earlier: "a lot of these people book on Calendly but there no phone number attached" #148342','Grok + owners (Calendly admin)','NOT STARTED. Live code passes only name and email to Calendly, not the phone.')
 r(10,'Form qualification logic','After the question changes, re-check what counts as qualified. Today fit = owns a single-family home + ZIP in range + not "Just researching". The Meta Lead event fires only on a qualified step 2 submit, so removing or rewording questions changes what trains the pixel. Get Steven or AG to confirm the rule before it ships.','"We can\'t have any tech issues while we are training our new pixel" #184899','Grok proposes, owners confirm','NOT STARTED.')
 # thank you
 r(11,'/vsl-thank-you','Remove the "booked but NOT confirmed" gate: the 75% progress bar, "Please watch this short video to confirm your appointment" and "Tap to play & confirm". Make it a normal thank you page; the VSL stays on it, optional.','"Giving them an un neccesary extra step / task / Let\'s just send them to a normal thank you page VSL if they choose to watch cool" #203024','Grok (text + logic only; any new visual goes to Viktor)','NOT STARTED. Live: page says "Your appointment is booked, but NOT confirmed" and confirms after the video plays.')
-r(12,'Setter script + Close','Setter calls after qualifying, books, and sends the thank you page VSL link by text. Add the decision maker question and the "everyone who decides is there" ask to the same call.','"Setter calls and sends thank you page VSL" #202784 / "if not our setter can send them the VSL after they qualify" #203024','Grok drafts script + Close SMS template for approval. Amanda runs it.','NOT STARTED.')
-r(13,'Nurture + reminders','Build the nurture sequence: 3 days of nurture, a text 24 hours before, 2 hours before, and a text at the time of the appointment.','"Nurture sequence 3 days / 24 hours before" #202785-202786 / "2 hour before / Text at time of the appointment" #202842','Grok drafts exact copy for Steven to approve first; then builds in Close','NOT STARTED in this form. Today reminders are 24h, 12h and 3h (set Nov 24). See question 7.','pt')
+r(12,'Setter script + Close','Setter calls after qualifying, books, and sends a VSL link by text. Steven #204155 picked the <b>pre sales VSL</b>; ACQ AI recommends the <b>thank you page VSL</b> (section 5). Waiting on Steven\'s final call. Add the decision maker question and the "everyone who decides is there" ask to the same call.','"Setter calls and sends thank you page VSL" #202784 / "if not our setter can send them the VSL after they qualify" #203024','Grok drafts script + Close SMS template for approval. Amanda runs it.','NOT STARTED.')
+r(13,'Nurture + reminders','Reminder texts by how far out they booked, all by text: <b>3 days (72h) out:</b> 72h, 24h, 3h, 3 min before. <b>48h out:</b> 48h, 24h, 3h, 3 min before. <b>24h out:</b> 24h, 3h, 3 min before. <b>DECIDED #204155.</b> The separate 3 day nurture sequence from #202785 still needs its copy.','"Nurture sequence 3 days / 24 hours before" #202785-202786 / "2 hour before / Text at time of the appointment" #202842','Grok drafts exact copy for Steven to approve first; then builds in Close','NOT STARTED, decided. Today reminders are 24h, 12h and 3h (set Nov 24) and get replaced by this cadence on go.','pt')
 r(14,'/vsl-thank-you','Change "10-year tank & valve warranty" to 15 years (with the asterisk Steven used).','"15 year tank and valve warranty*" #170652. AG also confirmed 15 years, update everywhere (open items #164800).','Grok','NOT STARTED. Live thank you page still says 10-year.')
 r(15,'/vsl-thank-you','Speed up the redirect and page load.','"Loads for a little too long ... Can\'t be having people click off" #170663','Grok','UNKNOWN. Needs a fresh timing test.','pt')
 # VSL + congruence
@@ -142,25 +150,133 @@ H.append('''<h3 style="color:#fff;font-size:13px;margin:12px 0 4px">Already done
 <tr><td>Hard rule: the "Before Your Appointment" video is never sent before the visit; only the rep plays it in the home</td><td>Steven Dec 7</td></tr>
 </table>
 
-<h2 class="pb">4. Conflicts and open questions between his texts (2 resolved, 10 still open)</h2>
+<h2 class="pb">4. Conflicts and open questions between his texts (4 resolved, 1 new conflict, rest open)</h2>
 <table><tr><th style="width:3%">#</th><th style="width:30%">Conflict or question</th><th>What he said</th><th style="width:26%">My suggestion</th></tr>
 <tr><td>1</td><td><b>Friction: more or less?</b></td><td class="q">Dec 1: "More friction on the front end = higher quality leads on the backend" (#166975). ACQ Dec 8: keep the 2 step qualifier, "good friction". Tonight: "Start with lower friction" (#202770) and "If it\'s less than that, too much friction likely" (#202919).</td><td>Do the tonight cuts (items 6 to 9), then judge by the 30% land to book rate.</td></tr>
-<tr><td>2</td><td><b>Install timing question: remove or keep?</b></td><td class="q">"remove these questions... The when you wanna install question" (#202472-202473), then "We can leave it for now just switch the words up" (#202910), then it is in the locked 4 (#203044).</td><td>Treated as keep, reworded. Please pick one of my 2 or 3 wordings.</td></tr>
-<tr><td>3</td><td><b>Homeowner question is not in the locked order</b></td><td class="q">The locked 4 do not include "Do you own a single-family home in South Florida?". It is part of today\'s qualified rule.</td><td>Keep it as a first yes/no tap or drop it? Needs a yes or no.</td></tr>
+<tr><td>2</td><td><b>Install timing question: remove or keep?</b></td><td class="q">"remove these questions... The when you wanna install question" (#202472-202473), then "We can leave it for now just switch the words up" (#202910), then it is in the locked 4 (#203044).</td><td><b class="pt">OPEN, wording only.</b> Keep is settled. Steven: "3 - what did you have in mind ask ACQ AI". ACQ's 3 options are in section 5. Steven picks one.</td></tr>
+<tr><td>3</td><td><b class="ok">RESOLVED: homeowner question kept.</b> Homeowner question is not in the locked order</td><td class="q">The locked 4 do not include "Do you own a single-family home in South Florida?". It is part of today\'s qualified rule.</td><td>Steven #204155: "2 - keep that". Kept.</td></tr>
 <tr><td>4</td><td><b>Where does the book button go?</b></td><td class="q">Steven: "HEADLINE / VIDEO / PROOF" (#202217). Team, Dec 8: "the button needs to be under the VSL" and all visible without scrolling (#198544).</td><td>Headline, big video, then one compact line of proof and the button together. Needs OK.</td></tr>
 <tr><td>5</td><td><b>Eyebrow and "Watch before you buy a water system" line</b></td><td class="q">He only named the strip and the bullets.</td><td>Keep both unless told otherwise (they are small).</td></tr>
 <tr><td>6</td><td><b>Phone on Calendly</b></td><td class="q">Dec 2: bookings with "no phone number attached" (#148342). Tonight: remove the second ask (#202924).</td><td>Prefill the phone so it is not asked twice and not lost.</td></tr>
-<tr><td>7</td><td><b>Reminder times</b></td><td class="q">Tonight: 24 hours, 2 hours, and at appointment time (#202786, #202842). Live since Nov 24: 24h, 12h, 3h plus night before and morning of confirm calls.</td><td>Replace with the new 3, or add 2h and at-time? Needs a pick.</td></tr>
-<tr><td>8</td><td><b>Which VSL does the setter send?</b></td><td class="q">Tonight: the "thank you page VSL" (#202784, #203024). Nov 25 and Dec 7: the 5 minute pre sales VSL (#145583, #197588). Dec 2: the iPad in home one is a different video (#174352).</td><td>Thank you page VSL for new leads after qualify; pre sales VSL for the 3 day nurture. Confirm.</td></tr>
+<tr><td>7</td><td><b class="ok">RESOLVED: reminder texts.</b> Reminder times</td><td class="q">Tonight: 24 hours, 2 hours, and at appointment time (#202786, #202842). Live since Nov 24: 24h, 12h, 3h plus night before and morning of confirm calls.</td><td>Steven #204155: by text, 72h out: 72h, 24h, 3h, 3 min before. 48h out: 48h, 24h, 3h, 3 min before. 24h out: 24h, 3h, 3 min before.</td></tr>
+<tr><td>8</td><td><b class="no">OPEN, new conflict: Steven vs ACQ AI.</b> Which VSL does the setter send?</td><td class="q">Tonight: the "thank you page VSL" (#202784, #203024). Nov 25 and Dec 7: the 5 minute pre sales VSL (#145583, #197588). Dec 2: the iPad in home one is a different video (#174352).</td><td>Steven #204155: "pre sales VSL but ask ACQ AI". ACQ AI: use the thank you page VSL, don't send the pre sales VSL (section 5). Steven's final call.</td></tr>
 <tr><td>9</td><td><b>"Booked but NOT confirmed" page</b></td><td class="q">Dec 2 he loved it ("We lit", #170659). Tonight: remove, it is an extra step (#203024).</td><td>Latest wins: remove it.</td></tr>
 <tr><td>10</td><td><b class="ok">RESOLVED: Instagram stats</b></td><td class="q">"maybe add some insta follower stats" (#202216).</td><td>Steven #203191: "Grok - 12,000 followers on Instagram". Proof reads "12,000 followers on Instagram".</td></tr>
-<tr><td>11</td><td><b class="ok">RESOLVED: phone on page 1</b></td><td class="q">The strip was the only tap to call number above the fold.</td><td>Steven #203191: "do not include our phone number on that first page". No phone on the lander. Open small point: keep the phone on the thank you page (after booking)? Needs a one word answer.</td></tr>
+<tr><td>11</td><td><b class="ok">RESOLVED: phone on page 1</b></td><td class="q">The strip was the only tap to call number above the fold.</td><td>Steven #203191: "do not include our phone number on that first page". No phone on the lander. Steven #204155: "6. Yes", keep the phone on the thank you page after booking.</td></tr>
 <tr><td>12</td><td><b>Advisor caveat</b></td><td class="q">"He didn\'t really watch the VSL so take that with a grain of salt" (#202480).</td><td>Apply the structure changes, but still check the VSL edits with ACQ.</td></tr>
 </table>
 
-<h2>5. What happens on your go ✅</h2>
+<h2 class="pb">5. ACQ AI answers (asked Thu Dec 10, 2:27 AM ET)</h2>
+<p class="small">Asked through the ACQ AI advisor chat with our funnel context (the 4 locked questions, the kept homeowner question, the removed decision maker question, the form flow). Full raw answers are saved next to this PDF in bw-reports/vsl-funnel-plan-dec9/. Quoted word for word below.</p>
+
+<h3 style="color:#fff;font-size:13px;margin:12px 0 4px">5a. Which VSL should the setter send after qualifying, and what job does it do?</h3>
+<div class="box red"><b>Conflict:</b> Steven (#204155): "great question - pre sales VSL but ask ACQ AI which VSL setter sends and what purpose it serves". <b>ACQ AI says the opposite: the thank you page VSL.</b> Steven decides.</div>
+<pre class="raw">Use the thank‑you page VSL. Don’t send the pre‑sales VSL.
+
+1. Which video &amp; what job it does
+
+At the point Amanda is texting, the lead is already:
+
+Aware of the problem (they opted in)
+Qualified on basics (zip, water type, homeowner)
+Booked / about to book an in‑home visit
+
+So the job of the video now is not lead gen. It is:
+
+Show rate: get them emotionally committed so they actually open the door.
+Both decision‑makers there: normalize “we both decide at the visit.”
+Pre‑frame Lex / the closer: authority, trust, and expectation of a decision.
+Remove repetitive explanation: anything Lex has to say every time goes in the VSL.
+
+That’s exactly what a post‑schedule / thank‑you VSL is for: between “booked” and “visit,” to pre‑sell and set the frame, which consistently increases show and close rates in appointment businesses.
+
+The pre‑sales Doug VSL is for cold traffic on the lander. Re‑sending it after a live qualification call is redundant and burns attention you need on the visit frame.
+
+2. Exact protocol: when &amp; how Amanda sends it
+
+A. While still on the phone (right after booking time is chosen)
+Script (spoken):
+“Cool, you’re locked in for [DAY] at [TIME].
+I’m gonna text you a super short 3‑minute video from Doug that shows exactly what we’ll do at your water test, what to look for, and how the options work.
+Can you watch that with [spouse’s name] before we come out? It just makes the visit way faster and easier because you’ll both already know the basics.”
+Get a “yes.” This sets the social contract that both decision‑makers watch it.
+
+B. Immediately after the call: SMS with link to the thank‑you VSL
+“hey it’s amanda w/ biscayne 🌊
+here’s that short video about what we’ll do at ur water test on [DAY] [TIME]:
+[LINK TO THANK‑YOU VSL]
+it’s ~3 min. watch it w/ [SPOUSE] so u both see what we’re testing + how the options work.
+reply DONE when u watch. reply STOP to opt out.”
+
+C. Night‑before manual reminder (re‑use VSL lightly)
+“hey it’s amanda w/ biscayne. still good for ur water test tomorrow at [TIME]?
+did u + [SPOUSE] get a chance to watch that short video yet?”
+If “no”:
+“no worries – here it is again: [LINK]. it’ll make tomorrow way smoother if u both watch it tonight.”
+
+D. 60‑minute prior text (no new link, just frame)
+“on our way at [TIME] for ur water test.
+goal is simple: test ur water, show u 2–3 clear options, and if 1 makes sense u can start clean water same/next day.
+u + [SPOUSE] still good to be there?”
+
+So:
+Video to send: the 3‑minute thank‑you / visit‑prep VSL.
+Primary purpose: increase show rate, get both homeowners present, and pre‑frame Lex as the expert coming to do a water test and present options so a yes/no decision at the visit feels normal.
+Mechanism: promise on the call, text immediately with clear “watch with spouse” instruction, then reference it in your night‑before and 60‑minute reminders.</pre>
+<p class="small"><b>Our check:</b> ACQ's suggested night before and 60 minute texts are extra touches on top of Steven's locked text cadence (72h / 48h / 24h / 3h / 3 min). We would not add them unless Steven says so. ACQ's SMS drafts include "reply STOP", and Steven earlier said "Don't add the reply Stop shit" (#197588), so we would leave that out. Hard rule still stands: the "Before Your Appointment" iPad video is never sent before the visit.</p>
+
+<h3 style="color:#fff;font-size:13px;margin:12px 0 4px">5b. Best wording for the install timing question</h3>
+<pre class="raw">You’re not overthinking this. This one question just needs to do BANT “T” (Timing) without over-committing them.
+
+From the playbooks, the pattern is: ask timing as a preference and use it to score/route leads, not as a promise.
+
+Here are 3 options. I’ll tell you which one I’d launch first.
+
+Option 1 – “If it makes sense…” (I’d launch this one)
+Question:
+If the plan and price make sense, when would you ideally want your new water system installed?
+Answer choices:
+As soon as possible (next 1–3 days)
+Within the next week
+Within the next 2–3 weeks
+In the next month or so
+Just researching / not sure yet
+Why this first:
+“If the plan and price make sense” removes the assumption they’re installing no matter what.
+“Ideally” makes it clearly about preference, not a commitment.
+Still gives you clean buckets for routing / scoring (first 3 = hot, “month or so” = nurture, “researching” = long-term).
+
+Option 2 – Problem-focused timing
+Question:
+How soon are you hoping to fix the water issues in your home?
+Answer choices:
+Right away (next few days)
+In the next 1–2 weeks
+In the next 3–4 weeks
+1–3 months from now
+Just checking options for now
+
+Option 3 – Identity / stage-based
+Question:
+Which best describes where you are right now?
+Answer choices:
+I’m ready as soon as you have an opening
+I’m planning to do this in the next couple of weeks
+I’ll probably do this in the next 1–3 months
+I’m just researching for now / no timeline yet
+
+What I’d do next
+Launch Option 1 on the VSL form.
+In Close, tag:
+“Hot timing” = first 3 options
+“Warm timing” = month
+“Cold timing” = researching
+Route “hot timing” to your best reps first and measure close rate and show rate by timing bucket (classic BANT usage).</pre>
+<p class="small">Live wording today: "When do you want it installed?" with This week / Within 30 days / 1 to 3 months / Just researching. Grok's recommendation: ACQ's option 1, for Steven to approve.</p>
+
+<h2>6. What happens on your go ✅</h2>
 <ol>
-<li>I answer the open questions in section 4 with your picks, and send you the 2 or 3 wordings for the install question and the setter line for the decision maker question.</li>
+<li>I get your picks on what is still open in section 4 (book button placement, the install wording from ACQ\'s 3 options, which VSL the setter sends) and draft the setter line for the decision maker question.</li>
 <li>I make items 1 to 9, 11, 14 in one version, screenshot before and after on phone and desktop, and send it to you before it goes live (unless you say push live).</li>
 <li>Items 12, 13 (setter script and sequences) come as exact copy first, nothing sends until you read it.</li>
 <li>Item 16 needs Doug or AG to re-cut the VSL. Viktor only gets involved if you want new branded visuals.</li>

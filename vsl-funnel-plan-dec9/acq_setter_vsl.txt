@@ -1,0 +1,83 @@
+# Q
+Biscayne Water, South Florida whole home water filtration (Miami-Dade, Broward, Palm Beach). Setter to in home closer model: paid Meta ads go to our VSL landing page (biscaynewater.com/vsl-lander) with a Doug founder VSL (4:50), then a 2 step form. Step 1 is first name, mobile, email. Step 2 questions, locked order: 1) zip code, 2) city water or well, 3) what bugs you most about your water (multi select), 4) when would you want it installed. We are also KEEPING a 5th question "do you own a single-family home in South Florida?". The "can everyone who decides be at the visit" question was removed from the form, our setter (Amanda) asks it on the phone. After the form they book an in home water test on Calendly and land on a thank you page that has a thank you page VSL on it (3 min).
+
+Question from our owner Steven: which VSL should our SETTER send to a lead after she qualifies them on the phone: the pre sales VSL (Doug, about 5 min long) or the thank you page VSL (about 3 min, watched after booking)? And what purpose does that VSL serve in the funnel (show rate, both decision makers there, pre framing the in home closer, etc.)? Give us a clear recommendation, the why, and exactly when and how the setter sends it (text, timing, what she says).
+
+# A (ACQ AI)
+Use the thank‑you page VSL. Don’t send the pre‑sales VSL.
+
+1. Which video & what job it does
+
+At the point Amanda is texting, the lead is already:
+
+Aware of the problem (they opted in)
+Qualified on basics (zip, water type, homeowner)
+Booked / about to book an in‑home visit
+
+So the job of the video now is not lead gen. It is:
+
+Show rate: get them emotionally committed so they actually open the door.
+Both decision‑makers there: normalize “we both decide at the visit.”
+Pre‑frame Lex / the closer: authority, trust, and expectation of a decision.
+Remove repetitive explanation: anything Lex has to say every time goes in the VSL. 
+$100M Playbook Lead Nurture, Page 31
+
+That’s exactly what a post‑schedule / thank‑you VSL is for: between “booked” and “visit,” to pre‑sell and set the frame, which consistently increases show and close rates in appointment businesses. 
+$100M Playbook Lead Nurture, Page 37
+
+The pre‑sales Doug VSL is for cold traffic on the lander. Re‑sending it after a live qualification call is redundant and burns attention you need on the visit frame.
+
+2. Exact protocol: when & how Amanda sends it
+
+A. While still on the phone (right after booking time is chosen)
+
+Script (spoken):
+
+“Cool, you’re locked in for [DAY] at [TIME].
+I’m gonna text you a super short 3‑minute video from Doug that shows exactly what we’ll do at your water test, what to look for, and how the options work.
+
+Can you watch that with [spouse’s name] before we come out? It just makes the visit way faster and easier because you’ll both already know the basics.”
+
+Get a “yes.” This sets the social contract that both decision‑makers watch it.
+
+B. Immediately after the call: SMS with link to the thank‑you VSL
+
+Tone in your brand voice, compliant window (9am–8pm), include STOP language:
+
+“hey it’s amanda w/ biscayne 🌊
+here’s that short video about what we’ll do at ur water test on [DAY] [TIME]:
+[LINK TO THANK‑YOU VSL]
+it’s ~3 min. watch it w/ [SPOUSE] so u both see what we’re testing + how the options work.
+reply DONE when u watch. reply STOP to opt out.”
+
+Purpose here:
+
+Re‑anchors the appointment (day/time)
+Frames it as “water test + options + decision together”
+Begins conditioning “we make the call at the visit” before price ever comes up
+
+C. Night‑before manual reminder (re‑use VSL lightly)
+
+This dovetails with the manual reminder cadence that boosts show rates. 
+$100M Playbook Lead Nurture, Page 36
+
+“hey it’s amanda w/ biscayne. still good for ur water test tomorrow at [TIME]?
+did u + [SPOUSE] get a chance to watch that short video yet?”
+
+If “no”:
+
+“no worries – here it is again: [LINK]. it’ll make tomorrow way smoother if u both watch it tonight.”
+
+D. 60‑minute prior text (no new link, just frame)
+
+“on our way at [TIME] for ur water test.
+goal is simple: test ur water, show u 2–3 clear options, and if 1 makes sense u can start clean water same/next day.
+u + [SPOUSE] still good to be there?”
+
+This reinforces: both DMs, decision today, and same/next‑day install.
+
+So:
+
+Video to send: the 3‑minute thank‑you / visit‑prep VSL.
+Primary purpose: increase show rate, get both homeowners present, and pre‑frame Lex as the expert coming to do a water test and present options so a yes/no decision at the visit feels normal.
+Mechanism: promise on the call, text immediately with clear “watch with spouse” instruction, then reference it in your night‑before and 60‑minute reminders.
