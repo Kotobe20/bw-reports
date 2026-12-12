@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BW sales cadence v2 (Dec 11 2026)</title><style>@page{size:Letter;margin:14mm}
+body{background:#0b1220;color:#e2e8f0;font-family:Helvetica,Arial,sans-serif;margin:0;padding:0 4px;font-size:12px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#0b1220}
+h1{color:#fff;font-size:22px;margin:0 0 4px}h2{color:#fff;font-size:16px;margin:0 0 8px}h3{color:#93c5fd;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 3px}
+.sub{color:#94a3b8;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;margin:6px 0}th{background:#16213a;color:#93c5fd;text-align:left;padding:6px;font-size:10.5px}
+td{border-bottom:1px solid #1e293b;padding:6px;font-size:11px;vertical-align:top}
+.g{color:#4ade80;font-weight:700}.y{color:#fbbf24;font-weight:700}.r{color:#f87171;font-weight:700}
+.box{background:#111b30;border:1px solid #243049;border-radius:8px;padding:10px 12px;margin:8px 0}
+.sec{background:#0f1a2e;border:1px solid #243049;border-radius:10px;padding:12px 14px;margin:14px 0}
+.f{font-family:Menlo,Consolas,monospace;background:#16213a;padding:4px 8px;border-radius:5px;color:#fde68a;display:inline-block}
+li{margin:3px 0}.small{color:#94a3b8;font-size:10.5px}tr{page-break-inside:avoid}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:9.5px;font-weight:700}
+.live{background:#14532d;color:#bbf7d0}.prop{background:#78350f;color:#fde68a}
+.copy{background:#16213a;border-left:3px solid #fbbf24;padding:6px 9px;margin:5px 0;font-size:11px;color:#f1f5f9}
+.copy b{color:#fde68a}.pb{page-break-before:always}
+code{font-family:Menlo,Consolas,monospace;color:#fde68a;font-size:10px;word-break:break-all}
+</style></head><body>
+<h1>Cadence v2: lengths, front loading, booking links, Amanda's order of work</h1>
+<div class=sub>Fri Dec 11 2026, 7:40 PM ET. Addendum to sales-cadence-dec11 (v1) for Steven (HSM #214582). Report only: no Close workflow, Zapier zap, sequence or lead was changed. <span class="tag live">LIVE</span> = running now. <span class="tag prop">PROPOSED</span> = needs an owner OK before anyone builds it.</div>
+
+<div class=box><b>Source.</b> ACQ AI (Acquisition.com advisor) was asked fresh tonight with our 4 lead types, the live lanes and Steven's 3 goals. Saved at /workspace/acq_ai/answers/20261211_192003.md. It cites $100M Playbook Lead Nurture pp. 11, 17, 28, 34, 45 and $100M Leads p. 116. We have not re-read those book pages ourselves. Where we disagree with it, this report says so. It gave no contact rate by attempt number even though we asked, so those numbers are not in here.</div>
+
+<div class=sec><h2>The answers in short</h2><ol>
+<li><b>how many days:</b> new lead EN, new lead SP and partial run a hot chase for <b>10 days</b>, then email only nurture. Booked in-home runs from booking to 1 day after the visit, plus a 3 day no show chase. Our live new lead lane runs 14 days, so cut the hot chase to 10.</li>
+<li><b>front load:</b> 3 touches on day 0 and day 1, then 2 a day on days 2 to 4 (6 calls and 4 texts by the end of day 3; today's first 4 days average 3.2 calls and 4.4 texts), with a free email every day. The 3 per 24h cap is met by one rule (section 3).</li>
+<li><b>booking links:</b> <b>yes.</b> ACQ AI says send the booking link by text and email to every lead who has not booked, starting in the first text and email, without waiting for a reply. Use the same Calendly event the lander books (section 4).</li>
+<li><b>Amanda's order:</b> hot replies first, then brand new leads, then unconfirmed in-homes for the next 48h, then days 1 to 4 never reached, then no shows, then days 5 to 10, then nurture (section 5).</li>
+<li><b>sub 60 s:</b> 2 fixes: alert at T+0, and the press-1 bridge once Twilio approves the profile (section 6).</li></ol></div>
+
+<div class=sec><h2>1. How long each cadence runs</h2>
+<table><tr><th>lead type</th><th>live today</th><th>ACQ AI</th><th>recommended <span class="tag prop">PROPOSED</span></th></tr>
+<tr><td>new lead EN</td><td>texts and emails to day 14, calls with no schedule</td><td>10 day hot chase, then weekly email to day 30, then monthly. No calls or texts after day 10 unless they reply</td><td><b>10 days hot</b>. Calls and texts end at day 10. Nurture: 1 email a week to day 30, then 1 a month, plus 1 text a month ("reply TEST"). Any reply makes the lead Hot Inbound</td></tr>
+<tr><td>new lead SP</td><td>same as EN, 0 of 5 got a day 2 call</td><td>10 days but "softer": from day 3 only 1 call or 1 text a day, SMS only from day 6</td><td><b>10 days hot, same grid as EN</b>, evening calls. <span class=y>We disagree with ACQ AI here:</span> our Spanish leads are under called, not over called (0 of 5 got a day 2 call), and no complaint data supports softening</td></tr>
+<tr><td>partial submit</td><td>Slack alert only, no lane</td><td>10 days. Days 0 to 4 like new lead EN with the booking link in every touch, days 5 to 10 three touches (2 emails, 1 text), then nurture</td><td><b>10 days hot</b> (new lane), then the same nurture. Stops the moment they book</td></tr>
+<tr><td>booked in-home</td><td>confirm, 24h, 2.5h texts, 2 emails</td><td>booking to 1 day after the visit. No show chase of 1 call + 1 text a day for 3 days, then weekly email for 4 weeks, then monthly</td><td><b>booking to visit + 1 day</b>, then showed = customer track. No show = <b>3 day chase</b>, then nurture</td></tr></table></div>
+
+<div class="sec pb"><h2>2. The front loaded schedule (new lead EN, SP and partial use this grid)</h2>
+<table><tr><th>day</th><th>calls</th><th>text</th><th>email (free)</th><th>touches</th></tr>
+<tr><td>D0</td><td>call 1 inside 60 s, call 2 at +60 to 90 s with the VM</td><td>text 1 right after, with the booking link</td><td>at T+0 to 5 min with the link (live: Doug VSL email at T+5 min; add the link)</td><td>3</td></tr>
+<tr><td>D1</td><td>late morning call, evening call (VM on one)</td><td>text 2 with link</td><td>EWG local water email (live)</td><td>3</td></tr>
+<tr><td>D2</td><td>late morning call</td><td>text 3 with link (proof)</td><td>new: proof email with link</td><td>2 (+1 reserve)</td></tr>
+<tr><td>D3</td><td>evening call</td><td>text 4 with link</td><td>"compare these 5 things" (live)</td><td>2 (+1 reserve)</td></tr>
+<tr><td>D4</td><td>afternoon call</td><td>text 5 decision makers (live copy EN9)</td><td></td><td>2</td></tr>
+<tr><td>D5 to D7</td><td>D5 call, D7 call</td><td>D6 text (dry skin, spots, bottled water)</td><td>D7 January / holidays email (move from D10)</td><td>1 a day</td></tr>
+<tr><td>D8 to D10</td><td>none</td><td>D10 last text "close out ur file" (reply TEST)</td><td>D9 proof email</td><td>1</td></tr>
+<tr><td>D11+</td><td colspan=4>nurture only: weekly email to day 30, then monthly. No calls or texts unless they reply.</td></tr></table>
+<div class=small>Totals D0 to D3: 10 calls and texts (6 calls, 4 texts) and 4 emails. Live today the first 4 days average 3.2 calls and 4.4 texts (18 English leads from Dec 7 and 8, not booked), mostly the automated texts, so the main change is about double the calls, put on a schedule. ACQ AI's own plan is 5 calls, 4 texts and 4 emails by day 3. Days 2 and 3 keep one slot in reserve for a lead who calls back or replies mid day.</div>
+<div class=box><b>Spanish (Eddie's lane):</b> same grid. Put every D1 to D4 evening call between 5 and 8 PM, family framing, invite the spouse or parents. WhatsApp only with written consent (it still counts toward the 3).<br>
+<b>Partial submits:</b> same grid. Texts open with "saw u started the form"; the email is "did the booking page cut out?". If they book, the in-home funnel takes over and this lane stops.</div>
+
+<h3>how front loading fits under the 3 per rolling 24h cap</h3>
+<div class=box><b>One rule:</b> each touch slot (first call, second call, text) is never earlier than 24 hours after the same slot the day before, and always inside 8 AM to 8 PM. If a slot would land after 8 PM it moves to the next morning. Then no 24 hour window can ever hold more than 3 touches, and the day to day times can still drift later, which spreads the dials across morning, afternoon and evening. Emails never count.<br>
+Checked with a worked example (lead arrives Mon 10:00 AM). No 24 hour window holds more than 3:</div>
+<table><tr><th>day</th><th>time</th><th>touch</th><th>touches in the 24h ending here (incl.)</th></tr><tr><td>D0</td><td>mon 10:00am</td><td>call 1 (bridge, 60s)</td><td>1</td></tr><tr><td>D0</td><td>mon 10:01am</td><td>call 2, double dial + VM</td><td>2</td></tr><tr><td>D0</td><td>mon 10:04am</td><td>text 1 + booking link</td><td>3</td></tr><tr><td>D1</td><td>tue 11:00am</td><td>call 3, late morning</td><td>1</td></tr><tr><td>D1</td><td>tue 5:00pm</td><td>call 4, evening, VM</td><td>2</td></tr><tr><td>D1</td><td>tue 6:00pm</td><td>text 2 + link</td><td>3</td></tr><tr><td>D2</td><td>wed 11:30am</td><td>call 5, late morning</td><td>3</td></tr><tr><td>D2</td><td>wed 6:15pm</td><td>text 3 + link (proof)</td><td>2</td></tr><tr><td>D3</td><td>thu 5:30pm</td><td>call 6, evening</td><td>2</td></tr><tr><td>D3</td><td>thu 6:45pm</td><td>text 4 + link</td><td>2</td></tr><tr><td>D4</td><td>fri 4:00pm</td><td>call 7, afternoon</td><td>3</td></tr><tr><td>D4</td><td>fri 7:00pm</td><td>text 5 (spouse)</td><td>2</td></tr></table>
+<div class=small>Evening leads: a lead that arrives at 7:30 PM gets calls 1 and 2 at once and the text at 8 AM next day; later days slide later in the day. After hours leads start at 8:00 AM.<br><span class=y>Open question for counsel:</span> do a lead's own replies and callbacks count toward the 3? v1 treats them as not counting (the reserve slots on D2 and D3 cover the risk). Calls are still not counted by any automation today; the in-home funnel counts texts only.</div></div>
+
+<div class="sec pb"><h2>3. Booked in-home: length and reminders</h2>
+<table><tr><th>when</th><th>touch</th><th>status</th></tr>
+<tr><td>at booking</td><td>confirm text (reply YES) + email</td><td><span class="tag live">LIVE</span></td></tr>
+<tr><td>T-24h</td><td>reminder text (reply MOVE) + email</td><td><span class="tag live">LIVE</span></td></tr>
+<tr><td>7 PM night before, no YES yet</td><td>Amanda confirm call, VM if no answer</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><td>T-2.5h</td><td>"david here, i've got u on the route" text</td><td><span class="tag live">LIVE</span></td></tr>
+<tr><td>start +10 min, nobody home</td><td>call + VM, then no show text 1</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><td>no show D1, D2</td><td>1 call + 1 text each day (reschedule offer with booking link)</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><td>no show D3</td><td>last text, then tag No Show and nurture (weekly email 4 weeks, then monthly)</td><td><span class="tag prop">PROPOSED</span></td></tr></table>
+<div class=small>ACQ AI also lists a morning of text. We do not add it: confirm + 24h + morning + 2.5h would be 4 in 24 hours. The night before call replaces it, and only for leads who never replied YES (24h text + call + 2.5h text = 3).</div></div>
+
+<div class="sec pb"><h2>4. Booking links by text and email</h2>
+<b>ACQ AI recommends it: yes.</b> Its points: make scheduling easy with no repeated fields; text gets attention, email carries the detail; day 0 link in the first text and first email for partials, EN and SP; days 1 to 3 link in every text and email; after day 4 link in all emails and some texts; do not wait for a reply first.
+<h3>which link <span class="tag prop">PROPOSED</span></h3>
+<ol><li>Event: the same Calendly in-home consult the lander books: <code>https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation</code> (read from the lander code, <code>CAL_URL</code>). Same event, same questions, same availability, same booking triggers (Close meeting, Cortana booked event, in-home funnel).</li>
+<li>Prefill exactly like the lander does (<code>calQuery</code>): <code>hide_gdpr_banner=1</code>, name, email, plus utm tags. Full link:<br><code>https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?hide_gdpr_banner=1&amp;name={first}&amp;email={email}&amp;utm_source=close&amp;utm_medium=sms&amp;utm_campaign=cadence-en&amp;utm_content=d1</code><br>with {first} and {email} filled from the Close lead in the template. The Close variable names for email and URL encoding need one test on a ZZTEST lead before first use.</li>
+<li><b>Honest caveat:</b> the lander shows its own day and time picker first and only falls back to the Calendly page. A Calendly link looks like the lander's fallback, not the custom picker. If Steven wants the custom picker, the link has to point at a lander booking step with the lead prefilled (a dev task for Viktor's side, not built).</li>
+<li><b>Attribution check:</b> the Calendly booked zap reads the UTM first and falls back to the lead's source label in Close. A booking with utm_source=close keeps the original source for lander leads (their label is set), but a Meta lead form lead with a blank source label could show as "Unknown". Fix before first send: one small zap change (treat utm_source=close as "use the lead's original source") and a ZZTEST booking. ZZTEST must stay out of the rep Slack channels.</li>
+<li>Optional: a short branded redirect (biscaynewater.com/book) so the text is not a 250 character URL.</li></ol>
+<h3>when it goes out <span class="tag prop">PROPOSED</span></h3>
+<table><tr><th>cadence</th><th>texts with the link</th><th>emails with the link</th></tr>
+<tr><td>new lead EN, SP, partial</td><td>D0, D1, D2, D3 (every text), then D6 and D10</td><td>every email, D0 to D9</td></tr>
+<tr><td>no show</td><td>D1, D2, D3</td><td>D1</td></tr>
+<tr><td>booked</td><td>only when they reply MOVE (the relay offers times); no link in the confirm or reminders</td><td>no</td></tr></table>
+<h3>copy</h3>
+<div class=copy><b>text D0 (first text, keeps the STOP line):</b> hey {first}, its amanda w/ biscayne water. just tried u about the free water test u asked for. u can grab a time here: {link} or tell me what works. (reply STOP to opt out)</div>
+<div class=copy><b>text D1:</b> {first} quick q, mornings or evenings better for ur free water test? u can also tap this and pick a time that works: {link} - amanda</div>
+<div class=copy><b>text D3:</b> still want us to test ur tap water and show u whats in it? takes 45 to 60 min at ur sink, no cost. pick a time here if u want to: {link} - amanda</div>
+<div class=copy><b>email line (every email):</b> Pick a time for your free in-home water test (45 to 60 minutes, no cost, no obligation): {link}</div>
+<div class=copy><b>texto español (D0, eddie):</b> hola {first}, le habla eddie de biscayne water. le llamé por la prueba de agua gratis que pidió. puede escoger la hora aquí: {link} o dígame qué le queda mejor. (responda STOP para no recibir mensajes)</div>
+<div class=small>We did not copy ACQ AI's "last spots this week" line: we have no limited spots claim to back it. Every text carries a name and a way to opt out on the first one only, as in the live lanes.</div></div>
+
+<div class="sec pb"><h2>5. Amanda's daily order of work (goal 3)</h2>
+<table><tr><th>#</th><th>bucket</th><th>Close view</th><th>status</th></tr>
+<tr><td>1</td><td>hot inbound: anyone who texted back or called back</td><td>🔥 HOT INBOUND (live) with 📩 SMS REPLIES INBOX</td><td><span class="tag live">LIVE</span></td></tr>
+<tr><td>2</td><td>brand new leads, under 5 min, then the rest of the first 24h</td><td>⚡ P1 SPEED TO LEAD (leads created in the last 24h). The alert or bridge handles the first minute</td><td><span class="tag live">LIVE</span></td></tr>
+<tr><td>3</td><td>booked in-homes in the next 48h with no YES</td><td>new view: In-home appt in 48h, no YES reply</td><td><span class="tag prop">NEW VIEW</span></td></tr>
+<tr><td>4</td><td>days 1 to 4, no live conversation yet, fewer than 8 calls</td><td>⚡ 8 DIALS IN 4 DAYS (live) and ⚡ P3 SPEED TO LEAD (1 to 3 days, no call in 3h)</td><td><span class="tag live">LIVE</span></td></tr>
+<tr><td>5</td><td>no shows and reschedules</td><td>new view: In-home appt passed, not marked sold or lost (close to the live 🧭 BOOKED IN-HOME, VISIT PASSED, NO RESULT)</td><td><span class="tag prop">NEW VIEW</span></td></tr>
+<tr><td>6</td><td>days 5 to 10</td><td>⚡ P4 and ⚡ P5 SPEED TO LEAD</td><td><span class="tag live">LIVE</span></td></tr>
+<tr><td>7</td><td>nurture callbacks</td><td>⚡ P6 Pipeline Clean-Up (10+ days)</td><td><span class="tag live">LIVE</span></td></tr></table>
+<div class=small>Eddie uses the same order on the SP twins of each view. Rule from ACQ AI: if anything is in buckets 1 to 3, stop and work it first.</div>
+<h3>a day for about 25 new leads (8 AM to 8 PM)</h3>
+<table><tr><th>time</th><th>work</th></tr>
+<tr><td>8:00 to 11:00</td><td>buckets 1 and 2 only: hot replies, press-1 connects, new leads. Overnight leads get their 8:00 AM first touches</td></tr>
+<tr><td>11:00 to 1:00</td><td>bucket 3 (confirm tomorrow's visits), then bucket 4 (day 1 late morning calls)</td></tr>
+<tr><td>1:00 to 3:00</td><td>finish bucket 4, then bucket 5 (rebook yesterday's no shows)</td></tr>
+<tr><td>3:00 to 5:00</td><td>day 2 to 4 follow ups, bucket 6</td></tr>
+<tr><td>5:00 to 8:00</td><td>evening call block (day 1 to 4 second calls, Spanish households), night before confirm calls, late new leads and hot replies</td></tr></table>
+<div class=small>ACQ AI's version ended at 6 PM; we run to 8 PM because evening is when the day 1 to 3 second calls and the Spanish households answer.</div></div>
+
+<div class="sec"><h2>6. The sub 60 second path (goal 1)</h2>
+<ol><li><b>fix 1: alert at T+0 <span class="tag prop">PROPOSED</span>.</b> Today the Speed To Lead zap waits 90 s (booked guard) before it posts to Slack, and Amanda's text alert fires off that post, so it lands a median 121 s after the lead (47 leads, Dec 9 to 11). Trigger her text alert on the new lead itself and keep the 90 s guard only on the Slack post. One zap change, saves about 2 minutes.</li>
+<li><b>fix 2: the press-1 bridge <span class="tag prop">BUILT, WAITING ON TWILIO</span>.</b> Rings Amanda's cell for 20 s ("press 1"), then dials the lead with her Close number as caller ID, about 10 to 20 s after the lead lands. 8 AM to 8 PM only, max 3 calls per 24h, no recording. Waiting on Twilio to approve the business profile; then number purchase, caller ID check, a backup rep for Spanish, and a ZZTEST test call. Nothing rings Amanda without asking her first.</li>
+<li>Until then: she keeps 🔥 HOT INBOUND and ⚡ P1 open all day, taps the number in the alert, double dials with the VM on call 2, and the text goes right after. Record a Close voicemail drop in English and Spanish (a normal VM on a placed call, not ringless).</li></ol></div>
+
+<div class="sec"><h2>7. Guardrails (unchanged)</h2>
+<ol><li>calls and texts 8 AM to 8 PM ET only.</li><li>at most 3 calls and texts to one lead in any rolling 24h (rule in section 2). Emails do not count. Open question: lead started replies.</li><li>STOP, alto, baja end every lane. First text carries the opt out line.</li><li>no ringless voicemail.</li><li>never 561-375-2133.</li><li>same rep line for a lead's whole thread. ZZTEST never posts in rep channels.</li></ol>
+<div class=small>Amanda's version of this (her daily views and scripts) goes to the BW CRM Hygiene group once Steven approves. Nothing in this report is built or live until an owner says so.</div></div>
+</body></html>
