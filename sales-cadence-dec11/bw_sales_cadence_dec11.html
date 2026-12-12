@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BW sales cadence, 4 lead types (Dec 11 2026)</title><style>@page{size:Letter;margin:14mm}
+body{background:#0b1220;color:#e2e8f0;font-family:Helvetica,Arial,sans-serif;margin:0;padding:0 4px;font-size:12px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#0b1220}
+h1{color:#fff;font-size:22px;margin:0 0 4px}h2{color:#fff;font-size:16px;margin:0 0 8px}h3{color:#93c5fd;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 3px}
+.sub{color:#94a3b8;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;margin:6px 0}th{background:#16213a;color:#93c5fd;text-align:left;padding:6px;font-size:10.5px}
+td{border-bottom:1px solid #1e293b;padding:6px;font-size:11px;vertical-align:top}
+.g{color:#4ade80;font-weight:700}.y{color:#fbbf24;font-weight:700}.r{color:#f87171;font-weight:700}
+.box{background:#111b30;border:1px solid #243049;border-radius:8px;padding:10px 12px;margin:8px 0}
+.sec{background:#0f1a2e;border:1px solid #243049;border-radius:10px;padding:12px 14px;margin:14px 0}
+.f{font-family:Menlo,Consolas,monospace;background:#16213a;padding:4px 8px;border-radius:5px;color:#fde68a;display:inline-block}
+li{margin:3px 0}.small{color:#94a3b8;font-size:10.5px}tr{page-break-inside:avoid}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:9.5px;font-weight:700}
+.live{background:#14532d;color:#bbf7d0}.prop{background:#78350f;color:#fde68a}.no{background:#7f1d1d;color:#fecaca}
+.copy{background:#16213a;border-left:3px solid #fbbf24;padding:6px 9px;margin:5px 0;font-size:11px;color:#f1f5f9}
+.copy b{color:#fde68a}
+.pb{page-break-before:always}
+</style></head><body>
+<h1>Biscayne Water sales cadence: in-home, partial submit, new-lead, new-lead-sp</h1>
+<div class=sub>Built Fri Dec 11 2026, 7:30 PM ET for Steven (HSM #214507). Report only: no Close workflow, Zapier zap, sequence or lead was changed. <span class="tag live">LIVE</span> = running in Close or Zapier right now (checked by API tonight). <span class="tag prop">PROPOSED</span> = needs an owner OK before anyone builds it.</div>
+
+<div class=box><b>Sources checked tonight</b><br>
+1. Close API: all 15 workflows (sequences) with step timing, trigger rules and template text; 54 smart views; 54 leads created Dec 9 to Dec 11 with every call, text and email on them; org text log for Dec 11.<br>
+2. Zapier: 55 workflows, code read for Speed To Lead Slack, per-lead alert, partial submit, missed call text back, in-home funnel (/home/box/ihfunnel_dec11).<br>
+3. Slack: #partial-submit-leads, #new-lead-sp, #in-home-appointments posts (read only).<br>
+4. ACQ AI (Acquisition.com advisor), asked fresh tonight (answer saved /workspace/acq_ai/answers/20261211_190530.md) plus its Dec 8 speed to lead and no-show answers and its Dec 11 booking confirmation answer. It cites $100M Playbook Lead Nurture pp. 11, 19 to 37 and $100M Leads pp. 115 to 116. Treat it as advice; where it conflicted with our facts (it said a 30 to 40 min visit and "no money due until install"), the copy below uses ours (45 to 60 min, no payment due at the visit).</div>
+
+<div class=sec><h2>The 6 things that matter most</h2>
+<ol>
+<li><b>sub 60 seconds is not possible on today's alert path.</b> The Speed To Lead zap waits 90 s on purpose (booked guard) before it posts to Slack, and Amanda's text alert fires off that post. Measured Dec 9 to 11: post lands a median <b>121 s</b> after the lead is created (n=47, fastest 59 s, slowest 638 s). First call median 3.0 min for English leads; 0 of 24 business hours leads were called inside 1 min, 17 of 24 inside 5 min.</li>
+<li><b>partial submits get no cadence at all.</b> They have no Lead Type, so no workflow enrolls them: 0 texts, 0 emails. The only one this week (Federico, Dec 11) got his first call at 94 min; the Slack post itself went out 10 min after he dropped (the zap waits up to 600 s for a Calendly booking).</li>
+<li><b>day 2+ calling is thin.</b> Only 7 of 36 English leads and 0 of 5 Spanish leads got a call on day 2. Steven's own "⚡ 8 DIALS IN 4 DAYS" view is the right target; today it is not being worked.</li>
+<li><b>the first 24 hours go over our 3 touch cap.</b> Example Ben W. (Dec 11): 4 calls + 3 texts in 4.4 hours. The English lane alone sends 3 texts in the first 4 hours (T+1m, T+1h, T+4h) before any call is counted.</li>
+<li><b>in-home has no human backstop.</b> The new funnel (live today) sends confirm, 24h and 2.5h texts plus 2 emails. Missing: a call the night before when they never replied YES, a no-show play, and fast catch of cancel texts (Daniella texted cancel at 4:04 PM today; Calendly and Close still show her booked).</li>
+<li><b>3 copy and rule slips to fix.</b> Out-of-area auto replies (EN + ES) still say "we only serve miami-dade and broward" (Palm Beach is in area since Nov 30). Missed call text back sends until 9 PM (our rule is 8 PM). Jon (Dec 10) got 0 delivered texts: both lane texts show status error on 786-823-3955.</li>
+</ol></div>
+
+<div class="sec"><h2>1. Amanda's sub 60 second path</h2>
+<h3>live today <span class="tag live">LIVE</span></h3>
+<table><tr><th>#</th><th>step</th><th>timing (measured)</th><th>who / what</th></tr>
+<tr><td>1</td><td>lead lands in Close (Meta form, VSL lander, Google)</td><td>T+0</td><td>auto</td></tr>
+<tr><td>2</td><td>English lane text 1 from Amanda's 786-823-3955 ("is this the best number")</td><td>T+1 to 5 min</td><td>auto, Close workflow</td></tr>
+<tr><td>3</td><td>Speed To Lead zap waits 90 s, then posts to #new-lead, #new-lead-sp or #in-home-appointments (VSL lander leads) tagging Amanda</td><td>median T+121 s</td><td>auto, Zapier</td></tr>
+<tr><td>4</td><td>per-lead alert texts Amanda's cell + Steven from 786-957-7721 with tap-to-call number and Close link; email to amanda@ and steven@</td><td>right after step 3, about T+2 min</td><td>auto, Zapier</td></tr>
+<tr><td>5</td><td>Amanda opens the Close link and dials (she usually double dials: 2 calls in the same minute)</td><td>median T+3.0 min</td><td>manual</td></tr>
+<tr><td>6</td><td>if the lead texts back: Hot Inbound = Yes, lead tops the shared view "🔥 HOT INBOUND (lead texted, call now, newest first)"; non-lane leads also get a 5 min call task; lane replies get an AI reply read + task</td><td>seconds after the reply</td><td>auto flag, manual call</td></tr>
+</table>
+<h3>what the press-1 bridge adds <span class="tag prop">BUILT, WAITING ON TWILIO</span></h3>
+<ol><li>Fires straight off the Close lead.created webhook, so it skips the 90 s Slack wait.</li>
+<li>Rings Amanda's cell for 20 s: "new biscayne water lead, press 1". She presses 1 and the lead is dialed with her Close caller ID. Target: lead's phone ringing about 10 to 20 s after submit.</li>
+<li>8 AM to 8 PM only, max 3 calls per 24h, no recording. After hours leads queue for 8:00 AM.</li>
+<li>Status: Worker bw-call-bridge v2 deployed in dry run, ZZTEST only. Twilio account is upgraded; the business profile is under Twilio review, so the bridge number can't be bought yet. Still open after approval: buy number, verify Amanda's caller IDs, Close write path for logging, a backup rep (Eddie's cell for Spanish), test call on ZZTEST.</li></ol>
+<h3>until the bridge is live <span class="tag prop">PROPOSED</span></h3>
+<ol><li>Fire Amanda's text alert at lead.created (T+0) instead of after the Slack post. The Slack post can keep its 90 s booked guard. One zap change, cuts about 2 min.</li>
+<li>Amanda keeps two Close tabs open 8 AM to 8 PM: "⚡ P1 SPEED TO LEAD" and "🔥 HOT INBOUND". New lead alert = tap the number in the text, double dial, drop VM on call 2, done.</li>
+<li>Record a Close voicemail drop (EN and ES) so call 2 leaves the 20 s VM in one click. This is a normal VM left on a placed call, not ringless VM.</li>
+<li>Track daily: % of 8 AM to 8 PM leads called inside 60 s (ACQ goal 90%+), contact rate in the first 15 min, set rate, show rate.</li></ol>
+</div>
+
+<div class="sec"><h2>2. Compliance guardrails (apply to every lane)</h2>
+<ol><li><b>hours:</b> calls and texts only 8:00 AM to 8:00 PM ET. After hours leads get the instant email and the thank-you page only; the first call and text go at 8:00 AM. <span class="r">Fix:</span> missed call text back runs to 9 PM today.</li>
+<li><b>3 per 24h:</b> max 3 calls + texts combined to one lead in any rolling 24 hours (Florida FTSA rule we follow). Emails don't count. Replies inside a conversation the lead started are treated as not counting; get counsel to confirm that point. The in-home funnel already counts texts; calls are not counted anywhere yet.</li>
+<li><b>STOP:</b> first text a lead ever gets carries "reply STOP to opt out" (Steven #195562); STOP, alto, baja, unsubscribe etc. end every lane, every zap skips opted-out numbers, mark the lead and never text again. Example tonight: Sherina W. sent STOP at 5:55 PM and her lead moved to Not Interested.</li>
+<li><b>no ringless voicemail</b> without written consent. VM is only left on a call we actually place.</li>
+<li><b>never 561-375-2133</b> (flagged "Scam" on RoboKiller). Only 1 text went from it on Dec 11 (an old reminder for Kevin, scheduled at 12:16 AM, sent 8:00 AM) and the new in-home funnel blocks it in code.</li>
+<li>same rep line for a lead's whole thread (Amanda 786-823-3955, Eddie 561-786-0767). ZZTEST stays out of rep channels.</li></ol></div>
+
+<div class="sec pb"><h2>3. new-leads (English full form)</h2>
+<h3>live cadence <span class="tag live">LIVE</span> workflow "[Blitz v2] English new-lead texts + emails (Amanda) v2 lane" + "Doug emails (info@)"</h3>
+<table><tr><th>when</th><th>touch</th><th>channel / line</th><th>auto?</th></tr>
+<tr><td>T+1 min</td><td>text 1 "is this the best number" + STOP line</td><td>SMS, 786-823-3955</td><td>auto</td></tr>
+<tr><td>T+2 to 5 min</td><td>double dial</td><td>call, Amanda's dialer lines</td><td>manual</td></tr>
+<tr><td>T+5 min</td><td>Doug VSL email</td><td>email, info@</td><td>auto</td></tr>
+<tr><td>T+1h</td><td>text 2 city water or well</td><td>SMS 3955</td><td>auto</td></tr>
+<tr><td>T+4h</td><td>text 3 kitchen sink test, mornings or evenings</td><td>SMS 3955</td><td>auto</td></tr>
+<tr><td>D1</td><td>text 4 dry skin, spots, bottled water; EWG local water email 2h later</td><td>SMS + email</td><td>auto</td></tr>
+<tr><td>D2</td><td>text 5 1000+ homes, 5 stars + Calendly</td><td>SMS</td><td>auto</td></tr>
+<tr><td>D3</td><td>"compare these 5 things" email</td><td>email</td><td>auto</td></tr>
+<tr><td>D4 / D7 / D10 / D14</td><td>spouse text / "close out ur file" + EWG / Doug holidays email / last text</td><td>SMS + email</td><td>auto</td></tr>
+<tr><td>any day</td><td>more calls</td><td>call</td><td>manual, no schedule; 7 of 36 got a day 2 call</td></tr></table>
+<div class=small>Lane runs 8 AM to 8 PM ET, 7 days. Stops when booked (In-home appt booked? = Yes), on reply (stop guard every 10 min) or STOP.</div>
+<h3>gaps vs ACQ AI</h3>
+<ol><li>ACQ: call inside 60 s, double dial 60 to 90 s later, VM on call 2, text right after. That is the full 3 touches for day 0. We send 3 texts in 4 hours and stack calls on top.</li>
+<li>ACQ: scheduled calls every day for the first week, late morning and early evening. We have no call schedule after the first hour.</li>
+<li>No voicemail script or VM drop in use.</li></ol>
+<h3>recommended cadence <span class="tag prop">PROPOSED</span> (8 dials in 4 days, never over 3 calls+texts per rolling 24h)</h3>
+<table><tr><th>day</th><th>calls / VM</th><th>text</th><th>email (free)</th></tr>
+<tr><td>D0</td><td>call 1 inside 60 s (bridge), call 2 at +60 to 90 s with VM</td><td>text 1 right after the VM</td><td>Doug VSL email at T+5 min (keep)</td></tr>
+<tr><td>D1 (24h+ after D0)</td><td>call 3 late morning, call 4 5 to 7:30 PM (VM on one)</td><td>text 2</td><td>EWG local water email (keep)</td></tr>
+<tr><td>D2</td><td>call 5, call 6 evening</td><td>text 3 (proof + Calendly)</td><td>"compare these 5 things" (keep)</td></tr>
+<tr><td>D3</td><td>call 7, call 8 evening</td><td>none</td><td>none</td></tr>
+<tr><td>D4</td><td>call 9</td><td>text 4 spouse / decision makers (keep EN9)</td><td></td></tr>
+<tr><td>D7</td><td>call 10</td><td>"should i close out ur file" (keep EN10)</td><td>holidays / January email (move from D10)</td></tr>
+<tr><td>D10, D14</td><td>none</td><td>D10 nudge, D14 last text (keep EN12)</td><td></td></tr>
+<tr><td>after D14</td><td colspan=3>long term nurture: 1 email a week, 1 text a month ("reply TEST"). Any reply = Hot Inbound, call now.</td></tr></table>
+<div class=small>Build changes this needs (owner OK): drop the T+1h and T+4h texts from day 0 (move to D1 and D2), add Close call tasks or a dial view per day, count calls toward the 3 cap. The day blocks slide so each one starts at least 24h after the previous block.</div>
+<h3>copy (English, Amanda)</h3>
+<div class=copy><b>text 1 (D0, after the VM):</b> hey {first}, its amanda w/ biscayne water. just tried u about the free water test u asked for. is now ok for a quick 2 min call, or what time today is better? (reply STOP to opt out)</div>
+<div class=copy><b>text 2 (D1):</b> {first} easiest next step is a water test right at ur kitchen sink. 45 to 60 min, no cost, no obligation. are mornings or evenings better for u this week? - amanda</div>
+<div class=copy><b>text 3 (D2):</b> fyi, we've done this for 1000+ south florida homes, 5 stars. the test is at ur sink so u see the results urself. want me to grab u a time? calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - amanda</div>
+<div class=copy><b>voicemail (20 s, call 2):</b> hey {first}, it's amanda with biscayne water. you just asked about a free water test for your home in {city}. i'm the one who sets those up and i've got openings as soon as {day}. call or text me back at this number and i'll hold a spot for you. again, amanda with biscayne water.</div>
+<div class=copy><b>email (D1 or D2), subject:</b> your free water test in {city}<br><b>body:</b> Hi {first}, this is Amanda from Biscayne Water. You asked about a free water test for your home in {city}. Here's how it works: a water specialist tests your water right at your kitchen sink, shows you the results on the spot, and if it makes sense, walks you through options built for South Florida water. It takes 45 to 60 minutes, there's no cost and no obligation, and no payment is due at the visit. We've done this for 1,000+ South Florida homes (5 stars). Reply MORNING, AFTERNOON or EVENING and I'll text you two times, or pick one here: calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. Talk soon, Amanda, Biscayne Water</div>
+</div>
+
+<div class="sec pb"><h2>4. new-leads-sp (Spanish full form)</h2>
+<h3>live cadence <span class="tag live">LIVE</span> "[Blitz v2] Spanish new-lead texts + emails (Eddie)"</h3>
+<table><tr><th>when</th><th>touch</th><th>line</th><th>auto?</th></tr>
+<tr><td>T+1 min</td><td>text 1 "¿en qué ciudad vive?" + STOP line</td><td>SMS, Eddie 561-786-0767</td><td>auto</td></tr>
+<tr><td>T+2 to 3 min</td><td>call (often only 1)</td><td>Eddie or Amanda</td><td>manual</td></tr>
+<tr><td>T+10 min</td><td>welcome email (how the visit works)</td><td>email</td><td>auto</td></tr>
+<tr><td>T+1h, T+3h</td><td>text 2 "¿le llamo o seguimos por texto?", text 3 city or well</td><td>SMS 0767</td><td>auto</td></tr>
+<tr><td>D1, D2, D3, D5, D7, D9, D14</td><td>texts (garrafones / cloro, kitchen test, decision makers, close file + EWG, last text) and emails (FIU PFAS D2, January D7)</td><td>SMS + email</td><td>auto</td></tr></table>
+<div class=small>Measured Dec 9 to 11 (n=5): first call median 2.6 min, 1.4 calls in the first 24h, <b>0 of 5</b> got a day 2 call, 1 of 5 shows no delivered text. Lane replies make a 5 min task for Eddie (seen in #new-lead-sp).</div>
+<h3>gaps vs ACQ AI</h3>
+<ol><li>Same day 0 problem: 3 texts in 3 hours plus calls.</li><li>Almost no calls after the first hour.</li><li>ACQ for Spanish households: put calls 5 to 8 PM when the family is home, family framing, invite spouse or parents, WhatsApp only with written consent (still counts toward the 3).</li><li>Spanish email copy also says "Miami-Dade y Broward"; add Palm Beach.</li></ol>
+<h3>recommended cadence <span class="tag prop">PROPOSED</span></h3>
+<div class=box>Same 8 dials in 4 days grid as English, with these changes: Eddie owns it (bridge rings Eddie's cell first, Amanda as backup once his cell is in the roster); call 2 each day goes 5 to 8 PM; texts in usted, signed eddie; the D2 FIU PFAS email and D7 January email stay.</div>
+<h3>copy (Spanish, Eddie)</h3>
+<div class=copy><b>texto 1 (D0):</b> hola {first}, le habla eddie de biscayne water. le acabo de llamar por la prueba de agua gratis que pidió. ¿le queda bien una llamada de 2 minutos ahora, o a qué hora le llamo hoy? (responda STOP para no recibir mensajes)</div>
+<div class=copy><b>texto 2 (D1):</b> {first}, la prueba es en su cocina, frente a usted. 45 a 60 min, sin costo y sin compromiso. ¿le queda mejor entre semana o el fin de semana? - eddie</div>
+<div class=copy><b>texto 3 (D2):</b> para que nadie tenga que explicarlo después, lo ideal es que estén todos los que deciden en la casa, su pareja o sus papás. ¿qué día pueden estar juntos? aquí puede escoger la hora: calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - eddie</div>
+<div class=copy><b>buzón de voz (20 s):</b> hola {first}, le habla eddie de biscayne water. usted pidió una prueba de agua gratis para su casa en {ciudad}. yo coordino esas visitas y tengo horarios desde el {día}. llámeme o escríbame a este número y le aparto un espacio. otra vez, eddie de biscayne water.</div>
+<div class=copy><b>correo, asunto:</b> su prueba de agua gratis en {ciudad}<br><b>texto:</b> Hola {first}, le escribe Eddie de Biscayne Water. Usted pidió una prueba de agua gratis para su casa en {ciudad}. Así funciona: un especialista prueba el agua en su fregadero, frente a usted, le enseña los resultados en el momento y, si tiene sentido, le explica opciones hechas para el agua del sur de la Florida. Son de 45 a 60 minutos, sin costo, sin compromiso y sin pagar nada el día de la visita. Lo ideal es que estén todos los que deciden en la casa. Responda MAÑANA, TARDE o NOCHE y le mando dos horarios, o escoja uno aquí: calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. Saludos, Eddie, Biscayne Water</div>
+</div>
+
+<div class="sec pb"><h2>5. partial submits (VSL lander, gave name, phone, email, did not book)</h2>
+<h3>live cadence <span class="tag live">LIVE</span></h3>
+<table><tr><th>when</th><th>touch</th><th>auto?</th></tr>
+<tr><td>T+90 s, or T+10 min if Calendly was still possible</td><td>Slack post to private #partial-submit-leads tagging Amanda ("call within 60 seconds"), then text + email alert to Amanda and Steven</td><td>auto</td></tr>
+<tr><td>whenever</td><td>Amanda calls</td><td>manual</td></tr>
+<tr><td>never</td><td><span class=r>no text, no email, no lane</span> (Lead Type is blank, so no workflow enrolls them)</td><td>none</td></tr></table>
+<div class=small>Measured: 1 partial in Close Dec 9 to 11 (Federico, step 1 only): Slack post 10 min after drop, first call 94 min, 0 texts, 0 emails. Two kinds land here: step 1 only (no answers yet) and "finished the questions, not qualified, Calendly never shown".</div>
+<h3>gaps vs ACQ AI</h3>
+<ol><li>ACQ: partials get the same day 0 triple (2 calls + 1 text) right away, opened with "u started the form but didn't finish", and a concierge offer: "want me to just book it for u?"</li><li>Run days 0 to 5, then 2 more texts (D7, D10), then nurture.</li><li>Sell the free test and answers, not the system.</li></ol>
+<h3>recommended cadence <span class="tag prop">PROPOSED</span></h3>
+<table><tr><th>day</th><th>calls / VM</th><th>text</th><th>email</th></tr>
+<tr><td>D0</td><td>call 1 inside 60 s (they were on the page a minute ago; bridge, or alert at T+0), call 2 at +60 to 90 s with VM</td><td>text 1 "saw u started"</td><td>"did the booking page cut out?"</td></tr>
+<tr><td>D1</td><td>call 3, call 4 evening</td><td>text 2 with Calendly</td><td></td></tr>
+<tr><td>D2</td><td>call 5</td><td>text 3 (the question they skipped)</td><td></td></tr>
+<tr><td>D3, D5</td><td>D3 call 6</td><td>D5 text</td><td>D3 EWG local water email</td></tr>
+<tr><td>D7, D10</td><td>none</td><td>D7, D10 texts</td><td>D7 proof email</td></tr>
+<tr><td>after D10</td><td colspan=3>nurture (weekly email, monthly text). If they book at any point, the in-home funnel takes over and this lane stops.</td></tr></table>
+<div class=small>Build changes (owner OK): set Lead Type from the lander's Language answer on partials; new "partial" lane workflow; send the alert at T+0 and let the 10 min Calendly check run in parallel. Not qualified partials (renter, just researching) get the softer water-report angle, still called once.</div>
+<h3>copy (English, Amanda; Spanish partials use the same lines translated and Eddie)</h3>
+<div class=copy><b>text 1 (D0):</b> hey {first}, its amanda w/ biscayne water. saw u started the free water test form but didn't get to pick a time. totally fine. want me to just text u 2 times that work and book it for u? (reply STOP to opt out)</div>
+<div class=copy><b>text 2 (D1):</b> {first} it takes about 30 sec to finish, or i can do it for u. here's the link if thats easier: calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - amanda</div>
+<div class=copy><b>text 3 (D2):</b> quick one so i send the right specialist: is ur home on city water or a well? - amanda</div>
+<div class=copy><b>voicemail (20 s):</b> hey {first}, it's amanda with biscayne water. looks like the booking page cut off before you picked a time for your free water test. no stress. call or text me back at this number and i'll lock in a time in 30 seconds. amanda, biscayne water.</div>
+<div class=copy><b>email, subject:</b> did the booking page cut out?<br><b>body:</b> Hi {first}, it looks like you started booking your free in-home water test but didn't get to pick a time. No problem. You can finish in about 30 seconds here: calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. Or just reply with a day and MORNING, AFTERNOON or EVENING and I'll book it for you. The test is 45 to 60 minutes at your kitchen sink, no cost and no obligation. Amanda, Biscayne Water</div>
+</div>
+
+<div class="sec pb"><h2>6. in-home leads (booked)</h2>
+<h3>live cadence <span class="tag live">LIVE since Dec 11</span> "BW in-home funnel" (Close meeting + Calendly triggers + hourly sweep); old In-home v2 workflows paused</h3>
+<table><tr><th>when</th><th>touch</th><th>line</th><th>auto?</th></tr>
+<tr><td>at booking (or 8 AM if booked overnight)</td><td>confirm text: day, time, VSL link, "reply YES to confirm that time + that all homeowners can be there"; confirm email with details, VSL and prep list</td><td>rep's own line (default Amanda 786-823-3955), email</td><td>auto</td></tr>
+<tr><td>T-24h</td><td>reminder text with David's name ("reply MOVE to reschedule") + reminder email</td><td>same line</td><td>auto</td></tr>
+<tr><td>T-2.5h</td><td>"david here, i've got u on the route" text, access to garage / shutoff</td><td>same line</td><td>auto</td></tr>
+<tr><td>on reply</td><td>relay handles YES and MOVE; STOP ends it; Slack #in-home-appointments post + alert to Amanda and Steven</td><td></td><td>auto + manual</td></tr>
+<tr><td>cancel in Calendly</td><td>scheduled texts and emails removed</td><td></td><td>auto</td></tr></table>
+<div class=small>Rules in code: 8 AM to 8 PM, max 3 texts per 24h, never 561-375-2133, Spanish versions sent when Lead Type is Spanish.</div>
+<h3>gaps vs ACQ AI</h3>
+<ol><li>ACQ: if no YES by the night before, a human calls to confirm (and reschedules on the spot if they wobble). Not in place.</li><li>No no-show play: call + text within 5 to 10 min of the start time, then a 3 day reschedule mini lane.</li><li>Cancel by text isn't caught fast (Daniella today). Any "cancel" reply should alert Amanda and stop the funnel.</li><li>Reschedules: book the new time on the same call (BAMFAM) and re-arm the reminders.</li><li>Track show rate by "replied YES" vs "no reply". ACQ also suggests a card on file with a small no-show fee; owner decision, not proposed here.</li></ol>
+<h3>recommended additions <span class="tag prop">PROPOSED</span> (keep everything live above)</h3>
+<table><tr><th>when</th><th>touch</th><th>auto?</th></tr>
+<tr><td>7 PM night before, only if no YES</td><td>Amanda confirm call (VM if no answer). This fits the 3 cap with the 24h and 2.5h texts</td><td>Close task, manual call</td></tr>
+<tr><td>start + 10 min, no answer at the door</td><td>David texts the office; Amanda calls + sends no-show text 1</td><td>manual (task auto)</td></tr>
+<tr><td>no-show D1, D3</td><td>reschedule texts</td><td>auto lane</td></tr>
+<tr><td>after D3</td><td>tag No Show, move to nurture</td><td>auto</td></tr></table>
+<h3>copy</h3>
+<div class=copy><b>night before call (Amanda):</b> hi {first}, it's amanda with biscayne water. just confirming david's visit tomorrow at {time} for your free water test. will everyone who makes decisions for the home be there? perfect, see you then. (if shaky: no problem, let's grab a time that works better right now.)</div>
+<div class=copy><b>night before VM:</b> hi {first}, amanda with biscayne water, confirming david tomorrow at {time} for your water test. if anything changed, just text me back MOVE and i'll get you a new time.</div>
+<div class=copy><b>no-show text 1 (start + 10 min):</b> hey {first}, its amanda w/ biscayne water. david is at ur place for the {time} water test. running late, or want to pick another time? reply here and i'll fix it</div>
+<div class=copy><b>no-show text 2 (D1):</b> no worries about yesterday {first}. want me to send 2 new times for ur free water test? reply TIME and i'll text u options - amanda</div>
+<div class=copy><b>no-show text 3 (D3):</b> last check from me {first}. if u still want to see whats in ur water, reply TEST and i'll send times. if not, all good - amanda</div>
+<div class=copy><b>Spanish no-show text 1:</b> hola {first}, le escribe amanda de biscayne water. david está en su casa para la prueba de agua de las {hora}. ¿viene un poco tarde o prefiere otro horario? responda aquí y lo arreglo</div>
+<div class=copy><b>email (no-show D1), subject:</b> we missed you, want a new time?<br><b>body:</b> Hi {first}, David came by for your free water test and we missed you. It happens. Pick a new time here, calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation, or reply with a day that works and I'll set it up. Amanda, Biscayne Water</div>
+</div>
+
+<div class="sec"><h2>7. Rollout order (all need an owner OK; nothing built tonight)</h2>
+<ol><li>Alert Amanda at T+0 (one zap change). Fix out-of-area copy (add Palm Beach) and missed call text back to stop at 8 PM.</li>
+<li>Partial lane: set Lead Type, new workflow with the copy above.</li>
+<li>Thin day 0 texts in the EN and ES lanes to 1 (after the VM) and move the rest to D1 and D2; add daily call tasks to hit 8 dials in 4 days; record VM drops.</li>
+<li>In-home: night-before confirm task, no-show lane, cancel reply alert.</li>
+<li>Bridge live once Twilio approves the profile (ZZTEST test first, Amanda asked before her phone rings).</li>
+<li>Amanda's copy of this (her daily steps + scripts) goes to the BW CRM Hygiene group once Steven approves.</li></ol></div>
+</body></html>
