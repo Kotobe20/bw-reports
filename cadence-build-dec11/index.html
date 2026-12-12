@@ -1,0 +1,222 @@
+<!doctype html><html><head><meta charset=utf-8><style>@page{size:Letter;margin:14mm}
+body{background:#0b1220;color:#e2e8f0;font-family:Helvetica,Arial,sans-serif;margin:0;padding:0 4px;font-size:12px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#0b1220}
+h1{color:#fff;font-size:22px;margin:0 0 4px}h2{color:#fff;font-size:16px;margin:0 0 8px}h3{color:#93c5fd;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 3px}
+.sub{color:#94a3b8;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;margin:6px 0}th{background:#16213a;color:#93c5fd;text-align:left;padding:6px;font-size:10.5px}
+td{border-bottom:1px solid #1e293b;padding:6px;font-size:11px;vertical-align:top}
+.g{color:#4ade80;font-weight:700}.y{color:#fbbf24;font-weight:700}.r{color:#f87171;font-weight:700}
+.box{background:#111b30;border:1px solid #243049;border-radius:8px;padding:10px 12px;margin:8px 0}
+.sec{background:#0f1a2e;border:1px solid #243049;border-radius:10px;padding:12px 14px;margin:14px 0}
+.f{font-family:Menlo,Consolas,monospace;background:#16213a;padding:4px 8px;border-radius:5px;color:#fde68a;display:inline-block}
+li{margin:3px 0}.small{color:#94a3b8;font-size:10.5px}tr{page-break-inside:avoid}.copy{white-space:pre-wrap;font-family:Menlo,Consolas,monospace;font-size:10.5px;background:#16213a;border-radius:6px;padding:8px;margin:4px 0 10px;color:#e2e8f0}.lbl{color:#fde68a;font-size:10.5px;font-weight:700;margin-top:6px}.pb{page-break-before:always}</style></head><body><h1>Biscayne Water cadence build, Dec 11 2026</h1><div class=sub>what is live, how it was checked, deliverability, rotation plan and tracking. built and checked by Grok. all times ET.</div><div class=sec><h2>1. what is live now</h2><table><tr><th>state</th><th>what</th><th>ids</th><th>since</th></tr><tr><td><span class=g>live</span></td><td>new leads EN: first text 24/7 + Doug email 24/7 + 10 day hot chase + nurture to day 91</td><td>Close seq_0JTHAyP5t1Uj971ZAbVpvJ, seq_45dqBUOPlqC7sBZF26eMy2, seq_5jo4cJTw8fffFL99s8G7NG</td><td>leads created from 10:15 PM Dec 11</td></tr><tr><td><span class=g>live</span></td><td>new leads ES: first text + ES2 email 24/7 + hot chase + nurture (Eddie)</td><td>Close seq_6HbwnzaiLmb9S3GVA39srE, seq_1Aeqma7BZY7RY8okkfbdCs</td><td>leads created from 10:15 PM Dec 11</td></tr><tr><td><span class=g>live</span></td><td>after hours lead: 8 AM call task for Amanda (top of queue)</td><td>Zapier 01a26845-b37b-79d3-a502-117167cbfc62 (hourly)</td><td>from 10:35 PM Dec 11</td></tr><tr><td><span class=g>live</span></td><td>booked in-home funnel v3 (confirm any hour, 24h text ends "see u tomorrow at [time]", no YES/MOVE in reminders, night-before task only if no YES, cancel-text hold + PRIORITY task, no-show chase EN/ES)</td><td>Zapier 01a260bb (meeting, now also "completed"), 01a260c1 (hourly sweep), 01a2662b-ecbe (Calendly booked), 01a2662b-f230 (Calendly canceled), new 01a2681f-3782 (lead text reply)</td><td>published 9:40 PM Dec 11</td></tr><tr><td><span class=g>live</span></td><td>reply relay to the CRM group: cancel-intent wording "they may be cancelling or opting out. call now, do not text until you know."</td><td>Cloudflare worker bw-sms-reply-relay</td><td>deployed 9:46 PM Dec 11</td></tr><tr><td><span class=g>live</span></td><td>stop guards updated for the new lanes (booked, replied, opted out, status change = lane pauses), Spanish switch, AI reply reader, 5 min call task</td><td>Zapier 01a22948, 01a22929, 01a22966, 01a24eaa</td><td>10:00 to 10:20 PM Dec 11</td></tr><tr><td><span class=y>built, not live</span></td><td>partial submit lane (EN T1 + 10 day chase). needs a trigger on "Partial Submit Slack ts" plus a stop guard before it can go on safely</td><td>Close seq_0C2LdwxLdCLfXmiihR5s4Z, seq_2DPdROBvINm8cEfKyuBEiQ (paused, inert trigger)</td><td>owner go ahead</td></tr></table><div class=small>old lanes ([Blitz v2] EN Amanda seq_30zrd, EN Doug seq_4y7U, ES Eddie seq_409U) keep running only for leads created before 10:15 PM Dec 11 (trigger cutoff added). nothing was deleted. old In-home v2 sequences stay paused. backups: /tmp/cadence_build/backup (sequences, templates, views, numbers, all 55 Zapier workflows, relay worker, trigger snapshots).</div></div><div class="sec pb"><h2>2. new leads, English and Spanish</h2><h3>English timeline (Spanish is the same grid from Eddie, 786 line 561-786-0767, ES2 email at +10 min any hour, FIU email D2, enero email D7)</h3><table><tr><th>when</th><th>touch</th><th>from</th></tr><tr><td>D0 +3 min, any hour</td><td>text T1 (only text with the STOP line)</td><td>Amanda 786-823-3955</td></tr><tr><td>D0 +5 min, any hour</td><td>email E1 Doug video + calendar link</td><td>info@ (Doug)</td></tr><tr><td>D0, manual</td><td>call 1 + call 2 with VM1 (8 AM to 8 PM; after hours = 8 AM task)</td><td>Amanda</td></tr><tr><td>D1</td><td>email E2 EWG local water (already live before, kept as is)</td><td>info@ (Amanda)</td></tr><tr><td>D1 +2h</td><td>text T2</td><td>Amanda</td></tr><tr><td>D2</td><td>text T3, email E3 what happens at the test</td><td>Amanda</td></tr><tr><td>D3</td><td>text T4, email E4 compare 5 things</td><td>Amanda</td></tr><tr><td>D4</td><td>text T5 spouse</td><td>Amanda</td></tr><tr><td>D6</td><td>text T6</td><td>Amanda</td></tr><tr><td>D7</td><td>email E5 waiting until after the holidays (Doug)</td><td>info@</td></tr><tr><td>D9</td><td>email E6 close out</td><td>info@ (Amanda)</td></tr><tr><td>D10</td><td>text T7 last text</td><td>Amanda</td></tr><tr><td>D17, 24, 31, 61, 91</td><td>nurture email; nurture text D40 and D70</td><td>Amanda</td></tr></table><div class=small>texts and emails after the first text + email run 8 AM to 8 PM ET (Doug emails 24/7, email only). automated texts are at most 1 per day per lead in these lanes, so with the 2 manual calls a day the 3 per 24h cap holds. the lane stops on reply, answered call, booking, opt out or status change (Close goal + stop guard). links are the plain Calendly link.</div><div class=lbl>EN T1 D0</div><div class=copy>hey {first}, its amanda w/ biscayne water. just tried u about the free water test u asked for. u can grab a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation or tell me what works. (reply STOP to opt out)</div><div class=lbl>EN E1 D0 Doug</div><div class=small>subject: Doug at Biscayne Water: 5 minutes on your South Florida water</div><div class=copy>Hi {first},
+
+Doug here, one of the founders of Biscayne Water.
+
+I recorded a short video for South Florida homeowners. It walks through why the white film on the shower glass keeps coming back, why a fridge filter or a little shower filter often does not finish the job, and what actually shows up in local water reports, including the things you cannot see, smell, or taste.
+
+Watch it here: https://youtu.be/yiJ_DuuLkyw?is=RygZ7W1Is6PgUv17
+
+It takes about 5 minutes. After you watch it, someone from our team will reach out, ask a few questions about your home, and if an in-home visit is the right next step, we will test your water and show you the options. You do not have to buy a system just to understand those options.
+
+If you would rather pick a time yourself, here is the calendar: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation
+
+Doug
+Biscayne Water
+
+Reply &quot;stop&quot; and we won&#x27;t email you again.</div><div class=lbl>EN T2 D1</div><div class=copy>{first} quick q, mornings or evenings better for ur free water test? u can also tap this and pick a time: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - amanda</div><div class=lbl>EN T3 D2</div><div class=copy>fyi {first}, we&#x27;ve done this for 1000+ south florida homes, 5 stars. the test is at ur sink so u see the results urself. pick a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - amanda</div><div class=lbl>EN E3 D2</div><div class=small>subject: What happens at your free water test</div><div class=copy>Hi {first},
+
+Here is exactly what to expect from your free water test:
+
+1. A water specialist comes to your home and tests your tap water at the kitchen sink, in front of you.
+2. He shows you the results and walks you through what they mean, including your local water report.
+3. If it makes sense, he shows you clear options built for South Florida water. You do not have to buy anything.
+
+It takes 45 to 60 minutes. No cost, no obligation, and no payment is due at the visit. We have done this for 1,000+ South Florida homes (5 stars).
+
+Pick a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation, or reply with a morning or evening that works.
+
+Amanda
+Biscayne Water
+
+Reply &quot;stop&quot; and we won&#x27;t email you again.</div><div class=lbl>EN T4 D3</div><div class=copy>still want us to test ur tap water and show u whats in it? 45 to 60 min at ur sink, no cost. pick a time here if u want to: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - amanda</div><div class=lbl>EN T5 D4</div><div class=copy>{first} one thing that helps: most homeowners have their spouse or partner there for the test so u both see the same results. what evening works for both of u? or pick here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation</div><div class=lbl>EN T6 D6</div><div class=copy>most families we help reach out bc of dry skin, spots on the shower glass or buying bottled water every week. which one is it for u? or grab a time: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - amanda</div><div class=lbl>EN E6 D9 close out</div><div class=small>subject: Should I close your file, {first}?</div><div class=copy>Hi {first},
+
+I have tried you a few times about your free water test and have not been able to connect. I do not want to keep bugging you if the timing is off.
+
+If you still want to see what is in your water, pick a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. If not, just reply CLOSE and I will stop.
+
+Amanda
+Biscayne Water
+
+Reply &quot;stop&quot; and we won&#x27;t email you again.</div><div class=lbl>EN T7 D10</div><div class=copy>{first} last text from me. if u still want to know whats in ur water, reply TEST and i&#x27;ll send 2 times, or pick one here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. if not, all good, i&#x27;ll stop texting - amanda</div><div class=lbl>EN nurture email</div><div class=small>subject: Still want to know what&#x27;s in your water?</div><div class=copy>Hi {first},
+
+You asked about your water a while back. The free in-home test is still open: 45 to 60 minutes at your kitchen sink, no cost, no obligation.
+
+If you are ready, pick a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation.
+
+Amanda
+Biscayne Water
+
+Reply &quot;stop&quot; and we won&#x27;t email you again.</div><div class=lbl>EN nurture text</div><div class=copy>hey {first}, amanda w/ biscayne water. u asked about ur water a while back. if u still want the free test at ur sink, reply WATER and i&#x27;ll send times. (reply STOP to opt out)</div><div class=lbl>ES T1 D0</div><div class=copy>hola {first}, le habla eddie de biscayne water. le acabo de llamar por la prueba de agua gratis que pidió. puede escoger la hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation o dígame qué le queda mejor. (responda STOP para no recibir mensajes)</div><div class=lbl>ES ES2 D0 (Palm Beach)</div><div class=small>subject: {first}, gracias por escribirnos sobre el agua de su casa</div><div class=copy>Hola {first},
+
+Le escribe Eddie, de Biscayne Water. Somos un equipo local, aquí en Coral Gables, y trabajamos con familias en Miami-Dade, Broward y Palm Beach.
+
+Le cuento cómo funciona, para que sepa qué esperar:
+
+1. Un especialista va a su casa y prueba el agua ahí en su fregadero, frente a usted.
+2. Le enseña qué tiene el agua y qué significa para su familia.
+3. Le explica las opciones y responde todas sus preguntas.
+
+Son de 45 a 60 minutos. No tiene costo y no hay compromiso.
+
+El agua de la ciudad puede cumplir la ley y todavía traer cosas que usted no ve, no huele y no sabe. La única forma de saber qué sale de su llave es probarla.
+
+Escoja el día que le quede mejor aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation, o contésteme este correo y yo le busco la hora.
+
+A la orden,
+Eddie
+Biscayne WaterResponda &quot;stop&quot; y no le volvemos a escribir por correo.</div><div class=lbl>ES T2 D1</div><div class=copy>{first}, ¿le queda mejor en la mañana o en la tarde para su prueba de agua gratis? también puede escoger la hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - eddie</div><div class=lbl>ES T3 D2</div><div class=copy>{first}, hemos hecho esto en más de 1000 casas del sur de la florida, 5 estrellas. la prueba es en su fregadero y usted ve los resultados. escoja la hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - eddie</div><div class=lbl>ES T4 D3</div><div class=copy>{first}, la prueba es en su cocina, frente a usted. 45 a 60 min, sin costo y sin compromiso. ¿le queda mejor entre semana o el fin de semana? o escoja aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - eddie</div><div class=lbl>ES E3 D3</div><div class=small>subject: ¿Está pidiendo otras cotizaciones? Compare estas 5 cosas primero</div><div class=copy>Hola {first},
+
+Si está pidiendo varias cotizaciones de agua, qué bueno. Debe comparar.
+
+Solo recuerde que un precio más bajo y uno más alto muchas veces no son del mismo sistema. Antes de comparar el precio, compare estas cinco cosas:
+
+1. El equipo exacto. Marca, tamaño y para qué está hecho.
+2. Qué cubre. Toda la casa, o una sola llave.
+3. La instalación. Quién la hace, cuánto toma y cuánto tiempo se queda sin agua. La nuestra toma de 4 a 6 horas, y el agua se corta solo de 30 a 45 minutos.
+4. La garantía. La nuestra es una garantía extendida de 15 años.
+5. Qué pasa después. A quién llama cuando necesita servicio.
+
+La forma más fácil de comparar es probar su agua primero, para que cada cotización sea para el agua de su casa. Escoja su hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. Si ya tiene otra cotización, tráigala y la revisamos juntos, línea por línea.
+
+A la orden,
+Eddie
+Biscayne Water
+
+Responda &quot;stop&quot; y no le volvemos a escribir por correo.</div><div class=lbl>ES T5 D4</div><div class=copy>para que nadie tenga que explicarlo después, lo ideal es que estén todos los que deciden en la casa, su pareja o sus papás. ¿qué día pueden estar juntos? o escoja aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - eddie</div><div class=lbl>ES T6 D6</div><div class=copy>{first}, muchas familias nos llaman porque se cansaron de cargar garrafones, por el olor a cloro o por las manchas blancas en la ducha. ¿cuál es su caso? o escoja la hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation - eddie</div><div class=lbl>ES E4 D9 cerrar</div><div class=small>subject: ¿Cierro su archivo, {first}?</div><div class=copy>Hola {first},
+
+Le he intentado comunicar varias veces sobre su prueba de agua gratis y no hemos podido hablar. No quiero molestarle si no es buen momento.
+
+Si todavía quiere ver qué tiene su agua, escoja la hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. Si no, responda CERRAR y no le escribo más.
+
+A la orden,
+Eddie
+Biscayne Water
+
+Responda &quot;stop&quot; y no le volvemos a escribir por correo.</div><div class=lbl>ES T7 D10</div><div class=copy>{first}, último mensaje mío. si todavía quiere saber qué tiene el agua de su casa, responda AGUA y le mando dos horarios, o escoja uno aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation. si no, no se preocupe, no le escribo más por aquí - eddie</div><div class=lbl>ES nurture email</div><div class=small>subject: ¿Todavía quiere saber qué tiene su agua?</div><div class=copy>Hola {first},
+
+Usted preguntó por el agua de su casa hace un tiempo. La prueba gratis en su casa sigue disponible: de 45 a 60 minutos en su fregadero, sin costo y sin compromiso.
+
+Si quiere hacerla, escoja la hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation.
+
+A la orden,
+Eddie
+Biscayne Water
+
+Responda &quot;stop&quot; y no le volvemos a escribir por correo.</div><div class=lbl>ES nurture text</div><div class=copy>hola {first}, le escribe eddie de biscayne water. usted preguntó por el agua de su casa hace un tiempo. si todavía quiere la prueba gratis, responda AGUA y le mando horarios. (responda STOP para no recibir mensajes)</div><div class=small>kept live and unchanged: EN E2 EWG (tmpl_ZVVT), EN E4 quotes (tmpl_LJFI), EN E5 holidays (tmpl_GSDq), ES FIU (tmpl_pGGH), ES enero (tmpl_JbPB). ES2 is the live ES2 with "Miami-Dade, Broward y Palm Beach". the monthly nurture texts carry the STOP line because that was the approved copy (it is the first text in 30 days); everything else has it only in T1. no new EWG touches were added; no EWG reaches booked leads (guard pauses the lane at booking).</div></div><div class="sec pb"><h2>3. booked in-home funnel v3</h2><table><tr><th>when</th><th>what</th><th>from</th></tr><tr><td>at booking, any hour (fresh booking)</td><td>confirm text (YES = hold the time); STOP line only if it is the first text the lead ever got</td><td>rep line</td></tr><tr><td>at booking</td><td>confirm email</td><td>info@</td></tr><tr><td>7 PM night before</td><td>Close task for Amanda only if no YES: "No reply = still booked, david keeps the visit on the route." no morning-of task anymore</td><td>Amanda</td></tr><tr><td>24h before (8 AM to 8 PM)</td><td>reminder text ends "see u tomorrow at [time]." no YES, no MOVE</td><td>rep line</td></tr><tr><td>24h before</td><td>reminder email</td><td>info@</td></tr><tr><td>2.5h before</td><td>david on the route text</td><td>rep line</td></tr><tr><td>cancel words ("cant make it", "cancel", "reschedule")</td><td>reminders held, PRIORITY call task "call now, do not text until you know", relay alert in the CRM group</td><td>Amanda</td></tr><tr><td>meeting outcome = No-Show</td><td>no-show chase: david text +15 min and email; amanda text day 1 10:30 AM; call task day 1 5 PM with voicemail script; last text + email day 3 4 PM; then nurture emails D10 to D91. any reply stops the texts</td><td>David / Amanda</td></tr></table><div class=small>rules in code: scheduled sends 8 AM to 8 PM ET, max 3 texts per rolling 24h, the confirm text is the one any hour send. EN and ES both.</div><div class=lbl>EN confirm text (first text ever)</div><div class=copy>hey Maria, its amanda w/ biscayne water.
+u just booked a free in-home water test for friday, dec 18, 1:00 pm at 123 Palm Ave ✅
+
+quick video on what we&#x27;ll do + how to get the most out of it: https://biscaynewater.com/vsl-thank-you/
+
+can u reply YES so we can hold that time, and that all homeowners can be there?
+
+(reply STOP to opt out)</div><div class=lbl>EN 24h text</div><div class=copy>hey Maria, quick reminder: ur free water test is tomorrow at 1:00 pm with David Rodriguez from biscayne water.
+we&#x27;ll:
+- test what&#x27;s actually in ur tap water
+- show u options built for south florida homes
+- answer any questions on pricing/installs
+
+see u tomorrow at 1:00 pm.</div><div class=lbl>EN 2.5h text</div><div class=copy>hey Maria, David Rodriguez here from biscayne water. i&#x27;ve got u on the route for 1:00 pm today.
+pls make sure someone can let us into the garage / main shutoff area 👍
+see u soon.</div><div class=lbl>EN no-show text, david +15 min</div><div class=copy>hey Maria, it&#x27;s david with biscayne water. i came by 123 Palm Ave for ur 1:00 water test but looks like we missed u. want to grab another time this week or next? just reply here or pick one: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com</div><div class=lbl>EN no-show text, amanda day 1</div><div class=copy>hey Maria, its amanda w/ biscayne water. we still owe u that free water test. want to do it this week or next? reply 1 for this week, 2 for next week, or pick a time: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com</div><div class=lbl>EN no-show last text day 3</div><div class=copy>hey Maria, last quick check from biscayne water. should we keep u on the list for the free water test, or close ur file? reply KEEP and i&#x27;ll send times, or CLOSE and i&#x27;ll stop.</div><div class=lbl>EN no-show call task day 1 5 PM</div><div class=copy>No-show call (day 1): Maria missed the in-home Fri, Dec 18, 1:00 pm. One call between 5 and 7 PM, voicemail if no answer: &quot;hi Maria, amanda with biscayne water. david came by for your water test yesterday and we missed you. i&#x27;d love to get you a new time, call or text me back at this number and i&#x27;ll find one that works.&quot;</div><div class=lbl>EN emailImm</div><div class=small>subject: You&#x27;re booked: free in-home water test on Friday, December 18</div><div class=copy>Hi Maria,
+
+Thanks for booking your free in-home water test with Biscayne Water. Here are your visit details:
+
+• Date: Friday, December 18
+• Time: 1:00 PM
+• Address: 123 Palm Ave, Miami, FL 33100
+• Water expert: David Rodriguez
+
+Before we come out, watch this short video that walks through:
+• what we test in South Florida tap water
+• the 2–3 system types homeowners usually choose
+• how installs work and what it costs
+
+Watch the video here: https://biscaynewater.com/vsl-thank-you/
+
+To get the most out of your visit:
+• have all homeowners/decision-makers there
+• clear a little space near your main water shutoff
+• bring any water bills or existing system info if you have it
+
+If you need to change your time, just reply to this email or call/text us at (786) 823-3955.
+
+Talk soon,
+The Biscayne Water team</div><div class=lbl>EN email24</div><div class=small>subject: Tomorrow&#x27;s your water test at 1:00 PM</div><div class=copy>Hi Maria,
+
+Quick reminder: we&#x27;re scheduled for your free in-home water test tomorrow at 1:00 PM.
+
+We&#x27;ll test your tap water, walk you through your local water report, and show clear options if you decide to treat it. No pressure, no payment due at the visit.
+
+If anything changed and you need a different time, reply here and we&#x27;ll get you a new slot.
+
+– Biscayne Water</div><div class=lbl>EN nsEmail0</div><div class=small>subject: Missed you today: want a new time for your water test?</div><div class=copy>Hi Maria,
+
+We came by for your free in-home water test today and could not reach you. It happens.
+
+If you would like to reschedule, pick a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com, or reply with this week or next week and we will send times.
+
+Biscayne Water
+
+Reply &quot;stop&quot; and we won&#x27;t email you again.</div><div class=lbl>EN nsEmail3</div><div class=small>subject: Should I close your file, Maria?</div><div class=copy>Hi Maria,
+
+I have tried you a few times about your free water test and have not been able to connect. I do not want to keep bugging you if the timing is off.
+
+If you still want to see what is in your water, pick a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com. If not, just reply CLOSE and I will stop.
+
+Amanda
+Biscayne Water
+
+Reply &quot;stop&quot; and we won&#x27;t email you again.</div><div class=lbl>EN nurtureEmail</div><div class=small>subject: Still want to know what&#x27;s in your water?</div><div class=copy>Hi Maria,
+
+You asked about your water a while back. The free in-home test is still open: 45 to 60 minutes at your kitchen sink, no cost, no obligation.
+
+If you are ready, pick a time here: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com.
+
+Amanda
+Biscayne Water
+
+Reply &quot;stop&quot; and we won&#x27;t email you again.</div><div class=lbl>ES texto de confirmación</div><div class=copy>hola Maria, le escribe amanda de biscayne water.
+acaba de reservar una prueba de agua gratis en su casa para el viernes 18 de diciembre a la 1:00 pm en 123 Palm Ave ✅
+
+un video corto de lo que vamos a hacer y cómo sacarle el máximo provecho: https://biscaynewater.com/vsl-thank-you/
+
+¿puede responder SÍ para que le guardemos esa hora, y que todos los dueños de la casa van a estar?
+
+(responda STOP para no recibir mensajes)</div><div class=lbl>ES texto 24h</div><div class=copy>hola Maria, un recordatorio rápido: su prueba de agua gratis es mañana a la 1:00 pm con David Rodriguez de biscayne water.
+vamos a:
+- analizar lo que realmente tiene el agua de su llave
+- mostrarle opciones hechas para casas del sur de la florida
+- contestar sus preguntas sobre precios e instalación
+
+nos vemos mañana a la 1:00 pm.</div><div class=lbl>ES texto 2.5h</div><div class=copy>hola Maria, le habla David Rodriguez de biscayne water. ya tengo su cita en la ruta para hoy a la 1:00 pm.
+por favor asegúrese de que alguien nos pueda dar acceso al garaje o al área de la llave de paso principal 👍
+nos vemos pronto.</div><div class=lbl>ES no-show david</div><div class=copy>hola Maria, le habla david de biscayne water. pasé por 123 Palm Ave para su prueba de agua de la 1:00 pero parece que no nos encontramos. ¿quiere escoger otra hora esta semana o la próxima? responda aquí o escoja una: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com</div><div class=lbl>ES no-show amanda día 1</div><div class=copy>hola Maria, le escribe amanda de biscayne water. todavía le debemos su prueba de agua gratis. ¿la hacemos esta semana o la próxima? responda 1 para esta semana, 2 para la próxima, o escoja una hora: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com</div><div class=lbl>ES no-show último texto</div><div class=copy>hola Maria, una última pregunta de biscayne water. ¿la dejamos en la lista para la prueba de agua gratis, o cerramos su archivo? responda MANTENER y le mando horarios, o CERRAR y no le escribo más.</div><div class=lbl>ES nsEmail0</div><div class=small>subject: Hoy no pudimos verle: ¿quiere otra hora para su prueba de agua?</div><div class=copy>Hola Maria,
+
+Hoy pasamos por su casa para su prueba de agua gratis y no pudimos encontrarle. Son cosas que pasan.
+
+Si quiere cambiar la cita, escoja una hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com, o responda con esta semana o la próxima y le mandamos horarios.
+
+Biscayne Water
+
+Responda &quot;stop&quot; y no le volvemos a escribir por correo.</div><div class=lbl>ES nsEmail3</div><div class=small>subject: ¿Cierro su archivo, Maria?</div><div class=copy>Hola Maria,
+
+Le he intentado comunicar varias veces sobre su prueba de agua gratis y no hemos podido hablar. No quiero molestarle si no es buen momento.
+
+Si todavía quiere ver qué tiene su agua, escoja la hora aquí: https://calendly.com/biscaynewater-info/in-home-water-filtration-system-consultation?name=Maria%20Lopez&amp;email=maria%40example.com. Si no, responda CERRAR y no le escribo más.
+
+A la orden,
+Amanda
+Biscayne Water
+
+Responda &quot;stop&quot; y no le volvemos a escribir por correo.</div><div class=small>sample lead Maria, Fri Dec 18 1:00 PM. the ES no-show email and ES voicemail are Grok translations of the approved EN.</div></div><div class=sec><h2>4. after hours leads (Steven #215067)</h2><ol><li>8 PM to 8 AM: one text within 3 minutes from the rep line, plus one email (EN Doug video, ES2 for Spanish). no other texts until 8 AM.</li><li>an 8 AM call task for Amanda, due 8:00 AM, so it sits at the top of her queue (8 to 9 AM power hour, double dial, voicemail). made hourly, one per lead, never for test leads.</li><li>tested on ZZTEST at 10:16 PM: text at 10:19 PM from 786-823-3955, Doug email at 10:23 PM, 8 AM task created once (second run skipped it), then cleaned up.</li><li>tonight: Mary Dean Welch (8:17 PM) and Richard Ferrari (9:50 PM) came in before the cutover, so their first text still goes at 8 AM from the old lane; both get the 8 AM task.</li></ol><div class=box><b>ACQ AI (asked 10:26 PM Dec 11):</b> "Yes. Instant text is better. Speed to first contact within 60 seconds can 4x conversions and the first responder wins most of the time; waiting until 8 AM lets urgency die..." Risk: "After-hours text can feel intrusive and increase complaint/opt-out risk if the copy is pushy or spammy." Its one change: add an 8:00 to 8:05 AM text that references the opt in ("hey, saw u reach out last night"). not built (not approved). its earlier answer (8:46 PM) said no texts after 8 PM; Steven overrode that for the first reply.</div><div class=small>legal note: a reply to someone who opted in minutes earlier is the low risk case. Florida 501.616 hours and the 3 per 24h cap are about unsolicited sales calls; all follow ups still respect them.</div></div><div class="sec pb"><h2>5. QC, three passes</h2><h3>a. static</h3><ol><li>32 new Close templates read back byte for byte equal to the approved copy (32 of 32). merge fields have fallbacks (no "hey ," when the name is blank).</li><li>7 new sequences read back: steps, delays, templates, owners (Amanda, Eddie, Doug), schedules and triggers match the plan.</li><li>in-home core unit tests pass (any hour confirm, 8 to 8 window, max 3 per 24h, YES/MOVE gone from reminders, no-show plan, idempotency, hold and release). no EWG and no "stricter than legal limits" line anywhere in the booked lanes.</li><li>found and fixed: the stop guard only loaded 4 views, so the new lanes would have broken every guard check from 7 AM. fixed and dry run before publish (241 EN and 66 ES leads in the new views).</li><li>found and fixed: the new lanes were missing from 4 Zapier workflows with hard coded sequence lists (stop guard, Spanish switch, AI reply reader, 5 min call task).</li></ol><h3>b. live on ZZTEST only (our test line 415-603-5478, grokbot mail)</h3><ol><li>EN and ES first texts sent at 9:58 PM from the right lines (786-823-3955, 561-786-0767).</li><li>new ZZTEST lead at 10:16 PM enrolled only in the 3 new EN lanes, none of the old ones; text + email + 8 AM task arrived.</li><li>in-home v3: confirm text any hour, ES copy, Calendly cancel, cancel text hold, YES release, no-show chase, inbound text workflow ran on a real trigger. all test data removed.</li></ol><h3>c. re-read and cutover</h3><ol><li>leads created before 10:15 PM Dec 11 finish the old lanes with the old copy. they never enter the new ones, so no double touches.</li><li>leads after 10:15 PM get only the new lanes.</li><li>booked leads: v3 applies to every upcoming visit now. the 9:45 PM sweep removed 3 old morning-of tasks (James Payne, James, Steven test run). no texts were duplicated. James Payne (Sat 7:30 PM, not confirmed) has no confirm call task left, so Amanda should call him Saturday.</li><li>RevPilot "Optin Workflow Spanish TEST" (active) enrolls every outgoing call lead and auto pauses English ones (94 of the last 100). it has no text or email steps, so it does not touch the new cadence, it is just noise. fix: add Lead Type = Spanish to its trigger, or pause it. left unchanged.</li></ol></div><div class="sec pb"><h2>6. deliverability audit (last 7 days)</h2><table><tr><th>number</th><th>label</th><th>owner</th><th>dials</th><th>30s connect %</th><th>texts</th><th>failed</th><th>reply %</th><th>opt outs</th><th>robokiller</th><th>flag</th></tr><tr><td>+13056147257</td><td>Amanda M2 Miami lane</td><td>Amanda Mollica</td><td>17</td><td>11.8</td><td>0</td><td>0</td><td></td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+15613258094</td><td>Amanda P2 Palm Beach lane</td><td>Amanda Mollica</td><td>26</td><td>26.9</td><td>2</td><td>0</td><td>0.0</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+15613752133</td><td>+1 561-375-2133</td><td>Biscayne Water</td><td>19</td><td>26.3</td><td>26</td><td>5</td><td>35.7</td><td>1</td><td>robokiller: Scam RoboKiller users have r</td><td><span class=r>flagged Scam on RoboKiller, never use; spam or scam label: robokiller: Scam RoboKiller use</span></td></tr><tr><td>+15615599037</td><td>Biscayne Water Sales</td><td>Eddie Sellos</td><td>0</td><td></td><td>1</td><td>0</td><td>0.0</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+15616212331</td><td>Amanda P1 Palm Beach lane</td><td>Amanda Mollica</td><td>22</td><td>36.4</td><td>1</td><td>0</td><td>0.0</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+15616522322</td><td>Amanda P3 Palm Beach lane (resting to Dec 11)</td><td>Amanda Mollica</td><td>114</td><td>27.2</td><td>15</td><td>0</td><td>37.5</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+15617788058</td><td>+1 561-778-8058</td><td>Eddie Sellos</td><td>1</td><td>0.0</td><td>0</td><td>0</td><td></td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+15617860767</td><td>Biscayne Water</td><td>Eddie Sellos</td><td>0</td><td></td><td>43</td><td>0</td><td>36.4</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+17862846677</td><td>Amanda M3 Miami lane</td><td>Amanda Mollica</td><td>18</td><td>27.8</td><td>3</td><td>0</td><td>66.7</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+17864814540</td><td>+1 786-481-4540</td><td>Matt Maloney</td><td>2</td><td>100.0</td><td>5</td><td>0</td><td>100.0</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+17866998312</td><td>Amanda M1 Miami lane</td><td>Amanda Mollica</td><td>25</td><td>12.0</td><td>0</td><td>0</td><td></td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+17868233955</td><td>+1 786-823-3955</td><td>Amanda Mollica</td><td>37</td><td>32.4</td><td>340</td><td>22</td><td>31.2</td><td>6</td><td>robokiller: Positive / Allowed</td><td><span class=r>text fail rate over 5%; opt out rate over 5%</span></td></tr><tr><td>+17869385902</td><td>+1 786-938-5902</td><td>Amanda Mollica</td><td>0</td><td></td><td>1</td><td>0</td><td>100.0</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr><tr><td>+17869577721</td><td>+1 786-957-7721</td><td>Biscayne Water</td><td>0</td><td></td><td>144</td><td>0</td><td>0.0</td><td>0</td><td>robokiller: Positive / Allowed</td><td><span class=g>ok</span></td></tr></table><div class=small>26 Close numbers (all Twilio local). 12 had no calls or texts this week. RoboKiller: 25 positive, 1 scam. Nomorobo shows 786-823-3955 as "Unknown Caller" (then rate limited). Hiya has no public lookup page.</div><h3>red flags</h3><ol><li><span class=r>561-375-2133 is still being used</span>: 26 texts and 22 calls this week from the "Biscayne Water" Close user, including day of appointment texts, last calls 4:56 PM Dec 11. RoboKiller lists it as Scam. move that sender off it today.</li><li>Amanda 786-823-3955 carries almost every automated text (340 a week). failures 6% (bad or landline numbers, earlier opt outs), opt outs 6 of 112 leads (5.4%). keep the number (lead threads stay on it), but watch it weekly.</li><li>786-957-7721 sends 144 internal alert texts a week to staff. fine, but keep it off lead traffic.</li></ol><h3>email</h3><table><tr><th>check</th><th>finding</th><th>status</th></tr><tr><td>MX</td><td>Google Workspace</td><td><span class=g>ok</span></td></tr><tr><td>SPF</td><td>v=spf1 include:_spf.google.com ~all</td><td><span class=g>ok</span></td></tr><tr><td>DKIM</td><td>google._domainkey present</td><td><span class=g>ok</span></td></tr><tr><td>DMARC</td><td>v=DMARC1; p=none, no rua</td><td><span class=y>add rua reports, then quarantine after 2 to 4 clean weeks</span></td></tr><tr><td>blacklists</td><td>Spamhaus DBL and SURBL not listed (public resolver, URIBL refused the query)</td><td><span class=g>ok</span></td></tr><tr><td>sender in Close</td><td>one account, info@biscaynewater.com, about 430 emails a week, 118 replies</td><td><span class=g>well under Workspace limits</span></td></tr><tr><td>Postmaster Tools</td><td>not set up as far as I can see</td><td><span class=y>owner adds the domain</span></td></tr></table><h3>phone compliance</h3><ol><li>A2P 10DLC: texts are going out from Close/Twilio numbers, so the brand and campaign are registered at the org level. the status is not in the Close API, so confirm it once in Close settings.</li><li>opt outs: Close/Twilio block opted out numbers (seen as errors), the relay and the in-home funnel treat STOP and a one word "cancel" as opt out, and the first text carries the STOP line.</li><li>branded caller ID (First Orion) and CNAM can only be checked in the First Orion portal (needs a browser login). Free Caller Registry has no lookup, only registration.</li></ol></div><div class=sec><h2>7. rotation plan</h2><ol><li>limits per number: up to 100 dials a day and 150 texts a day. one texting line per rep stays fixed because leads reply to it (Steven rule: same rep number per lead).</li><li>rotate or rest a calling number when any of these hit: a spam or scam label on any lookup, a 30 second connect rate under 8% on 40+ dials or half its 4 week average, text failures over 5%, opt outs over 5% of leads texted, or carrier block errors.</li><li>how: rest the number 14 days, move its calls to a spare in the same area code, register the spare in First Orion as branded (skill: replace spam flagged rep number), and keep texting threads on the old line.</li><li>spares: no purchase needed. 12 numbers had no traffic this week (for example 786-981-8968, 786-527-2795, 786-981-6560, 786-321-5950, 786-807-8273, 786-891-8960, 561-919-6678). if more are needed, Close numbers run about $1.15 a month each.</li><li>email: one sender today. if bounces or spam complaints rise, add a second Workspace mailbox on a sending subdomain and split the nurture emails onto it.</li></ol></div><div class=sec><h2>8. tracking</h2><ol><li>script: /tmp/cadence_build/deliv/refresh.py (copy in /home/box/agent-data/agents/be176804-79e6-4133-bbf7-67950d78d04e/bw_deliv/scripts). it pulls 7 days of Close calls, texts and emails per number, refreshes RoboKiller labels, checks SPF, DKIM, DMARC and Spamhaus, and appends rows to tracker.csv with an action column.</li><li>Google Sheet: "BW deliverability tracker (weekly)" https://docs.google.com/spreadsheets/d/1mcdH69BtFO61F4TAPPQhRtlgyJZ4kUj4YY8S4FqyAIQ</li><li>weekly routine prompt (Mondays 8 AM ET): "Run python3 /tmp/cadence_build/deliv/refresh.py 7. Append the new rows to the Google Sheet BW deliverability tracker (weekly) (id 1mcdH69BtFO61F4TAPPQhRtlgyJZ4kUj4YY8S4FqyAIQ). Compare each number with last week. For any number whose action is not ok, apply the rotation plan in the cadence build PDF (rest, spare, First Orion), but do not buy numbers. Never use 561-375-2133. Post a 5 line summary in the BW CRM Hygiene iMessage group: worst number, any new spam label, text fail and opt out rates for 786-823-3955, email status, and what changed."</li></ol></div><div class=sec><h2>9. owner actions</h2><ol><li>move whoever sends from 561-375-2133 (the "Biscayne Water" Close user) to another number, then release or rest it.</li><li>add a rua address to DMARC and add biscaynewater.com to Google Postmaster Tools.</li><li>check First Orion branding for the live rep lines, and confirm 10DLC status once in Close.</li><li>say go on the partial lane (needs one trigger and a stop guard).</li><li>RevPilot Spanish TEST workflow: add Lead Type = Spanish to its trigger, or pause it.</li><li>create the weekly deliverability routine with the prompt in section 8.</li></ol></div></body></html>
