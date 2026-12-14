@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Biscayne Water email domain deliverability audit, Dec 14</title><style>@page{size:Letter;margin:12mm;background:#0b1220}
+body{background:#0b1220;color:#e2e8f0;font-family:Helvetica,Arial,sans-serif;margin:0;padding:0 4px;font-size:11.5px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#0b1220}
+h1{color:#fff;font-size:22px;margin:0 0 4px}h2{color:#fff;font-size:16px;margin:18px 0 8px;border-left:3px solid #3b82f6;padding-left:9px;page-break-after:avoid}
+h3{color:#93c5fd;font-size:12.5px;margin:14px 0 4px}
+.sub{color:#94a3b8;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;margin:6px 0}th{background:#16213a;color:#93c5fd;text-align:left;padding:5px 6px;font-size:10.5px}
+td{border-bottom:1px solid #1e293b;padding:5px 6px;font-size:10.8px;vertical-align:top}
+tr{page-break-inside:avoid}
+.g{color:#4ade80;font-weight:700}.y{color:#fbbf24;font-weight:700}.r{color:#f87171;font-weight:700}
+.box{background:#111b30;border:1px solid #243049;border-radius:8px;padding:10px 12px;margin:8px 0}
+code{color:#cbd5e1;font-size:10.5px}
+li{margin:3px 0}ul,ol{padding-left:18px;margin:4px 0}
+</style><body>
+<h1>Email domain deliverability audit: biscaynewater.com</h1>
+<div class=sub>Dec 14, 2026. Read only check of DNS, Gmail sent mail and headers, DMARC reports, bounces and blocklists. Nothing was changed.</div>
+
+<div class=box><b>Overall:</b> <span class=g>healthy, no red flags.</span> Every message in the DMARC reports passed SPF and DKIM, all sending came from Google or Resend servers we set up, and the domain is not on the SURBL blocklist. Four yellow flags are worth fixing before volume grows: DMARC is monitor only, the nurture emails have no one click unsubscribe header, nurture and marketing go out through the plain Google Workspace mailbox, and the Resend unsubscribe link pointed to the homepage.</div>
+
+<h2>🔴 Red flags</h2>
+<p>None found.</p>
+
+<h2>🟡 Yellow flags</h2>
+<table><tr><th>#</th><th>Flag</th><th>What we saw</th><th>Why it matters</th></tr>
+<tr><td>1</td><td>DMARC policy is p=none</td><td><code>v=DMARC1; p=none; rua=mailto:info@biscaynewater.com; adkim=r; aspf=r; pct=100</code></td><td>Monitor only. Anyone can spoof the domain and receivers will still deliver it. Google and Yahoo expect bulk senders to have DMARC, and moving toward enforcement protects the brand once every real sender is aligned. The reports show they are.</td></tr>
+<tr><td>2</td><td>No List-Unsubscribe header on nurture emails</td><td>The "Waiting until after the holidays?", "Doug at Biscayne Water: 5 minutes..." and "5 things people ask..." emails sent through Close from info@ have no List-Unsubscribe or List-Unsubscribe-Post header. The only opt out is the line: Reply "stop" and we won't email you again.</td><td>Gmail and Yahoo require one click unsubscribe for bulk marketing senders (about 5,000+ a day to Gmail). We are far below that, but a visible unsubscribe lowers spam complaints, and complaints hurt reputation more than anything else.</td></tr>
+<tr><td>3</td><td>Nurture and marketing sent from the plain Workspace mailbox</td><td>info@ Sent folder, last 7 days: 236 emails, 134 of them to outside addresses (11 to 29 a day). About 95 were nurture or promo emails ("Doug at Biscayne Water..." 73, "Waiting until after the holidays?" 14, "5 things people ask..." 7, "last chance for $500 off" 2). Most carry Close headers (Message-ID at smtpgw.close.com), so Close sends them through the connected Gmail mailbox. DMARC reports confirm Google servers with the google DKIM selector.</td><td>Volume is low, so no limit risk today (Workspace allows 2,000 a day). But marketing mail shares reputation with one to one mail from the same mailbox, and Close sequences cannot add custom unsubscribe headers. A separate sending subdomain on an email platform keeps cold or promo reputation apart from daily mail.</td></tr>
+<tr><td>4</td><td>Resend unsubscribe link went to the homepage</td><td>The Dec 1 Resend test from deals@send.biscaynewater.com ends with "Unsubscribe: https://biscaynewater.com", and that copy has no List-Unsubscribe header. An earlier Nov 27 Black Friday email quoted in a thread did link to unsubscribe.resend.com.</td><td>If a promo send goes out with a homepage "unsubscribe", people who want out will press spam instead.</td></tr>
+</table>
+
+<h2>✅ What's good</h2>
+<table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>SPF</td><td class=g><code>v=spf1 include:_spf.google.com ~all</code>. One DNS lookup (limit is 10). Covers Google Workspace and Close sending through Gmail.</td></tr>
+<tr><td>DKIM</td><td class=g>google._domainkey published, 2048 bit RSA key.</td></tr>
+<tr><td>DMARC reports</td><td class=g>11 reports for Dec 11 to 13 from Google, Microsoft, Yahoo (yahoo, aol, verizon) and Amazon SES. 117 messages, 117 passed SPF and 117 passed DKIM aligned to biscaynewater.com. Zero failures, no unknown senders. All source IPs were Google (209.85.x).</td></tr>
+<tr><td>Resend subdomain</td><td class=g>send.biscaynewater.com has Resend DKIM (resend._domainkey.send), SPF on send.send.biscaynewater.com (<code>v=spf1 include:amazonses.com ~all</code>), tracking links via links.send.biscaynewater.com. A Dec 1 test copy received at info@ shows dkim=pass, spf=pass, dmarc=pass for header.from biscaynewater.com. Only test sends from this subdomain reached info@ recently.</td></tr>
+<tr><td>Blocklists</td><td class=g>SURBL multi: not listed (checked against SURBL's own servers through Google DNS, control test point answered correctly). Spamhaus DBL and URIBL refuse lookups from public DNS resolvers, so those two could not be confirmed from here. No dedicated sending IPs to check, since mail goes out through Google and Amazon SES shared pools.</td></tr>
+<tr><td>Bounces</td><td class=g>9 bounces in 30 days, all "address not found" (typos like gnail.com, test addresses). No spam or policy blocks.</td></tr>
+<tr><td>Domain</td><td class=g>Registered May 12, 2026 at GoDaddy, about 7 months old, expires May 12, 2027. DNS on Cloudflare, mail on Google Workspace.</td></tr>
+<tr><td>Inbound spam folder</td><td>Google's and Amazon's DMARC reports landing in spam is only a Gmail filter issue, not a deliverability problem.</td></tr>
+</table>
+
+<h2>Optional extras (not flags)</h2>
+<p>BIMI (default._bimi), MTA-STS and TLS-RPT are not set up. These are nice to have and not required.</p>
+<p>Google Postmaster Tools is not connected, so Gmail's own spam rate and domain reputation view was not checked.</p>
+
+<h2>Fixes in priority order</h2>
+<p>Each is a DNS or settings change we would only make with an owner's ok.</p>
+<ol>
+<li><b>Unsubscribe (settings).</b> Add a real unsubscribe link and the List-Unsubscribe plus List-Unsubscribe-Post one click headers to nurture and promo emails. Close cannot add custom headers, so either keep the "reply stop" line and process stops, or move nurture to the Resend subdomain, which supports unsubscribe headers. Make sure every Resend promo links to a working unsubscribe page, not the homepage.</li>
+<li><b>DMARC enforcement (DNS).</b> All legitimate senders seen are aligned, so move to <code>p=quarantine; pct=25</code>, then pct=100 after a week or two of clean reports, then p=reject later. Keep rua reporting on.</li>
+<li><b>Separate marketing sending (settings).</b> If nurture or promo volume grows, send it from send.biscaynewater.com through Resend instead of the info@ Workspace mailbox, so promo reputation stays apart from one to one mail.</li>
+</ol>
+</body></html>
