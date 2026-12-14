@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BW LLM Contract + Quote Audit · Dec 13</title><style>
+@page{size:Letter;margin:0}
+body{background:#0d1117;color:#e6edf3;font-family:Inter,Helvetica,Arial,sans-serif;font-size:10.5pt;line-height:1.45;margin:0;padding:34px 42px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:22pt;margin:0 0 4px;color:#58a6ff}h2{font-size:14pt;color:#58a6ff;border-bottom:1px solid #30363d;padding-bottom:4px;margin-top:26px}h3{color:#79c0ff;font-size:11.5pt;margin:14px 0 6px}
+.sub{color:#8b949e}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:9.5pt}td,th{border:1px solid #30363d;padding:5px 7px;vertical-align:top}th{background:#161b22;color:#79c0ff;text-align:left}
+tr:nth-child(even) td{background:#11161d}.box{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px 14px;margin:10px 0}.hi{color:#ffa657;font-weight:600}.g{color:#3fb950}.r{color:#ff7b72}
+code,.clause{font-family:Menlo,Consolas,monospace;font-size:9pt;background:#0b0f14;border-left:3px solid #3fb950;display:block;padding:7px 10px;margin:6px 0;white-space:pre-wrap;color:#c9d1d9}
+li{margin:3px 0}tr,.clause,.box{page-break-inside:avoid}.pb{page-break-before:always}
+</style></head><body>
+<h1>What the AIs flag in our contracts + quotes</h1>
+<div class="sub">Biscayne Water · LLM red-flag audit · Dec 13, 2026 · requested by S.C. · prepared by Grok Bot</div>
+
+<div class="box"><b>Why this matters.</b> Homeowners now paste quotes and contracts into ChatGPT, Claude, Gemini and Grok and ask "is this a fair deal, would you sign it?" The X post S.C. shared (a roofer's homeowner ran a $27k proposal past her AI, which warned her she'd "likely see change orders") is exactly what our docs go through. This report ran our real docs through the main models with that same question and turns what they flagged into additions we can make. <b>No sales line is removed or softened. Every change below is an addition or clarification.</b> Sales-script calls stay with S.C.</div>
+
+<h2>1. Headline</h2>
+<table><tr><th>Doc</th><th>Trust score range (1 to 10)</th><th>Median</th><th>Would sign as is?</th><th>"Surprise extra charges" risk (avg)</th></tr>
+<tr><td>A. Installation Agreement (PandaDoc, Floridian Pro $8,992)</td><td>3 to 7</td><td>3</td><td>0 of 5 yes · 4 'only with changes' · Gemini 'no'</td><td>6.8 / 10</td></tr><tr><td>B. Quote package (QuickBooks email + Estimate + Floridian Lite quote + warranty, $6,992)</td><td>4 to 8</td><td>5</td><td>0 of 5 yes · 5 'only with changes'</td><td>7.0 / 10</td></tr></table>
+<p>Every model landed on the same thing the roofer's homeowner heard: <span class="hi">"you will probably see extra charges."</span> The fix in the X thread was to price the unknowns up front, and that's our #1 fix too.</p>
+
+<h2>2. Method (how we applied the X post)</h2>
+<ul>
+<li><b>Same move as the post:</b> paste the real document in and ask, word for word: <i>"I got this quote/contract for a whole-home water filtration system in Miami. Is this a fair deal? What are the red flags? Would you sign it?"</i></li>
+<li><b>Second turn, same chat:</b> structured JSON asking for a 1 to 10 trust score, would-sign, red flags with severity, missing items, a <b>change-order risk score</b> (the exact worry in the post), the questions the AI would tell the homeowner to email us (the "copy and paste ChatGPT questions" the post mentions), and suggested changes.</li>
+<li><b>Thread lesson applied:</b> replies said "price the unknowns up front" (e.g. decking at a set price per sheet). We tested whether our docs do that for extra piping, electrical, relocation and permits. They don't.</li>
+<li><b>Signal vs noise:</b> the author noted half of what the AI asked was meaningless. Section 6 separates the flags worth fixing from the ones we can just answer.</li>
+<li><b>Not done:</b> a reply suggested "prompt injecting" the AIs with hidden text. We don't recommend it. Models increasingly detect it, and getting caught reads as deception, which kills the deal.</li>
+<li>Customer names, addresses, phones and emails were replaced with placeholders before anything was sent. Raw outputs saved on the box at /workspace/llm_contract_audit/.</li>
+</ul>
+<h3>Models</h3>
+<table><tr><th>Model</th><th>Coverage</th></tr><tr><td>ChatGPT (OpenAI gpt-6.2-sol)</td><td>Full: both docs, both prompts</td></tr><tr><td>Gemini (Google gemini-3.8-flash)</td><td>Full</td></tr><tr><td>Perplexity (sonar-pro)</td><td>Full</td></tr><tr><td>DeepSeek (deepseek-v4-pro)</td><td>Full</td></tr><tr><td>Llama (Meta llama-4-maverick)</td><td>Full</td></tr><tr><td>Claude (Anthropic claude-sonnet-5-5)</td><td>Partial: one quick fair-deal take on the quote package. The full runs were cut off when the free Netlify AI credits ran out</td></tr><tr><td>Grok (xAI grok-4.7)</td><td>Partial: same as Claude</td></tr></table>
+
+<h2>3. Red flags ranked by how many models raised them</h2>
+<table><tr><th>#</th><th>Red flag</th><th>Raised by</th><th>Where</th></tr>
+<tr><td>1</td><td><b>Vague scope, no itemized price.</b> One line for $6,992. No model numbers or per-part prices, and 'standard install' is never defined</td><td>5 of 5 full + Claude</td><td>A + B</td></tr><tr><td>2</td><td><b>Extra work is unpriced, so change orders look likely.</b> '$100 to $600' for non-standard work, 'additional costs may apply' for piping, electrical and relocation, and nobody named for permits</td><td>5 of 5 + Claude</td><td>A + B</td></tr><tr><td>3</td><td><b>Maintenance cost not spelled out.</b> PFAS filters, RO filters, carbon rebed, salt, and the $99 trip fee plus labor after year 1</td><td>5 of 5 + Grok</td><td>A + B</td></tr><tr><td>4</td><td><b>Warranty reads inconsistent or thin.</b> Contract says 'lifetime' valve and tank but the quote and warranty say 15 years. Labor and RO are 1 year only. $250 transfer fee</td><td>5 of 5</td><td>A + B</td></tr><tr><td>5</td><td><b>Storm, Act of God and power surge exclusion is very broad</b> ('in whole or in part', 'regardless of any other cause')</td><td>5 of 5</td><td>A (+ B)</td></tr><tr><td>6</td><td><b>$10,000 water damage cap,</b> with the homeowner's insurance primary and a waiver of subrogation</td><td>5 of 5</td><td>A</td></tr><tr><td>7</td><td><b>$150 late fee right at completion, lien at 30 days</b>, with 'completion' never defined</td><td>5 of 5</td><td>A</td></tr><tr><td>8</td><td><b>50% deposit, refundable only 48 hours</b>, against the contract's 3 business day cancel right (and the contract says 'no deposit required')</td><td>4 of 5 + Grok</td><td>B vs A</td></tr><tr><td>9</td><td><b>No license number, insurance proof, or permit responsibility</b> shown anywhere</td><td>4 of 5</td><td>A + B</td></tr><tr><td>10</td><td><b>Price looks high, and the 'free' install and RO feel priced in</b></td><td>Gemini, ChatGPT, Claude, Grok</td><td>A + B</td></tr><tr><td>11</td><td><b>PFAS and RO claims not tied to the exact model and configuration</b> (flow, pressure drop, certification listing)</td><td>ChatGPT, Perplexity, Gemini</td><td>B</td></tr><tr><td>12</td><td><b>Arbitration and class waiver vs. Miami-Dade courts</b> read as conflicting</td><td>ChatGPT, Perplexity, DeepSeek</td><td>A</td></tr><tr><td>13</td><td><b>Financing teaser</b> ('0% APR or as low as $243/mo') shows no APR after promo, term, total cost or lender</td><td>Perplexity, Llama</td><td>B email</td></tr><tr><td>14</td><td><b>Install date (12/15) falls inside the 3-day cancel window</b>, and 'no refund after install' reads like it overrides that right</td><td>ChatGPT, Perplexity</td><td>A</td></tr><tr><td>15</td><td><b>Two different phone numbers</b> (305 on the docs, a 917 NY number on the QuickBooks estimate) look like a 'virtual company'</td><td>DeepSeek</td><td>B</td></tr></table>
+
+<h2>4. Trust score per model per doc</h2>
+<table><tr><th>Model</th><th>A. Contract</th><th>B. Quote package</th><th>Change-order risk A / B</th></tr>
+<tr><td>ChatGPT</td><td>4 · only with changes</td><td>5 · only with changes</td><td>6 / 7</td></tr><tr><td>Gemini</td><td>3 · <span class='r'>no</span></td><td>7 · only with changes</td><td>7 / 6</td></tr><tr><td>Perplexity</td><td>3 · only with changes</td><td>4 · only with changes</td><td>7 / 8</td></tr><tr><td>DeepSeek</td><td>3 · only with changes</td><td>4 · only with changes</td><td>8 / 8</td></tr><tr><td>Llama</td><td>7 · only with changes</td><td>8 · only with changes</td><td>6 / 6</td></tr><tr><td>Claude (quick take)</td><td>n/a</td><td>'probably pricey for what you get', get 2 to 3 quotes</td><td>n/a</td></tr><tr><td>Grok (quick take)</td><td>n/a</td><td>'roughly fair, not a bargain', hardware legit, flags 50% deposit and 48h refund</td><td>n/a</td></tr></table>
+<p class="sub">The contract scores lower than the quote because of the legal sections (storm exclusion, $10k cap, late fee and lien). The quote loses points for being one line with unpriced extras.</p>
+
+<div class="pb"></div>
+<h2>5. Rewrite suggestions (additions and clarifications only)</h2>
+<h3>Fix 1. Itemize, and price the unknowns up front (kills the "change orders" flag)</h3>
+<p>Keep the "$6,992 all-in" headline and the FREE install and FREE RO lines exactly as they are. Add underneath:</p>
+<span class="clause">EQUIPMENT SCHEDULE
+Floridian Lite whole-home system: 2 x 10"x54" FRP tanks (NSF 44/61/372), Clack WS1 1" metered valve, 1.5 cu ft Jacobi catalytic carbon, 1.5 cu ft ResinTech CG10 (48,000 grain), 15"x35" brine tank
+Biscayne PFAS Guard: 2 x Pentair FloPlus Protect 20BB 1-micron (NSF/ANSI 53, PFOA/PFOS/PFHxS/PFNA/PFHpA)
+HW800 AlkaPro tankless RO, 7 stage, 800 GPD (model no. ______, NSF/ANSI 58 listing no. ______)
+Standard installation (defined below) .................................... included
+TOTAL ..................................................................... $6,992</span>
+<span class="clause">WHAT "STANDARD INSTALL" MEANS: system within 10 ft of the main shutoff, existing outlet within 6 ft, drain access at the location, up to __ ft of pipe.
+IF YOUR HOME ISN'T STANDARD, THESE ARE THE ONLY EXTRAS, AT THESE PRICES:
+Extra piping: $__ per ft · New outlet by licensed electrician: $__ flat · Relocation to garage/exterior: $__ flat · Permit (if required): actual county fee, pulled by Biscayne Water
+No extra charge of any kind without a written change order, signed by you, showing the fixed price, BEFORE the work starts.</span>
+
+<h3>Fix 2. Trust block, and line the deposit up with the cancel window</h3>
+<span class="clause">LICENSED &amp; INSURED: Plumbing performed by [Name], Florida license # CFC______ · General liability $____ (carrier ____, certificate on request) · Permits: pulled by Biscayne Water when required
+One number on every document: (305) 846-7352</span>
+<span class="clause">DEPOSIT: 50% ($3,496) to book your install, 100% refundable if you cancel within 3 business days of signing (same as your Notice of Cancellation). Installs are scheduled after your 3-day window unless you ask in writing to go sooner.</span>
+<p class="sub">Today the quote says "refundable within 48 hrs" while the agreement gives 3 business days and says "no deposit required". Every model flagged the mismatch. The FTC Cooling-Off Rule and FL §501.025 both point to 3 business days for in-home sales.</p>
+
+<h3>Fix 3. One warranty table, plus the 5-year cost of ownership and financing terms</h3>
+<span class="clause">WARRANTY (same table on the quote, the warranty sheet and the agreement)
+Tank: 15 yr · Valve (Clack WS1): 15 yr · Media: 5 yr · RO unit: 1 yr · Labor: 1 yr · Trip fees: waived year 1, then $99
+After year 1, covered-part repairs: $99 trip + labor at $__/hr (or flat $__)</span>
+<span class="clause">WHAT IT COSTS TO OWN (estimates)
+Salt: ~6 bags/yr x $8 to 10 = ~$60/yr · PFAS Guard filters (2): $__/yr · RO filter set: $__/yr · Carbon rebed (as tested, typ. every _ yrs): $__
+Or Biscayne Care: $42/mo covers salt delivery, RO filters, quarterly checks and labor (optional, cancel anytime)</span>
+<span class="clause">FINANCING (if used): Lender ______ · APR __% (0% promo for __ months, then __%) · Term __ months · Est. payment $243/mo · Total of payments $____ · Subject to credit approval</span>
+<p class="sub">The contract says "Lifetime" valve and tank, but the quote and warranty sheet say 15 years. Pick one and use it everywhere. Models read the mismatch as a bait-and-switch.</p>
+
+<h3>Other clarifications the models asked for (contract)</h3>
+<ul>
+<li><b>Define "completion":</b> all listed equipment installed, leak test passed, before/after water test done, walkthrough done. Then the late fee clock starts 5 days after that, not the same minute.</li>
+<li><b>Add a line to the storm section:</b> "Damage caused by our workmanship is always our responsibility, even if a storm happens at the same time." (Section 15.6 already means this, but models read 15.2 as overriding it.)</li>
+<li><b>Water damage section:</b> add "Biscayne Water carries general liability insurance of $____ for workmanship claims." Keep the $10k cap if the owners want it. Stating the insurance takes the sting out.</li>
+<li><b>Dispute section:</b> say that small claims court is always open, and that arbitration happens in Miami-Dade. This resolves the 'courts vs arbitration' conflict.</li>
+<li><b>Before/after water test:</b> list what it measures (hardness, chlorine/chloramine, TDS, pH, iron) and attach the result sheet to the job file.</li>
+<li><b>Lien notice:</b> keep the statutory notice. Add one plain-English line: "This is a standard Florida notice. Paying us in full ends any lien right."</li>
+</ul>
+
+<h2>6. Signal vs noise (the post's "half was meaningless")</h2>
+<table><tr><th>Worth fixing (cheap, removes the flag)</th><th>Noise: answer it, don't concede it</th></tr>
+<tr><td>Itemized schedule · priced extras · license and insurance block · deposit refund = 3 business days · one consistent warranty table · maintenance costs · financing terms · single phone number · completion definition</td>
+<td>"Guarantee 45 PSI at two showers" · "remove the liability cap entirely" · "remove arbitration" · "make warranty transferable free" · "reduce deposit to 10%" · "performance guarantee under 1 grain hardness" · "price is too high, get 3 quotes" (every model says this about every quote)</td></tr></table>
+
+<h2>7. "What LLMs love" checklist for every future quote and contract</h2>
+<ol>
+<li>Itemized equipment with brand, model and certification numbers, plus a price per line (the headline total can stay)</li>
+<li>A written definition of "standard install"</li>
+<li>A price list for every possible extra, and "no extra without a signed change order"</li>
+<li>Who pulls permits, and who pays</li>
+<li>Florida license number, insurance carrier and limits, all on page 1</li>
+<li>Deposit amount, and a refund window that matches the 3 business day cancel notice</li>
+<li>Install date after the cancel window, or the customer's written waiver to go sooner</li>
+<li>One warranty table, identical across every document, including the after-year-1 labor rate</li>
+<li>Annual and 5-year cost of ownership (salt, filters, rebed, service)</li>
+<li>Full financing terms: lender, APR, promo length, term, total of payments</li>
+<li>What the water test measures, with results attached</li>
+<li>"Completion" defined, plus a short grace period before any late fee</li>
+<li>Plain-English summaries (we already do this, and the models liked the "IN PLAIN ENGLISH" boxes)</li>
+<li>The same company name, address and phone on every page, the QuickBooks email included</li>
+<li>Expiration date on the quote ("valid through the end of the month" is good, so print the actual date)</li>
+</ol>
+
+<h2>8. What the models liked (keep it)</h2>
+<ul><li>"IN PLAIN ENGLISH" boxes and the "Everything in writing. Nothing hidden." header</li><li>Real brand-name hardware: Clack WS1, ResinTech CG10, Jacobi carbon, Pentair NSF 53 PFAS filters. Several models called the hardware "legitimate"</li><li>Separate Notice of Cancellation form · optional Biscayne Care with initials either way · free before and after water test · pay on completion in the agreement</li></ul>
+
+<p class="sub" style="margin-top:24px">Docs tested: Installation Agreement as e-signed 12/13 (PandaDoc) · QuickBooks estimate email + Estimate #1498 + Floridian Lite + tankless RO quote + Limited Warranty + NSF sheet, sent 12/13. All customer details removed. A separate prepay or financing contract doesn't exist. The financing language tested is the QuickBooks "0% APR / $243/mo" teaser and the "Affirm / US Bank available on request" line.</p>
+</body></html>
